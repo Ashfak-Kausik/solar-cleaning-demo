@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar cleaning robot loop demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f6ece8);--soft:light-dark(#5b4f4a,#c9b9b2);--card:light-dark(#fff4f0,#2a201c);--line:light-dark(#e9c3b8,#4a3a33);--teal:light-dark(#0d7680,#3fb3bc);--claret:light-dark(#990f3d,#e0567f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:28px 0 18px}
+header h1{font-size:clamp(30px,4.4vw,48px);max-width:21ch}
+header p{max-width:70ch;margin:12px 0 0;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:6px}
+</style>
+<header class="wrap">
+<h1>One full cleaning loop, from cradle to glass and back</h1>
+<p>A simulated run of the proposed system on three tilted panel tables. The carrier drives the aisle, finds each table, and its arm places a small crawler on the glass. The crawler sweeps the table clean, and the arm returns it to the cradle before the carrier moves on.</p>
+<p class="note">Simulated concept. Geometry, forces and power figures are illustrative.</p>
+</header>
+
+<style>
+.viewer{position:relative;background:#dbe7ee;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+#stage{position:relative;height:clamp(380px,64vh,640px)}
+#stage canvas{display:block;width:100%;height:100%}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#1a1817;font-size:15px}
+.hud,.read{position:absolute;background:rgba(255,248,245,.93);color:#1a1817;border-radius:10px;padding:12px 14px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.hud{top:12px;left:12px;max-width:360px}
+.hud b{display:block;font-size:20px;font-weight:800;line-height:1.1;color:#990f3d}
+.hud p{margin:6px 0 0;font-size:14px;line-height:1.45}
+.hud small{display:block;margin-top:6px;font-size:13px;color:#0d7680;font-weight:500}
+.read{top:12px;right:12px;display:grid;grid-template-columns:auto auto;gap:3px 14px;font-size:13px}
+.read span:nth-child(odd){color:#5b4f4a}
+.read span:nth-child(even){font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.lab{position:absolute;left:0;top:0;pointer-events:none;font-size:12px;font-weight:500;color:#1a1817;background:rgba(255,255,255,.85);padding:2px 7px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%)}
+@media(max-width:700px){.hud,.read{position:static;max-width:none;border-radius:0;box-shadow:none}.read{grid-template-columns:repeat(2,auto auto)}}
+</style>
+<section class="wrap">
+<div class="viewer">
+<div id="stage"><div id="load">Loading the 3D scene…</div></div>
+<div class="hud" id="hud"><b id="ph">Plan the run</b><p id="pd">Checks that the glass is dry, the crawler battery is charged and which tables need cleaning.</p><small id="ps"></small></div>
+<div class="read" id="read"></div>
+</div>
+</section>
+
+<style>
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.grp{display:flex;gap:4px}
+.grp button{padding:0 11px}
+#seek{flex:1 1 220px;accent-color:#990f3d;height:44px}
+#clock{font-size:14px;font-variant-numeric:tabular-nums;color:var(--soft);min-width:84px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{min-height:40px;font-size:13px;padding:0 12px}
+.chips button.on{background:var(--claret);border-color:var(--claret);color:#fff}
+</style>
+<section class="wrap">
+<div class="ctrl">
+<button id="play" aria-label="Pause">Pause</button>
+<button id="restart">Restart</button>
+<div class="grp" id="spd"><button data-s="1" aria-pressed="true">1x</button><button data-s="2" aria-pressed="false">2x</button><button data-s="4" aria-pressed="false">4x</button></div>
+<div class="grp" id="view"><button data-v="follow" aria-pressed="true">Follow</button><button data-v="close" aria-pressed="false">Arm close-up</button><button data-v="orbit" aria-pressed="false">Free orbit</button></div>
+<button id="labs" aria-pressed="true">Labels</button>
+<input id="seek" type="range" min="0" max="100" step="0.01" value="0" aria-label="Timeline">
+<span id="clock">0:00</span>
+</div>
+<div class="chips" id="chips"></div>
+</section>
+
+<style>
+.facts{padding:34px 0 48px}
+.facts h2{font-size:clamp(24px,3vw,32px);max-width:28ch}
+.facts>p{max-width:70ch;color:var(--soft);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:20px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.fig b{display:block;font-size:28px;font-weight:800;line-height:1.1;color:var(--teal)}
+.fig.k b{color:var(--claret)}
+.fig span{display:block;font-size:14px;margin-top:4px}
+</style>
+<section class="wrap facts">
+<h2>The scene geometry sets the arm specification</h2>
+<p>These are the numbers the simulation uses. Measure the real lab panels and replace them. The placement point decides the reach, and the crawler plus gripper decide the payload.</p>
+<div class="grid">
+<div class="fig"><b>23°</b><span>Panel tilt (close to Dhaka's latitude)</span></div>
+<div class="fig"><b>0.45 m</b><span>Lower edge of the panel above the ground</span></div>
+<div class="fig"><b>1.0 × 3.0 m</b><span>Table size: 1 m up the slope, 3 modules long</span></div>
+<div class="fig"><b>0.2 to 0.6 m</b><span>Gap from the carrier deck to the panel's lower edge</span></div>
+<div class="fig k"><b>0.63 m</b><span>Shoulder to wrist distance at placement, so specify at least 0.75 m reach</span></div>
+<div class="fig k"><b>≤ 0.8 kg</b><span>Crawler target mass; with gripper, specify at least 1.5 kg payload at full reach</span></div>
+<div class="fig"><b>0.30 × 0.24 m</b><span>Crawler footprint; 4 lanes cover the 1 m slope</span></div>
+<div class="fig"><b>≈ 4 N</b><span>Illustrative brush contact force during cleaning</span></div>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const stage=$('#stage');
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const E=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+const TH=23*Math.PI/180,PL=1.0,PW=3.0,Y0=0.45,SN=Math.sin(TH),CS=Math.cos(TH);
+const EV=V(0,SN,-CS),NV=V(0,CS,SN),UP=V(0,1,0),DOWN=V(0,-1,0);
+const TX=[-5.2,-1.5,2.2],DOCK=-8.2,CZ=0.7;
+const SOIL=[0.16,0.22,0.12],RATED=300;
+const L1=0.42,L2=0.40,G=0.12,CRH=0.1,HOFF=CRH+G-0.03;
+const qI=new THREE.Quaternion();
+const qY=h=>new THREE.Quaternion().setFromAxisAngle(V(0,1,0),h);
+const qP=new THREE.Quaternion().setFromAxisAngle(V(1,0,0),TH);
+const qPan=h=>qP.clone().multiply(qY(h));
+const panelPos=(i,u,v)=>V(TX[i]+u,Y0,0).addScaledVector(EV,v);
+const cradle=cx=>V(cx,0.37,0.85);
+const restW=cx=>V(cx,0.92,0.78);
+const midW=cx=>V(cx+0.3,0.9,0.5);
+const MIDT=DOWN.clone().add(NV.clone().negate()).normalize();
+const NEGN=NV.clone().negate();
+
+/* renderer */
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;
+$('#load').remove();stage.prepend(R.domElement);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xdbe7ee);scene.fog=new THREE.Fog(0xdbe7ee,16,36);
+const cam=new THREE.PerspectiveCamera(40,1,0.05,100);
+cam.position.set(-6.3,2.1,3.3);
+const ctl=new THREE.OrbitControls(cam,R.domElement);
+ctl.enableDamping=true;ctl.maxPolarAngle=1.45;ctl.enabled=false;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a7f72,0.75));
+const sun=new THREE.DirectionalLight(0xfff3e0,0.95);
+sun.position.set(-4,9,6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-11,right:11,top:8,bottom:-8,near:1,far:30});
+scene.add(sun);
+const M=(c,r=0.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const box=(w,h,d,mat,x=0,y=0,z=0,par=scene)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;par.add(o);return o};
+const cyl=(r,h,mat,par)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),mat);o.castShadow=true;par.add(o);return o};
+
+/* rooftop */
+const gr=new THREE.Mesh(new THREE.PlaneGeometry(36,16),M(0xc9c2b8,0.95));
+gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;scene.add(gr);
+const wall=M(0xb8afa4,0.9);
+box(36,0.5,0.2,wall,-1,0.25,-3.6);box(36,0.5,0.2,wall,-1,0.25,4.2);
+const paint=M(0xe0b84a,0.8);
+for(const z of [0.3,1.12]){const s=new THREE.Mesh(new THREE.PlaneGeometry(18,0.04),paint);s.rotation.x=-Math.PI/2;s.position.set(-2,0.003,z);scene.add(s)}
+/* charger */
+const dock=box(0.3,0.6,0.6,M(0x2f3a3d,0.6),DOCK-0.55,0.3,CZ);
+const dockL=new THREE.Mesh(new THREE.SphereGeometry(0.035,16,16),new THREE.MeshBasicMaterial({color:0x2ecc71}));
+dockL.position.set(DOCK-0.4,0.5,CZ);scene.add(dockL);
+
+/* tables with dust textures */
+const rng=(s=>()=>(s=(s*16807)%2147483647)/2147483647);
+const tables=[];
+function marker(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,64,64);x.fillStyle='#000';x.fillRect(6,6,52,52);x.fillStyle='#fff';
+const p=[[1,1],[3,1],[2,2],[1,3],[4,3],[3,4],[2,4]];for(const[a,b]of p)x.fillRect(6+a*8.6,6+b*8.6,8.6,8.6);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+const mk=marker();
+for(let i=0;i<3;i++){
+ const base=document.createElement('canvas');base.width=600;base.height=200;
+ const b=base.getContext('2d');b.fillStyle='#1b2a4a';b.fillRect(0,0,600,200);
+ b.strokeStyle='rgba(120,140,180,.55)';b.lineWidth=1;
+ for(let m=0;m<3;m++){const x0=m*200;for(let k=1;k<6;k++){b.beginPath();b.moveTo(x0+k*200/6,0);b.lineTo(x0+k*200/6,200);b.stroke();b.beginPath();b.moveTo(x0,k*200/6);b.lineTo(x0+200,k*200/6);b.stroke()}
+  b.fillStyle='#cfd3d8';b.fillRect(x0,0,3,200);b.fillRect(x0+197,0,3,200);b.fillRect(x0,0,200,3);b.fillRect(x0,197,200,3)}
+ const d0=document.createElement('canvas');d0.width=600;d0.height=200;const d=d0.getContext('2d');const r=rng(97+i*31);
+ d.fillStyle=`rgba(168,138,98,${0.16+SOIL[i]*0.9})`;d.fillRect(0,0,600,200);
+ const gg=d.createLinearGradient(0,150,0,200);gg.addColorStop(0,'rgba(120,90,60,0)');gg.addColorStop(1,'rgba(120,90,60,.65)');d.fillStyle=gg;d.fillRect(0,150,600,50);
+ for(let k=0;k<2600;k++){const x=r()*600,y=200*(1-Math.pow(r(),1.8)),rr=0.6+r()*1.6;d.fillStyle=`rgba(${140+r()*30|0},${110+r()*20|0},${70+r()*20|0},${0.25+r()*0.4})`;d.beginPath();d.arc(x,y,rr,0,7);d.fill()}
+ for(let k=0;k<3;k++){const x=40+r()*520,y=20+r()*150;d.fillStyle='rgba(240,240,232,.9)';d.beginPath();d.ellipse(x,y,6+r()*5,4+r()*3,r()*3,0,7);d.fill();d.fillStyle='rgba(90,80,60,.6)';d.beginPath();d.arc(x+2,y+1,2,0,7);d.fill()}
+ const dust=document.createElement('canvas');dust.width=600;dust.height=200;dust.getContext('2d').drawImage(d0,0,0);
+ const comp=document.createElement('canvas');comp.width=600;comp.height=200;
+ const tex=new THREE.CanvasTexture(comp);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
+ const pg=new THREE.Group();pg.position.set(TX[i],Y0,0);pg.rotation.x=TH;scene.add(pg);
+ box(PW+0.04,0.035,PL+0.04,M(0xaab0b6,0.4,0.6),PW/2,-0.02,-PL/2,pg);
+ const surf=new THREE.Mesh(new THREE.PlaneGeometry(PW,PL),new THREE.MeshStandardMaterial({map:tex,roughness:0.35,metalness:0.1}));
+ surf.rotation.x=-Math.PI/2;surf.position.set(PW/2,0.002,-PL/2);surf.receiveShadow=true;pg.add(surf);
+ const ol=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([V(0,0.012,0),V(PW,0.012,0),V(PW,0.012,-PL),V(0,0.012,-PL)]),new THREE.LineBasicMaterial({color:0xffb020}));
+ ol.visible=false;pg.add(ol);
+ const post=M(0x8d949a,0.5,0.4);
+ for(const u of [0.25,1.5,2.75]){box(0.05,Y0-0.03,0.05,post,TX[i]+u,(Y0-0.03)/2,-0.04);const hr=Y0+SN*PL-0.03;box(0.05,hr,0.05,post,TX[i]+u,hr/2,-CS*PL+0.05)}
+ const mkr=new THREE.Mesh(new THREE.PlaneGeometry(0.14,0.14),new THREE.MeshBasicMaterial({map:mk}));
+ mkr.position.set(TX[i]+0.25,0.27,-0.005);scene.add(mkr);
+ tables.push({base,d0,dust,comp,tex,ol,mkr,tau:-1});
+}
+
+/* cleaning path in panel coordinates */
+const lanes=[0.125,0.375,0.625,0.875],U0=0.2,U1=2.8,HP=Math.PI/2;
+const mv=[];let cu=U0,cv=lanes[0],ch=0;
+const ln=(u,v)=>{const l=Math.hypot(u-cu,v-cv);mv.push({k:'L',a:[cu,cv],b:[u,v],h:ch,d:l/0.85});cu=u;cv=v};
+const tn=h=>{mv.push({k:'T',at:[cu,cv],h0:ch,h1:h,d:0.55});ch=h};
+ln(U1,lanes[0]);tn(HP);ln(U1,lanes[1]);tn(2*HP);ln(U0,lanes[1]);tn(HP);ln(U0,lanes[2]);tn(0);ln(U1,lanes[2]);tn(HP);ln(U1,lanes[3]);tn(2*HP);ln(U0,lanes[3]);tn(3*HP);ln(U0,lanes[0]);tn(4*HP);
+let CT=0;for(const m of mv){m.t0=CT;CT+=m.d}
+function cpose(tau){
+ for(const m of mv){if(tau<=m.t0+m.d||m===mv[mv.length-1]){const f=Math.min(1,Math.max(0,(tau-m.t0)/m.d));
+  if(m.k==='L')return{u:m.a[0]+(m.b[0]-m.a[0])*f,v:m.a[1]+(m.b[1]-m.a[1])*f,h:m.h,line:true};
+  return{u:m.at[0],v:m.at[1],h:m.h0+(m.h1-m.h0)*E(f),line:false}}}
+}
+function eraseRange(tb,a,b){
+ const c=tb.dust.getContext('2d');c.globalCompositeOperation='destination-out';c.fillStyle='#000';
+ for(let t=a;t<=b;t+=0.03){const p=cpose(t);if(!p.line)continue;const hz=Math.abs(Math.sin(p.h))<0.5;const w=hz?0.3:0.24,hh=hz?0.24:0.3;
+  c.fillRect((p.u-w/2)*200,(1-(p.v+hh/2))*200,w*200,hh*200)}
+ c.globalCompositeOperation='source-over';
+}
+function setDust(i,tau){
+ const tb=tables[i];if(Math.abs(tau-tb.tau)<1e-4)return;
+ if(tau<tb.tau||tb.tau<0){const c=tb.dust.getContext('2d');c.clearRect(0,0,600,200);c.drawImage(tb.d0,0,0);if(tau>0)eraseRange(tb,0,tau)}
+ else eraseRange(tb,tb.tau,tau);
+ tb.tau=tau;const k=tb.comp.getContext('2d');k.drawImage(tb.base,0,0);k.drawImage(tb.dust,0,0);tb.tex.needsUpdate=true;
+}
+
+/* carrier */
+const car=new THREE.Group();car.position.set(DOCK,0,CZ);scene.add(car);
+const teal=M(0x0d7680,0.55),dark=M(0x262b2e,0.6),light=M(0xd9dcde,0.5,0.2);
+box(0.7,0.2,0.5,teal,0,0.22,0,car);box(0.72,0.03,0.52,light,0,0.335,0,car);
+const wheels=[];
+for(const x of [-0.27,0.27])for(const z of [-0.27,0.27]){const g=new THREE.Group();g.position.set(x,0.1,z);g.rotation.x=Math.PI/2;car.add(g);const w=cyl(0.1,0.07,dark,g);box(0.16,0.072,0.03,M(0x6a7175,0.5),0,0,0,w);wheels.push(w)}
+box(0.36,0.02,0.3,M(0x9aa1a5,0.5),0,0.36,0.15,car);
+box(0.02,0.03,0.28,M(0xc89b3c,0.4,0.6),0.12,0.375,0.15,car);box(0.02,0.03,0.28,M(0xc89b3c,0.4,0.6),-0.12,0.375,0.15,car);
+const mast=cyl(0.02,0.62,dark,car);mast.position.set(-0.28,0.65,0.2);
+box(0.1,0.06,0.09,dark,-0.28,0.98,0.2,car);
+const lens=cyl(0.022,0.03,M(0x111111,0.2),car);lens.rotation.x=Math.PI/2;lens.position.set(-0.28,0.98,0.14);
+const stL=new THREE.Mesh(new THREE.SphereGeometry(0.025,16,16),new THREE.MeshBasicMaterial({color:0x0d7680}));stL.position.set(-0.28,1.04,0.2);car.add(stL);
+const tur=cyl(0.07,0.12,dark,car);tur.position.set(0,0.41,-0.15);
+
+/* arm */
+const clar=M(0x990f3d,0.45),jm=M(0x2a2a2e,0.5);
+const yawG=new THREE.Group();yawG.position.set(0,0.47,-0.15);car.add(yawG);
+const jn=(par,r=0.045)=>{const j=cyl(r,0.09,jm,par);j.rotation.x=Math.PI/2;return j};
+const sh=new THREE.Group();yawG.add(sh);jn(sh,0.05);box(L1,0.06,0.07,clar,L1/2,0,0,sh);
+const el=new THREE.Group();el.position.x=L1;sh.add(el);jn(el);box(L2,0.05,0.06,clar,L2/2,0,0,el);
+const wr=new THREE.Group();wr.position.x=L2;el.add(wr);jn(wr,0.035);box(0.05,0.07,0.07,jm,0.025,0,0,wr);box(0.02,0.04,0.16,M(0x55595c,0.5),0.06,0,0,wr);
+const f1=box(0.06,0.025,0.015,M(0x55595c,0.5),0.09,0,0.06,wr),f2=box(0.06,0.025,0.015,M(0x55595c,0.5),0.09,0,-0.06,wr);
+function setArm(cx,w,tool,grip){
+ const s=V(cx,0.47,CZ-0.15),d=w.clone().sub(s);
+ const psi=Math.atan2(-d.z,d.x),r=Math.hypot(d.x,d.z),h=d.y;
+ const D=Math.min(Math.hypot(r,h),L1+L2-1e-3);
+ const c=Math.max(-1,Math.min(1,(D*D-L1*L1-L2*L2)/(2*L1*L2))),k=Math.acos(c);
+ const a2=-k,a1=Math.atan2(h,r)+Math.atan2(L2*Math.sin(k),L1+L2*Math.cos(k));
+ const f=V(Math.cos(psi),0,-Math.sin(psi)),ta=Math.atan2(tool.y,tool.dot(f));
+ yawG.rotation.y=psi;sh.rotation.z=a1;el.rotation.z=a2;wr.rotation.z=ta-a1-a2;
+ const gap=0.07-0.028*grip;f1.position.z=gap;f2.position.z=-gap;
+}
+
+/* crawler */
+const cr=new THREE.Group();scene.add(cr);
+box(0.3,0.04,0.04,dark,0,0.02,0.1,cr);box(0.3,0.04,0.04,dark,0,0.02,-0.1,cr);
+box(0.28,0.05,0.2,M(0xeef1f2,0.5),0,0.055,0,cr);box(0.282,0.012,0.202,teal,0,0.072,0,cr);
+box(0.05,0.025,0.05,jm,0,0.0925,0,cr);
+const bg=new THREE.Group();bg.position.set(0.165,0.026,0);bg.rotation.x=Math.PI/2;cr.add(bg);
+const brush=cyl(0.026,0.22,M(0x4a3b2a,0.9),bg);box(0.055,0.2,0.008,M(0x7a6248,0.9),0,0,0,brush);
+const led=new THREE.Mesh(new THREE.SphereGeometry(0.012,12,12),new THREE.MeshBasicMaterial({color:0x0d7680}));led.position.set(-0.142,0.06,0);cr.add(led);
+
+/* lines */
+const mkLine=(n,c)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:c,transparent:true,opacity:0.85}));l.visible=false;scene.add(l);return l};
+const monL=mkLine(2,0x0d7680),locL=mkLine(2,0x990f3d),scanL=mkLine(8,0xffb020);
+const setL=(l,pts)=>{const a=l.geometry.attributes.position.array;pts.forEach((p,i)=>{a[i*3]=p.x;a[i*3+1]=p.y;a[i*3+2]=p.z});l.geometry.attributes.position.needsUpdate=true;l.geometry.computeBoundingSphere();l.visible=true};
+
+/* timeline */
+const TXT={plan:['Plan the run','Checks that the glass is dry, the crawler battery is charged and which tables need cleaning.'],
+drive:['Drive to table','The carrier follows the aisle to the next table.'],
+loc:['Localize','The camera reads the tag on the table post and the carrier stops within a few centimetres of its target.'],
+scan:['Scan panel','A depth camera measures tilt and edges, then picks the placement point.'],
+place:['Place crawler','The arm lifts the crawler from the cradle and sets it on the tilted glass. This handoff is the RL research problem.'],
+clean:['Clean table','The crawler sweeps lane by lane and crosses the module gaps. The carrier watches for slip and low battery.'],
+verify:['Verify','The camera and the power reading confirm the gain before moving on.'],
+retrieve:['Retrieve','The arm picks the crawler up and returns it to the cradle to charge.'],
+dock:['Return and charge','After the last table, the carrier goes back to its charger and logs the results.']};
+const ORDER=['plan','drive','loc','scan','place','clean','verify','retrieve','dock'];
+const segs=[];let T=0;
+const add=(ph,tb,dur,fn,sub='')=>{segs.push({ph,tb,t0:T,dur,fn,sub});T+=dur};
+let S;
+const def=()=>{S={cx:DOCK,arm:{m:'rest'},grip:0,cr:{m:'cradle'},dust:[0,0,0],active:-1,charge:0}};
+const clearT=()=>Object.assign(S,{brush:false,mon:false,loc:-1,scan:-1,verify:-1,force:0,bang:0});
+const holdW=(p,q)=>p.clone().addScaledVector(UP.clone().applyQuaternion(q),HOFF);
+const free=(pts,tools)=>t=>{const n=pts.length-1,k=Math.min(n-1,Math.floor(t*n)),f=E(t*n-k);
+ S.arm={m:'free',w:pts[k].clone().lerp(pts[k+1],f),tool:tools[k].clone().lerp(tools[k+1],f).normalize()}};
+function carryPath(i,cx){
+ const K4=panelPos(i,U0,lanes[0]),K3=K4.clone().addScaledVector(NV,0.18),K0=cradle(cx);
+ const K=[K0,K0.clone().add(V(0,0.25,0)),V(cx+0.3,0.8,0.5),K3,K4],Q=qPan(0);
+ return t=>{const n=4,k=Math.min(n-1,Math.floor(t*n)),f=E(t*n-k);
+  const q=k<2?qI.clone():k===2?qI.clone().slerp(Q,f):Q.clone();return{p:K[k].clone().lerp(K[k+1],f),q}}
+}
+add('plan',-1,2.2,()=>{S.arm={m:'rest'}});
+let prev=DOCK;
+for(let i=0;i<3;i++){
+ const cx=TX[i]+0.2,a=prev;
+ add('drive',i,Math.max(2,Math.abs(cx-a)/0.9),t=>{S.cx=a+(cx-a)*E(t);S.arm={m:'rest'};S.cr={m:'cradle'};S.active=i});
+ add('loc',i,1.6,()=>{S.cx=cx;S.loc=i});
+ add('scan',i,2.0,()=>{S.scan=i});
+ const path=carryPath(i,cx),K0=cradle(cx),K4=panelPos(i,U0,lanes[0]),Q4=qPan(0);
+ const hc=holdW(K0,qI),pre=hc.clone().add(V(0,0.08,0)),h4=holdW(K4,Q4),h4n=h4.clone().addScaledVector(NV,0.1);
+ const R0=restW(cx),Md=midW(cx);
+ const panelStart=()=>{S.cr={m:'pose',p:K4.clone(),q:Q4.clone()}};
+ add('place',i,1.0,free([R0,pre],[DOWN,DOWN]),'Reach to the cradle');
+ add('place',i,0.5,free([pre,hc],[DOWN,DOWN]),'Align over the handle');
+ add('place',i,0.4,t=>{S.arm={m:'hold'};S.grip=t},'Grasp');
+ add('place',i,3.2,t=>{const p=path(t);S.cr={m:'pose',p:p.p,q:p.q};S.arm={m:'hold'};S.grip=1;S.force=t>0.9?(t-0.9)*60:0},'Carry over and touch down on the glass');
+ add('place',i,0.5,t=>{panelStart();S.arm={m:'hold'};S.grip=1-t;S.force=6-2*t},'Release and check it is stable');
+ add('place',i,0.4,t=>{panelStart();free([h4,h4n],[NEGN,NEGN])(t);S.force=4},'Lift off');
+ add('place',i,1.2,t=>{panelStart();free([h4n,Md,R0],[NEGN,MIDT,DOWN])(t)},'Fold the arm');
+ add('clean',i,CT,t=>{const tau=t*CT,p=cpose(tau);S.cr={m:'pose',p:panelPos(i,p.u,p.v),q:qPan(p.h)};S.dust[i]=tau;S.arm={m:'rest'};
+  S.brush=true;S.mon=true;S.bang=tau*30;S.force=4+0.5*Math.sin(tau*7)+0.3*Math.sin(tau*17)});
+ add('verify',i,1.6,()=>{panelStart();S.verify=i});
+ add('retrieve',i,1.2,free([R0,Md,h4n],[DOWN,MIDT,NEGN]),'Reach to the crawler');
+ add('retrieve',i,0.4,free([h4n,h4],[NEGN,NEGN]),'Align over the handle');
+ add('retrieve',i,0.4,t=>{panelStart();S.arm={m:'hold'};S.grip=t;S.force=4*(1-t)},'Grasp');
+ add('retrieve',i,3.2,t=>{const p=path(1-t);S.cr={m:'pose',p:p.p,q:p.q};S.arm={m:'hold'};S.grip=1},'Carry back to the cradle');
+ add('retrieve',i,0.4,t=>{S.cr={m:'cradle'};S.arm={m:'hold'};S.grip=1-t},'Release on the cradle');
+ add('retrieve',i,0.4,free([hc,pre],[DOWN,DOWN]),'Lift off');
+ add('retrieve',i,0.8,free([pre,R0],[DOWN,DOWN]),'Fold the arm');
+ prev=cx;
+}
+{const a=prev;add('dock',-1,Math.abs(DOCK-a)/0.9,t=>{S.cx=a+(DOCK-a)*E(t);S.arm={m:'rest'};S.cr={m:'cradle'};S.active=-1});}
+add('dock',-1,2.2,t=>{S.charge=t},'Charging and logging');
+
+function apply(t){
+ def();let cur=segs.length-1;
+ for(let k=0;k<segs.length;k++)if(t<segs[k].t0+segs[k].dur){cur=k;break}
+ for(let k=0;k<cur;k++)segs[k].fn(1);
+ clearT();const s=segs[cur];s.fn(Math.min(1,Math.max(0,(t-s.t0)/s.dur)));S.seg=s;
+}
+
+/* labels */
+const labs=[];
+const addLab=(txt,fn)=>{const e=document.createElement('div');e.className='lab';e.textContent=txt;stage.appendChild(e);labs.push({e,fn})};
+const tw=new THREE.Vector3();
+addLab('Carrier',()=>V(S.cx-0.3,1.2,CZ+0.2));
+addLab('Arm',()=>el.getWorldPosition(tw).clone().add(V(0,0.12,0)));
+addLab('Crawler',()=>cr.position.clone().add(V(0,0.2,0)));
+addLab('Charger',()=>V(DOCK-0.55,0.8,CZ));
+TX.forEach((x,i)=>addLab('Table '+(i+1),()=>V(x+1.5,Y0+SN*PL+0.2,-CS*PL)));
+let showLab=true;
+
+/* render state */
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function render(time){
+ car.position.x=S.cx;for(const w of wheels)w.rotation.y=-S.cx/0.1;
+ let p,q;if(S.cr.m==='cradle'){p=cradle(S.cx);q=qI}else{p=S.cr.p;q=S.cr.q}
+ cr.position.copy(p);cr.quaternion.copy(q);brush.rotation.y=S.bang;
+ led.material.color.setHex(S.brush?0x2ecc71:0x0d7680);
+ if(S.arm.m==='rest')setArm(S.cx,restW(S.cx),DOWN,S.grip);
+ else if(S.arm.m==='hold')setArm(S.cx,holdW(p,q),UP.clone().applyQuaternion(q).negate(),S.grip);
+ else setArm(S.cx,S.arm.w,S.arm.tool,S.grip);
+ for(let i=0;i<3;i++){setDust(i,S.dust[i]);tables[i].ol.visible=S.scan===i||S.verify===i;tables[i].mkr.scale.setScalar(S.loc===i?1+0.15*Math.sin(time*12):1)}
+ const ch=V(S.cx-0.28,0.98,CZ+0.14);
+ monL.visible=locL.visible=scanL.visible=false;
+ if(S.mon)setL(monL,[ch,p.clone().add(V(0,0.08,0))]);
+ if(S.loc>=0)setL(locL,[ch,tables[S.loc].mkr.position]);
+ if(S.scan>=0){const i=S.scan,c=[panelPos(i,0,0),panelPos(i,PW,0),panelPos(i,PW,PL),panelPos(i,0,PL)];setL(scanL,c.flatMap(x=>[ch,x]))}
+ const ph=S.seg.ph;stL.material.color.setHex(ph==='place'||ph==='retrieve'?0x990f3d:ph==='scan'?0xffb020:0x0d7680);
+ dockL.material.color.setHex(ph==='dock'&&S.charge>0?0x2ecc71:0x6a7175);
+ /* hud */
+ const tx=TXT[ph];$('#ph').textContent=tx[0]+(S.seg.tb>=0?' '+(S.seg.tb+1):'');$('#pd').textContent=tx[1];
+ let sub=S.seg.sub;
+ if(ph==='scan')sub='Tilt measured: 23.0°, 4 edges found';
+ if(ph==='loc')sub='Tag found, position error under 2 cm';
+ if(ph==='verify'){const i=S.verify,a=SOIL[i],b=a*0.05;sub=`Soiling ${(a*100).toFixed(0)}% to ${(b*100).toFixed(1)}%, power ${Math.round(RATED*(1-a))} W to ${Math.round(RATED*(1-b))} W`}
+ $('#ps').textContent=sub;
+ const prog=S.dust.map(x=>x/CT),ai=S.active;
+ let bat=100-7*prog.reduce((x,y)=>x+y,0);bat+=(100-bat)*S.charge;
+ const soil=ai>=0?SOIL[ai]*(1-0.95*prog[ai]):null;
+ const gain=prog.reduce((s,x,i)=>s+RATED*SOIL[i]*0.95*x,0);
+ const rows=[['Table',ai>=0?(ai+1)+' of 3':'Charger'],['Crawler battery',bat.toFixed(0)+'%'],['Contact force',S.force.toFixed(1)+' N'],
+  ['Soiling',soil===null?'none active':(soil*100).toFixed(1)+'%'],['Table power',soil===null?'n/a':Math.round(RATED*(1-soil))+' W'],['Gain so far','+'+Math.round(gain)+' W']];
+ $('#read').innerHTML=rows.map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join('');
+}
+
+/* chips and controls */
+$('#chips').innerHTML=ORDER.map(k=>`<button data-k="${k}">${TXT[k][0]}</button>`).join('');
+const seek=$('#seek');seek.max=T.toFixed(2);
+let t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1,view='follow';
+const setPlay=v=>{playing=v;$('#play').textContent=v?'Pause':'Play';$('#play').setAttribute('aria-label',v?'Pause':'Play')};
+setPlay(playing);
+$('#play').onclick=()=>{if(!playing&&t>=T)t=0;setPlay(!playing)};
+$('#restart').onclick=()=>{t=0;setPlay(true)};
+seek.oninput=()=>{t=+seek.value};
+$('#spd').onclick=e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.s;for(const x of $('#spd').children)x.setAttribute('aria-pressed',x===b)};
+$('#view').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;for(const x of $('#view').children)x.setAttribute('aria-pressed',x===b);
+ ctl.enabled=view==='orbit';if(view==='orbit'){ctl.target.copy(look);ctl.update()}};
+$('#labs').onclick=()=>{showLab=!showLab;$('#labs').setAttribute('aria-pressed',showLab);for(const l of labs)l.e.style.display=showLab?'':'none'};
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,cur=S?S.seg.tb:-1;
+ const s=segs.find(x=>x.ph===k&&x.tb===cur&&cur>=0)||segs.find(x=>x.ph===k);t=s.t0+0.001};
+
+/* sizing */
+const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(fit);ro.observe(stage);fit();
+
+/* loop */
+const look=V(-7.6,0.5,0.4),want=V(),wl=V(),pv=V();
+let last=performance.now(),lastChip='';
+function frame(now){
+ const dt=Math.min(0.05,(now-last)/1000);last=now;
+ if(playing){t+=dt*speed;if(t>=T){t=T;setPlay(false)}}
+ apply(t);render(now/1000);
+ if(view!=='orbit'){
+  const cx=S.cx;
+  if(view==='follow'){want.set(cx+1.9,1.9,CZ+2.4);wl.set(cx+0.4,0.55,0.1)}
+  else{want.set(cx+0.95,1.15,CZ+1.25);wl.set(cx+0.1,0.6,0.15)}
+  cam.position.lerp(want,0.07);look.lerp(wl,0.09);cam.lookAt(look);
+ } else ctl.update();
+ R.render(scene,cam);
+ if(document.activeElement!==seek)seek.value=t.toFixed(2);
+ $('#clock').textContent=fmt(t)+' / '+fmt(T);
+ if(S.seg.ph!==lastChip){lastChip=S.seg.ph;for(const b of $('#chips').children)b.classList.toggle('on',b.dataset.k===lastChip)}
+ if(showLab){const w=stage.clientWidth,h=stage.clientHeight;for(const l of labs){pv.copy(l.fn()).project(cam);const vis=pv.z<1&&Math.abs(pv.x)<1.05&&Math.abs(pv.y)<1.05;
+  l.e.style.display=vis?'':'none';if(vis)l.e.style.transform=`translate(${(pv.x+1)/2*w}px,${(1-pv.y)/2*h}px) translate(-50%,-100%)`}}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
