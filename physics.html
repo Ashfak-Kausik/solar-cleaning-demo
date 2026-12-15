@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handoff contact dynamics: xArm 5, gripper, crawler (MuJoCo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f8;--panel:#fff;--ink:#1c2024;--muted:#5f6b76;--line:#d8dde2;--acc:#1f6feb;--ok:#1a7f37;--warn:#9a6700;--bad:#cf222e;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2{font-weight:600;margin:0}
+a{color:var(--acc)}
+button{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;min-height:34px;padding:0 10px;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:1400px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
+.top h1{font-size:20px}
+.meta{font-size:13px;color:var(--muted)}
+.wrap{max-width:1400px;margin:0 auto;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.vp{background:#d4e3ec;border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative}
+#stage{position:relative;height:clamp(360px,60vh,620px)}
+#stage canvas{display:block;width:100%;height:100%}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:13px}
+.hud{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px;max-width:380px}
+.hud b{display:block}
+.hud .mono{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.tag{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:#fff;border-top:1px solid var(--line)}
+.grp{display:flex;gap:3px}
+#seek{flex:1 1 200px;accent-color:var(--acc)}
+#clock{font-family:var(--mono);font-size:12.5px;color:var(--muted);min-width:110px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:4px;padding:0 8px 8px;background:#fff}
+.chips button{min-height:30px;font-size:12px;padding:0 9px}
+.chips button.on{background:#1c2024;border-color:#1c2024;color:#fff}
+aside{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.card h2{font-size:13px;color:var(--muted);margin-bottom:8px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13px}
+.kv span:nth-child(odd){white-space:nowrap}
+.kv span:nth-child(even){font-family:var(--mono);font-size:12.5px;text-align:right}
+#notes{font-size:12.5px;color:var(--warn);margin:6px 0 0}
+canvas.plot{width:100%;height:150px;display:block}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-top:4px}
+.leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+.v-pass{color:var(--ok);font-weight:600}.v-warning{color:var(--warn);font-weight:600}.v-fail{color:var(--bad);font-weight:600}
+#desc{font-size:13px;margin:0 0 8px}
+.below{max-width:1400px;margin:0 auto;padding:0 16px 40px;display:grid;gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.below p,.below li{font-size:13.5px}
+.below p{margin:0 0 8px}
+.below ul{margin:0;padding-left:18px}
+.eq{font-family:var(--mono);font-size:12.5px;background:#f6f8fa;border:1px solid var(--line);border-radius:6px;padding:8px;overflow-x:auto;white-space:nowrap;margin-bottom:8px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+th{font-weight:600;color:var(--muted);background:#fafbfc;position:sticky;top:0}
+td{font-family:var(--mono)}
+td.l{font-family:inherit}
+img.fig{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<h1>Handoff contact dynamics: carrier, xArm 5, gripper and crawler</h1>
+<div class="meta">MD Ashfakul Karim Kausik (Ashfak) · MuJoCo 4.1 physics replay · v0.1, December 2026 · <a href="./">back to the full-loop demo</a></div>
+</div></header>
+
+<main class="wrap">
+<section>
+<div class="vp">
+<div id="stage"><div id="load">Loading physics data…</div><div class="tag">replay of logged MuJoCo states · real time · units SI</div></div>
+<div class="hud"><b id="hname">Scenario</b><span class="mono" id="hph">phase</span></div>
+<div class="ctrl">
+<button id="play">Pause</button><button id="restart">Restart</button>
+<div class="grp" id="spd"><button data-s="0.5" aria-pressed="false">0.5×</button><button data-s="1" aria-pressed="true">1×</button><button data-s="3" aria-pressed="false">3×</button></div>
+<div class="grp" id="view"><button data-v="side" aria-pressed="true">Side</button><button data-v="close" aria-pressed="false">Contact</button><button data-v="cradle" aria-pressed="false">Cradle</button><button data-v="orbit" aria-pressed="false">Orbit</button></div>
+<input id="seek" type="range" min="0" max="1" step="0.0005" value="0" aria-label="Timeline">
+<span id="clock">0.0 / 0.0 s</span>
+</div>
+<div class="chips" id="chips"></div>
+</div>
+</section>
+<aside>
+<div class="card"><h2>Scenario outcome</h2>
+<p id="desc"></p>
+<div class="kv" id="out"></div><p id="notes"></p></div>
+<div class="card"><h2>Contact forces in this run (N, 25 Hz)</h2>
+<canvas class="plot" id="fp"></canvas>
+<div class="leg"><span><i style="background:#1f6feb"></i>tracks on glass</span><span><i style="background:#9a6700"></i>finger pad (max)</span><span><i style="background:#6e4ea3"></i>crawler on cradle</span><span><i style="background:#cf222e"></i>palm on handle</span></div>
+<div class="kv" id="live" style="margin-top:8px"></div></div>
+</aside>
+</main>
+
+<section class="below">
+<div class="grid2">
+<div class="card"><h2>What was simulated</h2>
+<p>Every frame on this page is a logged state of a MuJoCo rigid-body simulation (0.5 ms step), not an animation. The arm is driven by joint torques, and every contact (finger pads on the handle, tracks on the glass, crawler on the cradle, wheels on the floor) is solved by the physics engine with friction.</p>
+<ul>
+<li>Arm: UFACTORY xArm 5. Joint layout, link masses, inertia tensors and joint torque limits (163, 163, 82, 31, 31 N·m) taken from UFACTORY's own xarm_ros2 description files.</li>
+<li>Gripper: parallel, mechanically coupled fingers, 0.61 kg with the wrist link; rubber pads; a 6-axis force sensor at the flange.</li>
+<li>Crawler: 0.78 kg, rubber tracks, 20 mm wide handle; cradle with 25° guide walls on the carrier.</li>
+<li>Carrier: a 27 kg free body on four wheels (about 39 kg with arm and crawler), so it can tip or slide if the arm pushes too hard.</li>
+</ul></div>
+<div class="card"><h2>Control used</h2>
+<p>Free-space moves: joint-space PD with gravity compensation. Near contact: Cartesian impedance in the panel frame (stiff along the glass, soft along the normal) and a guarded touch at 20 mm/s that stops when the wrist force changes by 4 N, then holds a 3 N preload.</p>
+<div class="eq">τ = g(q) + C(q,q̇)q̇ + Jᵀ[K(x_d − x) + D(ẋ_d − ẋ)] + Jᵀ m̂g</div>
+<div class="eq">M(q)q̈ + C(q,q̇)q̇ + g(q) = τ + Σ J_cᵀ F_contact</div>
+<p>The second line is what MuJoCo integrates: the xArm 5 rigid-body dynamics, with the contact forces F_contact solved at every step.</p></div>
+<div class="card"><h2>Main findings</h2>
+<ul>
+<li>Nominal cycle: crawler placed within 2.6 mm and docked within 2.0 mm; quasi-static glass force at most 9.6 N.</li>
+<li>Force control is required: a stiff, position-style arm pushed 15 mm past the glass presses with about 118 N and lifts the carrier's front wheels (6.2° tilt).</li>
+<li>Grip: 5 N per pad drops the crawler, 6 N holds it (friction bound 5.5 N); 6 N is not enough at 3× transfer speed. Use 15 to 20 N.</li>
+<li>Retrieval tolerates 35 mm of aim error across the handle and 20 mm along it; at 40 mm along the handle the crawler is held tilted and misses the cradle.</li>
+<li>Below a track friction of 0.42 (tan 23°) the released crawler slides off; at a 35° tilt even 0.7 is not enough.</li>
+<li>Release spike: the crawler hangs slightly pitched in the fingers, so one end lands first: a 1 to 2 ms peak of about 77 N. Opening the fingers over 0.6 s halves it (38 N).</li>
+</ul></div>
+</div>
+<div class="card"><h2>Design envelopes from the test matrix</h2>
+<img class="fig" src="handoff_design_envelopes.png" alt="Four panels: grip force needed, glass force for compliant and stiff arms, retrieval capture range, and glass friction needed.">
+<p style="margin-top:8px">(a) Grip force per finger pad: 3 to 5 N drop the crawler, 6 N and above hold it. (b) Normal force on the glass after first contact for the compliant arm and a stiff arm driven 5 mm and 15 mm past the glass. (c) Retrieval succeeds up to 35 mm of aim error across the handle. (d) A track-to-glass friction below tan 23° lets the crawler slide off after release.</p></div>
+<div class="card"><h2>All 42 runs (one parameter changed from nominal per run)</h2>
+<div class="tw"><table id="tbl"></table></div>
+<p style="margin-top:8px">Glass force is sampled at 50 Hz (quasi-static) and checked against the 15 N design limit; "impact" is the 1 kHz peak, which lasts 1 to 2 ms. Retrieval-only runs (S7) start with the crawler already on the panel, so they have no placement columns.</p></div>
+<div class="card"><h2>Limits of this model</h2>
+<ul>
+<li>Link collision shapes are not modelled (only the gripper, crawler, cradle, panel and wheels collide); link geometry here is drawn with simple cylinders.</li>
+<li>Joint friction and gearbox reflected inertia are estimates, not UFACTORY values; the arm is torque controlled, which the real xArm offers through its force-control modes with the optional F/T sensor.</li>
+<li>Contact stiffness of rubber pads and friction coefficients are assumed (dry 0.7, handle 0.7) and need lab measurement; impact peaks depend on them.</li>
+<li>The cleaning run itself is skipped: for retrieval the crawler is reset onto the panel at its stop pose, so in runs where placement failed the crawler jumps back onto the panel at that step.</li>
+</ul></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let LBL={}, DATA=null, cur=null, t=0, playing=true, speed=1, view='side';
+const stage=$('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xd4e3ec);
+const cam=new THREE.PerspectiveCamera(40,1,0.01,50);
+const controls=new THREE.OrbitControls(cam,renderer.domElement); controls.enabled=false;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8899aa,0.85));
+const sun=new THREE.DirectionalLight(0xffffff,0.7); sun.position.set(2,4,3); scene.add(sun);
+const root=new THREE.Group(); root.rotation.x=-Math.PI/2; scene.add(root);   // MuJoCo z-up inside root
+const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:.1},o||{}));
+const box=(sx,sy,sz,mat,p)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat);if(p)m.position.set(p[0],p[1],p[2]);return m;};
+function cyl(a,b,r,mat){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const L=A.distanceTo(B);const g=new THREE.CylinderGeometry(r,r,L,20);const m=new THREE.Mesh(g,mat);m.position.copy(A.clone().add(B).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());return m;}
+// floor grid
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(8,8),M(0xb9c3c9)); root.add(fl);
+const grid=new THREE.GridHelper(8,40,0x9aa5ac,0xa9b3b9); grid.rotation.x=Math.PI/2; grid.position.z=0.001; root.add(grid);
+// panel (rebuilt per scenario)
+let panel=null;
+function buildPanel(th,py){
+  if(panel) root.remove(panel);
+  panel=new THREE.Group(); const s=[Math.cos(th),0,Math.sin(th)], n=[-Math.sin(th),0,Math.cos(th)];
+  const e=[0.62,py,0.45]; const c=[e[0]+.5*s[0]-.02*n[0], py, e[2]+.5*s[2]-.02*n[2]];
+  const g=box(1.0,1.6,0.04,M(0x1d3d6e,{roughness:.25,metalness:.3}),c); g.rotation.y=-th; panel.add(g);
+  for(let k=-1;k<=1;k++){const ln=box(1.0,0.004,0.002,M(0xc9d3da),[0,k*0.5,0.021]);g.add(ln);}
+  const fr=box(1.0,0.03,0.05,M(0x9aa3a9),[0,0.815,0]);g.add(fr);const fr2=fr.clone();fr2.position.y=-0.815;g.add(fr2);
+  // legs
+  const low=[e[0]+.05,py,0], high=[e[0]+.95*s[0],py,0];
+  for(const yy of [-0.7,0.7]){panel.add(cyl([low[0],py+yy,0],[low[0],py+yy,e[2]-0.03],0.02,M(0x7d878e)));panel.add(cyl([high[0],py+yy,0],[high[0],py+yy,e[2]+0.95*s[2]-0.03],0.02,M(0x7d878e)));}
+  root.add(panel);
+}
+// carrier
+const carrier=new THREE.Group(); root.add(carrier);
+carrier.add(box(0.62,0.58,0.10,M(0xe9ecee),[0,0,0.15]));
+carrier.add(box(0.60,0.56,0.012,M(0x2b3138),[0,0,0.206]));
+for(const p of [[.232,.245],[.232,-.245],[-.232,.245],[-.232,-.245]]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.07,24),M(0x23272b));w.position.set(p[0],p[1],.085);carrier.add(w);}
+const crM=M(0x59636b);
+carrier.add(box(0.28,0.34,0.01,crM,[-0.16,0,0.205]));
+const a25=25*Math.PI/180;
+for(const sg of [1,-1]){const w=box(0.01,0.34,0.05,crM,[-0.16+sg*(0.13+0.005*Math.cos(a25)+0.025*Math.sin(a25)),0,0.21-0.005*Math.sin(a25)+0.025*Math.cos(a25)]);w.rotation.y=sg*a25;carrier.add(w);
+  const w2=box(0.28,0.01,0.05,crM,[-0.16,sg*(0.16+0.005*Math.cos(a25)+0.025*Math.sin(a25)),0.21-0.005*Math.sin(a25)+0.025*Math.cos(a25)]);w2.rotation.x=-sg*a25;carrier.add(w2);}
+// arm chain (xArm 5 kinematics)
+const armM=M(0xf1f3f4,{roughness:.5}), jM=M(0x30363d);
+const base=new THREE.Group(); base.position.set(0.12,0,0.203); carrier.add(base);
+base.add(cyl([0,0,0],[0,0,0.20],0.065,armM));
+const j1=new THREE.Group(); j1.position.set(0,0,0.267); base.add(j1); j1.add(cyl([0,0,-0.07],[0,0,0.05],0.055,armM));
+const f2=new THREE.Group(); f2.rotation.x=-Math.PI/2; j1.add(f2); const j2=new THREE.Group(); f2.add(j2);
+j2.add(cyl([0,0,-0.065],[0,0,0.065],0.05,jM)); j2.add(cyl([0,0,0],[0.0535,-0.2845,0],0.045,armM));
+const j3=new THREE.Group(); j3.position.set(0.0535,-0.2845,0); j2.add(j3);
+j3.add(cyl([0,0,-0.055],[0,0,0.055],0.045,jM)); j3.add(cyl([0,0,0],[0.0775,0.3425,0],0.04,armM));
+const j4=new THREE.Group(); j4.position.set(0.0775,0.3425,0); j3.add(j4);
+j4.add(cyl([0,0,-0.045],[0,0,0.045],0.038,jM)); j4.add(cyl([0,0,0],[0.076,0.097,0],0.035,armM));
+const f5=new THREE.Group(); f5.position.set(0.076,0.097,0); f5.rotation.x=-Math.PI/2; j4.add(f5); const j5=new THREE.Group(); f5.add(j5);
+j5.add(cyl([0,0,-0.02],[0,0,0.004],0.04,jM));
+j5.add(box(0.06,0.12,0.07,M(0x3b4148),[0,0,0.04])); j5.add(box(0.06,0.09,0.01,M(0x22262a),[0,0,0.08]));
+const padM=M(0x9a6700); const p1=box(0.03,0.008,0.04,padM), p2=box(0.03,0.008,0.04,padM); j5.add(p1); j5.add(p2);
+const joints=[j1,j2,j3,j4,j5];
+// crawler
+const crawler=new THREE.Group(); root.add(crawler);
+crawler.add(box(0.24,0.30,0.06,M(0xe07a10),[0,0,0.046]));
+crawler.add(box(0.22,0.05,0.016,M(0x111111),[0,0.12,0.008])); crawler.add(box(0.22,0.05,0.016,M(0x111111),[0,-0.12,0.008]));
+crawler.add(box(0.02,0.10,0.04,M(0x2f9e44),[0,0,0.096]));
+crawler.add(box(0.03,0.28,0.02,M(0x4a5560),[0.115,0,0.02]));
+// force arrows
+const arG=new THREE.ArrowHelper(new THREE.Vector3(0,0,1),new THREE.Vector3(),0.1,0x1f6feb,0.03,0.02); root.add(arG);
+const arC=new THREE.ArrowHelper(new THREE.Vector3(0,0,1),new THREE.Vector3(),0.1,0x6e4ea3,0.03,0.02); root.add(arC);
+// camera views (MuJoCo coords -> three: (x, z, -y))
+const V=(x,y,z)=>new THREE.Vector3(x,z,-y);
+const VIEWS={side:[V(0.15,-2.1,1.05),V(0.25,0,0.45)], close:[V(0.3,-1.45,1.05),V(0.68,0,0.5)], cradle:[V(-0.45,-0.85,0.95),V(-0.12,0,0.3)]};
+function setView(v){view=v;controls.enabled=(v==='orbit');if(v!=='orbit'){cam.position.copy(VIEWS[v][0]);controls.target.copy(VIEWS[v][1]);cam.lookAt(VIEWS[v][1]);}controls.update();
+  document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener('resize',resize);
+// --- data
+const PHN={settle:'settle',approach_cradle:'approach crawler in cradle',touch_cradle:'guarded touch on handle',grip:'close gripper',lift:'lift out of cradle',transfer:'transfer to panel (joint move)',approach_panel:'approach panel along normal',place_touch:'guarded touch-down on glass',place_hold:'hold 3 N preload',release:'open gripper',retreat:'retreat along normal',observe:'observe crawler',reseat:'crawler at end-of-clean stop',prepick:'move above crawler',approach_pick:'approach handle',touch_pick:'guarded descent on handle',grip2:'close gripper',lift2:'lift off panel',transfer2:'transfer to cradle (joint move)',approach_cradle2:'approach cradle',cradle_touch:'guarded touch-down in cradle',release2:'open gripper',retreat2:'retreat',observe2:'check docked'};
+function frameAt(tt){const F=cur.frames;let lo=0,hi=F.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(F[m][0]<=tt)lo=m;else hi=m;}const a=F[lo],b=F[hi];const u=b[0]>a[0]?Math.min(Math.max((tt-a[0])/(b[0]-a[0]),0),1):0;return [a,b,u];}
+const lerp=(x,y,u)=>x+(y-x)*u;
+function q4(a,o){return new THREE.Quaternion(a[o+1],a[o+2],a[o+3],a[o]);}
+function apply(tt){
+  const [a,b,u]=frameAt(tt);
+  for(let i=0;i<5;i++) joints[i].rotation.z=lerp(a[2+i],b[2+i],u);
+  const f=lerp(a[7],b[7],u); p1.position.set(0,0.054-f,0.105); p2.position.set(0,-0.054+f,0.105);
+  carrier.position.set(lerp(a[8],b[8],u),lerp(a[9],b[9],u),lerp(a[10],b[10],u)); carrier.quaternion.copy(q4(a,11).slerp(q4(b,11),u));
+  crawler.position.set(lerp(a[15],b[15],u),lerp(a[16],b[16],u),lerp(a[17],b[17],u)); crawler.quaternion.copy(q4(a,18).slerp(q4(b,18),u));
+  const Fg=lerp(a[22],b[22],u),Fp=lerp(a[23],b[23],u),Fc=lerp(a[24],b[24],u),Fm=lerp(a[25],b[25],u);
+  const up=new THREE.Vector3(0,0,1).applyQuaternion(crawler.quaternion);
+  arG.visible=Fg>0.5; if(arG.visible){arG.position.copy(crawler.position).add(up.clone().multiplyScalar(-0.02));arG.setDirection(up);arG.setLength(Math.min(0.04+Fg*0.006,0.6),0.03,0.02);}
+  arC.visible=Fc>0.5; if(arC.visible){arC.position.copy(crawler.position).add(up.clone().multiplyScalar(-0.02));arC.setDirection(up);arC.setLength(Math.min(0.04+Fc*0.006,0.6),0.03,0.02);}
+  const ph=DATA.phases[a[1]]; $('hph').textContent=(PHN[ph]||ph)+'  ·  t = '+tt.toFixed(2)+' s';
+  $('live').innerHTML=`<span>Tracks on glass</span><span>${Fg.toFixed(1)} N</span><span>Finger pad (max)</span><span>${Fp.toFixed(1)} N</span><span>Crawler on cradle</span><span>${Fc.toFixed(1)} N</span><span>Palm on handle</span><span>${Fm.toFixed(1)} N</span>`;
+  $('clock').textContent=tt.toFixed(1)+' / '+cur.T.toFixed(1)+' s'; $('seek').value=tt/cur.T;
+  drawPlot(tt);
+}
+// force plot
+const cv=$('fp'), cx=cv.getContext('2d'); let fmax=20;
+function drawPlot(tt){
+  const r=devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight; if(cv.width!==W*r){cv.width=W*r;cv.height=H*r;}
+  cx.setTransform(r,0,0,r,0,0); cx.clearRect(0,0,W,H);
+  const L=34,R=6,T=6,B=18, X=v=>L+(W-L-R)*v/cur.T, Y=v=>T+(H-T-B)*(1-Math.min(v,fmax)/fmax);
+  cx.strokeStyle='#d8dde2';cx.lineWidth=1;cx.font='10.5px IBM Plex Mono, monospace';cx.fillStyle='#5f6b76';
+  const step=fmax>100?50:fmax>40?20:10;
+  for(let v=0;v<=fmax;v+=step){cx.beginPath();cx.moveTo(L,Y(v));cx.lineTo(W-R,Y(v));cx.stroke();cx.fillText(v,4,Y(v)+3);}
+  for(let s=0;s<=cur.T;s+=5){cx.fillText(s+'s',X(s)-6,H-4);}
+  cx.setLineDash([4,3]);cx.strokeStyle='#8a8f96';cx.beginPath();cx.moveTo(L,Y(15));cx.lineTo(W-R,Y(15));cx.stroke();cx.setLineDash([]);
+  for(const [k,col] of [[23,'#9a6700'],[24,'#6e4ea3'],[25,'#cf222e'],[22,'#1f6feb']]){cx.strokeStyle=col;cx.lineWidth=1.4;cx.beginPath();cur.frames.forEach((f,i)=>{const x=X(f[0]),y=Y(f[k]);i?cx.lineTo(x,y):cx.moveTo(x,y);});cx.stroke();}
+  cx.strokeStyle='#1c2024';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(tt),T);cx.lineTo(X(tt),H-B);cx.stroke();
+}
+const fmt=(v,d=1)=>v===null||v===undefined||Number.isNaN(v)?'–':(+v).toFixed(d);
+function outcome(name){
+  const r=DATA.table.find(x=>x.name===name);
+  $('desc').textContent=cur.desc; $('notes').textContent=r.notes?('Flags: '+r.notes):'';
+  $('out').innerHTML=`<span>Verdict</span><span class="v-${r.verdict}">${r.verdict}</span>`+
+   `<span>Placed on panel</span><span>${r.placed===null?'–':r.placed?'yes':'no'}</span><span>Placement error</span><span>${fmt(r.place_err)} mm</span><span>Slide after release</span><span>${fmt(r.slide)} mm</span>`+
+   `<span>Max glass force (50 Hz)</span><span>${fmt(r.glass_place)} N</span><span>Impact peak (1 kHz)</span><span>${fmt(r.glass_impact)} N</span>`+
+   `<span>Picked from panel</span><span>${r.picked?'yes':'no'}</span><span>Docked in cradle</span><span>${r.docked?'yes':'no'} (${fmt(r.dock_err)} mm)</span>`+
+   `<span>Carrier tilt (max)</span><span>${fmt(r.carrier_tilt)}°</span><span>Peak joint torque / limit</span><span>${fmt(r.tau_max*100,0)} %</span>`;
+}
+function select(i){
+  cur=DATA.replays[i]; cur.T=cur.frames[cur.frames.length-1][0]; t=0;
+  buildPanel(cur.theta*Math.PI/180,cur.place_y);
+  fmax=Math.max(20,...cur.frames.map(f=>Math.max(f[22],f[23],f[24],f[25])))*1.08;
+  document.querySelectorAll('#chips button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  $('hname').textContent=LBL[cur.name]||cur.name; outcome(cur.name); apply(0);
+}
+function table(){
+  const h=['Run','Verdict','Placed','Place err (mm)','Slide (mm)','Glass 50 Hz (N)','Impact 1 kHz (N)','Picked','Docked','Dock err (mm)','Cradle (N)','Carrier tilt (°)','Torque / limit'];
+  let s='<thead><tr>'+h.map((x,i)=>`<th class="${i<2?'l':''}">${x}</th>`).join('')+'</tr></thead><tbody>';
+  const yn=v=>v===null||v===undefined?'–':v?'yes':'no';
+  for(const r of DATA.table) s+=`<tr><td class="l">${r.name}</td><td class="l v-${r.verdict}">${r.verdict}${r.notes?' · '+r.notes:''}</td><td>${yn(r.placed)}</td><td>${fmt(r.place_err)}</td><td>${fmt(r.slide)}</td><td>${fmt(r.glass_place)}</td><td>${fmt(r.glass_impact)}</td><td>${yn(r.picked)}</td><td>${yn(r.docked)}</td><td>${fmt(r.dock_err)}</td><td>${fmt(r.cradle)}</td><td>${fmt(r.carrier_tilt)}</td><td>${fmt(r.tau_max*100,0)} %</td></tr>`;
+  $('tbl').innerHTML=s+'</tbody>';
+}
+let last=performance.now();
+function loop(now){const dt=Math.min((now-last)/1000,0.1);last=now;
+  if(cur&&playing){t+=dt*speed;if(t>cur.T)t=0;apply(t);}
+  controls.update(); renderer.render(scene,cam); requestAnimationFrame(loop);}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';};
+$('restart').onclick=()=>{t=0;apply(0);};
+$('seek').oninput=e=>{t=e.target.value*cur.T;apply(t);};
+document.querySelectorAll('#spd button').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;document.querySelectorAll('#spd button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+document.querySelectorAll('#view button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+fetch('physics_data.json').then(r=>r.json()).then(d=>{
+  DATA=d; $('load').remove();
+  LBL={'S0 nominal':'Nominal','S1 stiff, 15 mm over-travel':'Stiff arm, 15 mm too far','S2 grip 5 N':'Weak grip 5 N','S3 fast x3, grip 6 N':'Fast swing, 6 N grip','S5 glass mu 0.35':'Wet glass μ 0.35','S7 percep err across 40 mm':'Aim 40 mm across','S7 percep err along 40 mm':'Aim 40 mm along','S9 tilt 35 deg':'35° panel','S4 tilt est -4 deg':'Tilt estimate −4°'};
+  d.replays.forEach((r,i)=>{const b=document.createElement('button');b.textContent=LBL[r.name]||r.name;b.onclick=()=>select(i);$('chips').appendChild(b);});
+  table(); resize(); setView('side'); select(0); requestAnimationFrame(loop);
+}).catch(e=>{$('load').textContent='Could not load physics_data.json: '+e;});
+})();
+</script>
+</body>
+</html>

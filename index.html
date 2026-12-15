@@ -27,7 +27,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 </style>
 <header class="top"><div class="in">
 <h1>Autonomous rooftop PV cleaning: carrier, arm and crawler</h1>
-<div class="meta">MD Ashfakul Karim Kausik (Ashfak) · full-loop kinematic simulation · v0.2, December 2026</div>
+<div class="meta">MD Ashfakul Karim Kausik (Ashfak) · full-loop kinematic simulation · v0.3, December 2026 · <a href="physics.html" style="color:var(--acc)">contact-dynamics replay (MuJoCo, xArm 5)</a></div>
 </div></header>
 
 <style>
@@ -121,7 +121,7 @@ canvas.plot{width:100%;height:84px;display:block;margin-top:4px}
 <section class="notes">
 <div class="card"><h2>What this page is</h2>
 <p>A kinematic visualisation of the proposed workflow: a mobile manipulator (carrier and 6-axis arm) places a tracked cleaning crawler on each tilted panel table, the crawler sweeps four overlapping lanes, and the arm retrieves it. Arm motion is solved with analytic inverse kinematics from the geometry inputs.</p>
-<p>It is not the physics model. Contact dynamics, friction and RL training are being built separately in MuJoCo; the placement motion shown here is the scripted baseline that the learned policy will be compared against.</p></div>
+<p>It is not the physics model. The arm-crawler handoff (grip, placement on glass, retrieval, docking) is simulated with contact physics in MuJoCo using the xArm 5 dynamics: see the <a href="physics.html" style="color:var(--acc)">contact-dynamics replay and 42-run test matrix</a>. RL training will build on that model.</p></div>
 <div class="card"><h2>Reach check used above</h2>
 <p>Flange point W at placement, shoulder S, glass normal n, placement point 0.14 m up the slope, gripper offset 0.19 m:</p>
 <div class="eq">D = √[(h<sub>e</sub> + 0.14 sinθ + 0.19 cosθ − 0.47)² + (s + 0.14 cosθ − 0.19 sinθ)²]</div>
