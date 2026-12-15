@@ -54,7 +54,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 <section>
 <div class="vp">
 <div id="stage"><div id="load">Loading 3D scene…</div><div class="tc">motion time-compressed ×10 · units SI</div></div>
-<div class="phase"><b id="ph">Plan the run</b><span id="pd">Checks dry glass, crawler battery and the table list.</span><div class="sub" id="ps"></div></div>
+<div class="phase" id="phbox"><b id="ph">Plan the run</b><span id="pd">Checks dry glass, crawler battery and the table list.</span><div class="sub" id="ps"></div></div>
 <div class="ctrl">
 <button id="play">Pause</button><button id="restart">Restart</button>
 <div class="grp" id="spd"><button data-s="1" aria-pressed="true">1×</button><button data-s="2" aria-pressed="false">2×</button><button data-s="4" aria-pressed="false">4×</button></div>
@@ -82,6 +82,12 @@ canvas.plot{width:100%;height:84px;display:block;margin-top:4px}
 .pl{font-size:12px;color:var(--muted);margin-top:8px}
 #log{font-family:var(--mono);font-size:12px;line-height:1.55;max-height:170px;overflow:auto;margin:0;padding:0;list-style:none}
 #log li{border-bottom:1px dotted var(--line);padding:2px 0}
+#log li.f{color:var(--bad)}
+.flt{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.flt button{font-size:12.5px}
+.flt button[aria-pressed=true]{background:var(--bad);border-color:var(--bad)}
+.phase.f{border-color:var(--bad);background:#fff5f5}
+.phase.f b{color:var(--bad)}
 </style>
 <aside>
 <div class="card"><h2>Geometry inputs (Table 5.1)</h2>
@@ -97,6 +103,10 @@ canvas.plot{width:100%;height:84px;display:block;margin-top:4px}
 <div class="pl">Normal force on glass (N, scripted model); dashed line = 15 N limit</div>
 <canvas class="plot" id="c2"></canvas>
 </div>
+<div class="card"><h2>Fault injection</h2>
+<div class="flt" id="flt"><button data-f="slip">Crawler slip</button><button data-f="tag">Tag not found</button><button data-f="force">Glass force &gt; 15 N</button><button data-f="person">Person near arm</button><button data-f="wifi">Wi-Fi drop</button><button data-f="rain">Rain starts</button></div>
+<div class="pl" id="fnote">Injects the fault into the current or next table and jumps to just before it.</div>
+<button id="fclear" style="margin-top:8px;width:100%">Clear fault, back to normal run</button></div>
 <div class="card"><h2>Mission log</h2><ul id="log"></ul></div>
 </aside>
 </main>
@@ -226,10 +236,13 @@ const wheels=[];for(const x of [-0.25,0.25])for(const z of [-0.29,0.29]){const g
 box(0.2,0.12,0.16,M(0x3d4449,0.6),-0.18,0.37,0.12,car);
 const es=cyl(0.03,0.03,M(0xd62828,0.5),car);es.position.set(0.24,0.33,-0.18);cyl(0.035,0.012,M(0xf2c200,0.5),car).position.set(0.24,0.315,-0.18);
 box(0.36,0.015,0.28,M(0x9aa1a6,0.5),0,0.318,0.15,car);box(0.02,0.025,0.26,M(0xc89b3c,0.4,0.6),0.13,0.33,0.15,car);box(0.02,0.025,0.26,M(0xc89b3c,0.4,0.6),-0.13,0.33,0.15,car);
-const mast=cyl(0.015,0.66,alu,car);mast.position.set(-0.27,0.63,0.2);
-box(0.11,0.026,0.026,M(0x1b1b1b,0.4),-0.27,0.97,0.19,car);for(const dx of [-0.035,0.035]){const l=cyl(0.007,0.004,M(0x444444,0.2),car,12);l.rotation.x=Math.PI/2;l.position.set(-0.27+dx,0.97,0.176)}
+const mastLo=cyl(0.02,0.5,alu,car);mastLo.position.set(-0.27,0.56,0.2);
+const mastUp=cyl(0.014,0.5,M(0xd6dadf,0.3,0.7),car);mastUp.position.set(-0.27,0.72,0.2);
+const head=new THREE.Group();head.position.set(-0.27,0.97,0.2);car.add(head);
+box(0.05,0.028,0.05,M(0x2a2d31,0.5),0,-0.03,0,head);box(0.11,0.026,0.026,M(0x1b1b1b,0.4),0,0,0,head);for(const dx of [-0.035,0.035]){const l=cyl(0.007,0.004,M(0x444444,0.2),head,12);l.rotation.x=Math.PI/2;l.position.set(dx,0,0.014)}
+let mastH=0.97;const aimer=new THREE.Object3D();scene.add(aimer);
 const ant=cyl(0.005,0.22,M(0x222222,0.5),car,8);ant.position.set(0.26,0.43,0.2);
-const stL=new THREE.Mesh(new THREE.SphereGeometry(0.02,14,14),new THREE.MeshBasicMaterial({color:0x1f6feb}));stL.position.set(-0.27,1.0,0.2);car.add(stL);
+const stL=new THREE.Mesh(new THREE.SphereGeometry(0.02,14,14),new THREE.MeshBasicMaterial({color:0x1f6feb}));stL.position.set(0,0.025,-0.01);head.add(stL);
 
 /* arm (cobot style) */
 const white=M(0xeceef0,0.45,0.05),jnt=M(0x3a3e44,0.5,0.3),tool=M(0x5b6168,0.45,0.4);
@@ -255,6 +268,12 @@ function setArm(cx,w,tl,grip){
  envL.position.copy(s);envL.rotation.y=psi+Math.PI/2;
 }
 
+/* person, safety zone, rain (fault visuals) */
+const person=new THREE.Group();scene.add(person);const skin=M(0x9c6b4e,0.7),cloth=M(0x35507a,0.8),pants=M(0x2a2a2a,0.8);
+for(const z of [-0.08,0.08]){const l=cyl(0.055,0.82,pants,person,12);l.position.set(0,0.41,z)}const tor=cyl(0.16,0.62,cloth,person,16);tor.position.y=1.13;const hd=new THREE.Mesh(new THREE.SphereGeometry(0.11,16,16),skin);hd.position.y=1.56;hd.castShadow=true;person.add(hd);person.visible=false;
+const ring=new THREE.Mesh(new THREE.RingGeometry(0.97,1.0,64),new THREE.MeshBasicMaterial({color:0xcf222e,side:THREE.DoubleSide,transparent:true,opacity:0.7}));ring.rotation.x=-Math.PI/2;ring.position.y=0.01;ring.visible=false;scene.add(ring);
+const rp=[];const rr=rng(7);for(let k=0;k<900;k++){const x=-12+rr()*24,y=rr()*4,z=-3.5+rr()*7.5;rp.push(V(x,y,z),V(x+0.02,y-0.18,z))}
+const rain=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(rp),new THREE.LineBasicMaterial({color:0x7d97b0,transparent:true,opacity:0.55}));rain.visible=false;scene.add(rain);
 /* crawler */
 const cr=new THREE.Group();scene.add(cr);
 const shell=M(0xf3f3f1,0.5),trk=M(0x1a1a1a,0.9);
@@ -293,42 +312,72 @@ retrieve:['Retrieve','Arm grasps the handle and returns the crawler to the charg
 dock:['Return and charge','Carrier returns to the charger and saves the log.']};
 const ORDER=['plan','drive','loc','scan','place','clean','verify','retrieve','dock'];
 let segs=[],T=0,S;
-const def=()=>{S={cx:DOCK,arm:{m:'rest'},grip:0,cr:{m:'cradle'},dust:[0,0,0],active:-1,charge:0}};
-const clearT=()=>Object.assign(S,{brush:false,mon:false,loc:-1,scan:-1,verify:-1,force:0,bang:0});
+const def=()=>{S={cx:DOCK,arm:{m:'rest'},grip:0,cr:{m:'cradle'},dust:[0,0,0],active:-1,charge:0,rain:false}};
+const clearT=()=>Object.assign(S,{brush:false,mon:false,loc:-1,scan:-1,verify:-1,force:0,bang:0,person:false,tagHidden:-1,wifi:false,slip:false});
 const holdW=(p,q)=>p.clone().addScaledVector(UP.clone().applyQuaternion(q),HOFF);
 const free=(pts,tls)=>t=>{const n=pts.length-1,k=Math.min(n-1,Math.floor(t*n)),f=E(t*n-k);S.arm={m:'free',w:pts[k].clone().lerp(pts[k+1],f),tool:tls[k].clone().lerp(tls[k+1],f).normalize()}};
-function carryPath(i,cx){const K4=panelPos(i,U0,lanes[0]),K3=K4.clone().addScaledVector(NV,0.18),K0=cradle(cx);
- const K=[K0,K0.clone().add(V(0,0.25,0)),V(cx+0.3,0.8,SZ-0.05),K3,K4],Q=qPan(0);
+function carryPath(i,cx){return carryGen(cx,panelPos(i,U0,lanes[0]),qPan(0))}
+function carryGen(cx,K4,Q){const K3=K4.clone().addScaledVector(UP.clone().applyQuaternion(Q),0.18),K0=cradle(cx);
+ const K=[K0,K0.clone().add(V(0,0.25,0)),V(cx+0.3,0.8,SZ-0.05),K3,K4];
  return t=>{const k=Math.min(3,Math.floor(t*4)),f=E(t*4-k);const q=k<2?qI.clone():k===2?qI.clone().slerp(Q,f):Q.clone();return{p:K[k].clone().lerp(K[k+1],f),q}}}
+let FAULT=null;
+function retrieveSeq(add,i,cx,p,q){const path=carryGen(cx,p,q),up=UP.clone().applyQuaternion(q),ng=up.clone().negate(),K0=cradle(cx),hc=holdW(K0,qI),pre=hc.clone().add(V(0,0.08,0)),h4=holdW(p,q),h4n=h4.clone().addScaledVector(up,0.1),R0=restW(cx),Md=midW(cx);
+ const ps=()=>{S.cr={m:'pose',p:p.clone(),q:q.clone()}};
+ add('retrieve',i,1.2,t=>{ps();free([R0,Md,h4n],[DOWN,MIDT,ng])(t)},'reach to crawler');
+ add('retrieve',i,0.4,t=>{ps();free([h4n,h4],[ng,ng])(t)},'align over handle');
+ add('retrieve',i,0.4,t=>{ps();S.arm={m:'hold'};S.grip=t;S.force=4*(1-t)},'grasp, gripper load check');
+ add('retrieve',i,3.2,t=>{const r=path(1-t);S.cr={m:'pose',p:r.p,q:r.q};S.arm={m:'hold'};S.grip=1},'carry back');
+ add('retrieve',i,0.4,t=>{S.cr={m:'cradle'};S.arm={m:'hold'};S.grip=1-t},'set on cradle, charging contacts closed');
+ add('retrieve',i,0.4,free([hc,pre],[DOWN,DOWN]),'lift off');
+ add('retrieve',i,0.8,free([pre,R0],[DOWN,DOWN]),'fold arm')}
 function buildSegs(){
- segs=[];T=0;const add=(ph,tb,dur,fn,sub='')=>{segs.push({ph,tb,t0:T,dur,fn,sub});T+=dur};
+ segs=[];T=0;const add=(ph,tb,dur,fn,sub='',title='',desc='')=>{segs.push({ph,tb,t0:T,dur,fn,sub,title,desc});T+=dur};
+ const fault=(i,dur,fn,title,desc,sub='')=>add('fault',i,dur,fn,sub,title,desc);
+ const clean=(i,a,b)=>add('clean',i,b-a,t=>{const tau=a+t*(b-a),p=cpose(tau);S.cr={m:'pose',p:panelPos(i,p.u,p.v),q:qPan(p.h)};S.dust[i]=tau;S.arm={m:'rest'};S.brush=true;S.mon=true;S.bang=tau*30;S.force=4+0.5*Math.sin(tau*7)+0.3*Math.sin(tau*17)},'4 lanes, pitch 0.24 m');
  add('plan',-1,2.2,()=>{S.arm={m:'rest'}},'dew-point margin 6.2 °C, battery 100%');
  let prev=DOCK;
- for(let i=0;i<3;i++){const cx=TX[i]+U0,a=prev;
+ for(let i=0;i<3;i++){const F=FAULT&&FAULT.table===i?FAULT.type:null,cx=TX[i]+U0,a=prev;
   add('drive',i,Math.max(2,Math.abs(cx-a)/0.9),t=>{S.cx=a+(cx-a)*E(t);S.arm={m:'rest'};S.cr={m:'cradle'};S.active=i});
+  if(F==='tag'){
+   add('loc',i,1.6,()=>{S.cx=cx;S.loc=i;S.tagHidden=i},'no tag detected (sun glare on tag)');
+   add('loc',i,1.4,t=>{S.cx=cx+0.08*Math.sin(t*Math.PI);S.loc=i;S.tagHidden=i},'retry 2: creep +8 cm, re-detect');
+   add('loc',i,1.4,t=>{S.cx=cx-0.08*Math.sin(t*Math.PI);S.loc=i;S.tagHidden=i},'retry 3: creep -8 cm, re-detect');
+   fault(i,2.2,()=>{S.cx=cx;S.tagHidden=i},'Fault: tag not found','No confirmed position after 3 attempts, so the arm never moves. Table skipped and logged for tag cleaning.','arm locked; T'+(i+1)+' skipped');
+   prev=cx;continue}
   add('loc',i,1.6,()=>{S.cx=cx;S.loc=i},'tag pose error 1.4 cm, yaw 0.8°');
   add('scan',i,2.0,()=>{S.scan=i},`plane fit: tilt ${PRM.tilt.toFixed(1)}°, edge ${Y0.toFixed(2)} m`);
   const path=carryPath(i,cx),K0=cradle(cx),K4=panelPos(i,U0,lanes[0]),Q4=qPan(0);
   const hc=holdW(K0,qI),pre=hc.clone().add(V(0,0.08,0)),h4=holdW(K4,Q4),h4n=h4.clone().addScaledVector(NV,0.1),R0=restW(cx),Md=midW(cx);
   const ps=()=>{S.cr={m:'pose',p:K4.clone(),q:Q4.clone()}};
+  const carry=(a,b,dur,sub,f)=>add('place',i,dur,t=>{const p=path(a+(b-a)*t);S.cr={m:'pose',p:p.p,q:p.q};S.arm={m:'hold'};S.grip=1;S.force=f?f(t):0},sub);
   add('place',i,1.0,free([R0,pre],[DOWN,DOWN]),'reach to cradle');
   add('place',i,0.5,free([pre,hc],[DOWN,DOWN]),'align over handle');
   add('place',i,0.4,t=>{S.arm={m:'hold'};S.grip=t},'grasp, gripper load check');
-  add('place',i,3.2,t=>{const p=path(t);S.cr={m:'pose',p:p.p,q:p.q};S.arm={m:'hold'};S.grip=1;S.force=t>0.9?(t-0.9)*60:0},'carry and approach along glass normal');
+  if(F==='person'){carry(0,0.5,1.6,'carry');
+   fault(i,3.4,()=>{const p=path(0.5);S.cr={m:'pose',p:p.p,q:p.q};S.arm={m:'hold'};S.grip=1;S.person=true},'Fault: person near the arm','Camera detects a person inside the 1 m zone. Arm motion pauses and the carrier holds; motion resumes when the zone is clear.','safety zone breached, arm paused');
+   carry(0.5,1,1.6,'zone clear, resume carry',t=>t>0.8?(t-0.8)*30:0)}
+  else carry(0,1,3.2,'carry and approach along glass normal',t=>t>0.9?(t-0.9)*60:0);
+  if(F==='force'){const upP=K4.clone().addScaledVector(NV,0.05);
+   fault(i,0.7,t=>{ps();S.arm={m:'hold'};S.grip=1;S.force=6+12.5*t},'Fault: glass force above 15 N','Touchdown force reached 18.5 N (tilt estimate off by 3°). Arm stops, retracts 5 cm and re-approaches with halved stiffness.','force limit tripped');
+   add('place',i,0.6,t=>{S.cr={m:'pose',p:K4.clone().lerp(upP,E(t)),q:Q4.clone()};S.arm={m:'hold'};S.grip=1},'retract 5 cm along glass normal');
+   add('place',i,1.1,t=>{S.cr={m:'pose',p:upP.clone().lerp(K4,E(t)),q:Q4.clone()};S.arm={m:'hold'};S.grip=1;S.force=t>0.7?(t-0.7)*16:0},'re-approach, stiffness halved; peak 4.8 N')}
   add('place',i,0.5,t=>{ps();S.arm={m:'hold'};S.grip=1-t;S.force=6-2*t},'touchdown, both tracks in contact');
   add('place',i,0.4,t=>{ps();free([h4,h4n],[NEGN,NEGN])(t);S.force=4},'release and lift off');
   add('place',i,1.2,t=>{ps();free([h4n,Md,R0],[NEGN,MIDT,DOWN])(t)},'fold arm');
-  add('clean',i,CT,t=>{const tau=t*CT,p=cpose(tau);S.cr={m:'pose',p:panelPos(i,p.u,p.v),q:qPan(p.h)};S.dust[i]=tau;S.arm={m:'rest'};S.brush=true;S.mon=true;S.bang=tau*30;S.force=4+0.5*Math.sin(tau*7)+0.3*Math.sin(tau*17)},'4 lanes, pitch 0.24 m');
+  if(F==='slip'){const m=mv[2],ta=m.t0+m.d*0.45;clean(i,0,ta);const p0=cpose(ta),ps2=panelPos(i,p0.u,p0.v-0.16),qs=qPan(p0.h),cx2=TX[i]+p0.u;
+   fault(i,1.3,t=>{S.cr={m:'pose',p:panelPos(i,p0.u,p0.v-0.16*E(t)),q:qs.clone()};S.dust[i]=ta;S.arm={m:'rest'};S.slip=true;S.mon=true},'Fault: crawler slip','Track speed and IMU disagree for more than 1 s. Crawler brakes and stops the brush; table marked low grip.','slid 0.16 m down-slope, braked');
+   fault(i,Math.max(1.6,Math.abs(cx2-cx)/0.9),t=>{S.cx=cx+(cx2-cx)*E(t);S.cr={m:'pose',p:ps2.clone(),q:qs.clone()};S.arm={m:'rest'};S.slip=true},'Reposition carrier','Carrier moves along the aisle to line up with the stopped crawler (target: crawler AprilTag).');
+   retrieveSeq(add,i,cx2,ps2,qs);prev=cx2;continue}
+  if(F==='rain'){const m=mv[0],ta=m.t0+m.d*0.4;clean(i,0,ta);const p0=cpose(ta),pr=panelPos(i,p0.u,p0.v),qr=qPan(p0.h),cx2=TX[i]+p0.u;
+   fault(i,1.8,()=>{S.cr={m:'pose',p:pr.clone(),q:qr.clone()};S.dust[i]=ta;S.rain=true;S.mon=true},'Fault: rain starts','Rain sensor trips. No new placements; crawler stops in place to avoid sliding on wet glass.','run will end after collection');
+   fault(i,Math.max(1.6,Math.abs(cx2-cx)/0.9),t=>{S.cx=cx+(cx2-cx)*E(t);S.cr={m:'pose',p:pr.clone(),q:qr.clone()};S.arm={m:'rest'}},'Reposition carrier','Carrier lines up with the crawler to collect it before leaving.');
+   retrieveSeq(add,i,cx2,pr,qr);prev=cx2;break}
+  if(F==='wifi'){const m=mv[6],ta=m.t0+m.d*0.5;clean(i,0,ta);const p0=cpose(ta);
+   fault(i,3.0,()=>{S.cr={m:'pose',p:panelPos(i,p0.u,p0.v),q:qPan(p0.h)};S.dust[i]=ta;S.wifi=true},'Fault: Wi-Fi link lost','No heartbeat for 2 s. Crawler stops in place; its edge and slip protection keep running locally. Link back after 2.6 s.','crawler holding position');
+   clean(i,ta,CT)} else clean(i,0,CT);
   add('verify',i,1.6,()=>{ps();S.verify=i});
-  add('retrieve',i,1.2,free([R0,Md,h4n],[DOWN,MIDT,NEGN]),'reach to crawler');
-  add('retrieve',i,0.4,free([h4n,h4],[NEGN,NEGN]),'align over handle');
-  add('retrieve',i,0.4,t=>{ps();S.arm={m:'hold'};S.grip=t;S.force=4*(1-t)},'grasp');
-  add('retrieve',i,3.2,t=>{const p=path(1-t);S.cr={m:'pose',p:p.p,q:p.q};S.arm={m:'hold'};S.grip=1},'carry back');
-  add('retrieve',i,0.4,t=>{S.cr={m:'cradle'};S.arm={m:'hold'};S.grip=1-t},'set on cradle, charging contacts closed');
-  add('retrieve',i,0.4,free([hc,pre],[DOWN,DOWN]),'lift off');
-  add('retrieve',i,0.8,free([pre,R0],[DOWN,DOWN]),'fold arm');
-  prev=cx}
- {const a=prev;add('dock',-1,Math.abs(DOCK-a)/0.9,t=>{S.cx=a+(DOCK-a)*E(t);S.arm={m:'rest'};S.cr={m:'cradle'};S.active=-1})}
+  retrieveSeq(add,i,cx,K4,Q4);prev=cx}
+ {const a=prev;add('dock',-1,Math.max(1.5,Math.abs(DOCK-a)/0.9),t=>{S.cx=a+(DOCK-a)*E(t);S.arm={m:'rest'};S.cr={m:'cradle'};S.active=-1})}
  add('dock',-1,2.2,t=>{S.charge=t},'charging, log saved');
  $('#seek').max=T.toFixed(2);
 }
@@ -340,7 +389,7 @@ function wrist(){const c=crPose();if(S.arm.m==='rest')return{w:restW(S.cx),tl:DO
 /* labels and overlays */
 const labs=[];const addLab=(txt,fn)=>{const e=document.createElement('div');e.className='lab';e.textContent=txt;stage.appendChild(e);labs.push({e,fn})};
 const tw=V(0,0,0);
-addLab('carrier',()=>V(S.cx-0.3,1.18,CZ+0.2));addLab('6-axis arm',()=>el.getWorldPosition(tw).clone().add(V(0,0.12,0)));addLab('crawler',()=>cr.position.clone().add(V(0,0.2,0)));addLab('charger',()=>V(DOCK-0.58,0.82,SZ+0.15));
+addLab('pan-tilt depth camera',()=>head.getWorldPosition(tw).clone().add(V(0,0.12,0)));addLab('carrier',()=>V(S.cx-0.3,1.18,CZ+0.2));addLab('6-axis arm',()=>el.getWorldPosition(tw).clone().add(V(0,0.12,0)));addLab('crawler',()=>cr.position.clone().add(V(0,0.2,0)));addLab('charger',()=>V(DOCK-0.58,0.82,SZ+0.15));
 TX.forEach((x,i)=>addLab('table T'+(i+1),()=>V(x+1.5,Y0+SN*PL+0.22,-CS*PL)));
 function applyOverlays(){for(const tb of tables){tb.laneL.visible=ovl.lanes;tb.tgt.visible=ovl.lanes;tb.ax.visible=ovl.frames}envL.visible=ovl.env;for(const l of labs)l.e.style.display=ovl.labels?'':'none'}
 const mkLine=(n,c)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:c,transparent:true,opacity:0.85}));l.visible=false;scene.add(l);return l};
@@ -351,15 +400,20 @@ const setL=(l,pts)=>{const a=l.geometry.attributes.position.array;pts.forEach((p
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function render(time){
  car.position.set(S.cx,0,CZ);for(const w of wheels)w.rotation.y=-S.cx/0.11;
- const c=crPose();cr.position.copy(c.p);cr.quaternion.copy(c.q);brush.rotation.y=S.bang;led.material.color.setHex(S.brush?0x2ecc71:0x1f6feb);
+ const c=crPose();cr.position.copy(c.p);cr.quaternion.copy(c.q);brush.rotation.y=S.bang;led.material.color.setHex(S.slip?0xcf222e:S.wifi?0xffb020:S.brush?0x2ecc71:0x1f6feb);
  const wq=wrist();setArm(S.cx,wq.w,wq.tl,S.grip);
- for(let i=0;i<3;i++){setDust(i,S.dust[i]);tables[i].ol.visible=S.scan===i||S.verify===i;tables[i].mk.scale.setScalar(S.loc===i?1+0.15*Math.sin(time*12):1)}
- const chd=V(S.cx-0.27,0.97,CZ+0.18);monL.visible=locL.visible=scanL.visible=false;
- if(S.mon)setL(monL,[chd,c.p.clone().add(V(0,0.08,0))]);
+ for(let i=0;i<3;i++){setDust(i,S.dust[i]);tables[i].ol.visible=S.scan===i||S.verify===i;tables[i].mk.scale.setScalar(S.loc===i?1+0.15*Math.sin(time*12):1);tables[i].mk.material.color.setHex(S.tagHidden===i?0xfff2c0:0xffffff);tables[i].mk.material.opacity=S.tagHidden===i?0.35:1;tables[i].mk.material.transparent=true}
+ person.visible=ring.visible=!!S.person;person.position.set(S.cx+0.85,0,CZ+0.75);ring.position.set(S.cx,0.01,CZ);rain.visible=!!S.rain;rain.position.y=-((time*9)%4)+0.5;scene.background.setHex(S.rain?0x9aa8b3:0xcfe0ea);scene.fog.color.setHex(S.rain?0x9aa8b3:0xcfe0ea);
+ const ph0=S.seg.ph,ti=S.seg.tb;mastH+=((ph0==='scan'?1.17:0.97)-mastH)*0.08;head.position.y=mastH;mastUp.position.y=mastH-0.25;
+ const chd=V(S.cx-0.27,mastH,CZ+0.2);
+ let tgt;if(S.loc>=0)tgt=tables[S.loc].mk.position.clone();else if(ph0==='scan')tgt=panelPos(ti,PW/2,PL/2);else if(['place','clean','verify','retrieve','fault'].includes(ph0))tgt=c.p.clone();else tgt=V(S.cx+2.5,0.4,0);
+ aimer.position.copy(chd);aimer.lookAt(tgt);head.quaternion.slerp(aimer.quaternion,0.12);
+ monL.visible=locL.visible=scanL.visible=false;
+ if(S.mon&&!S.wifi)setL(monL,[chd,c.p.clone().add(V(0,0.08,0))]);
  if(S.loc>=0)setL(locL,[chd,tables[S.loc].mk.position]);
  if(S.scan>=0){const i=S.scan;setL(scanL,[panelPos(i,0,0),panelPos(i,PW,0),panelPos(i,PW,PL),panelPos(i,0,PL)].flatMap(x=>[chd,x]))}
- const ph=S.seg.ph;stL.material.color.setHex(ph==='place'||ph==='retrieve'?0xff5a36:ph==='scan'?0xffb020:0x1f6feb);dockL.material.color.setHex(ph==='dock'&&S.charge>0?0x2ecc71:0x6a7175);
- $('#ph').textContent=TXT[ph][0]+(S.seg.tb>=0?' · T'+(S.seg.tb+1):'');$('#pd').textContent=TXT[ph][1];
+ const ph=S.seg.ph;stL.material.color.setHex(ph==='fault'?0xcf222e:ph==='place'||ph==='retrieve'?0xff5a36:ph==='scan'?0xffb020:0x1f6feb);dockL.material.color.setHex(ph==='dock'&&S.charge>0?0x2ecc71:0x6a7175);
+ const isF=ph==='fault';$('#phbox').classList.toggle('f',isF||S.seg.title.startsWith('Fault'));$('#ph').textContent=(S.seg.title||TXT[ph][0])+(S.seg.tb>=0?' · T'+(S.seg.tb+1):'');$('#pd').textContent=S.seg.desc||TXT[ph][1];
  let sub=S.seg.sub;if(ph==='verify'){const i=S.verify,a=SOIL[i],b=a*0.05;sub=`soiling ${(a*100).toFixed(0)}% → ${(b*100).toFixed(1)}%, ${Math.round(RATED*(1-a))} W → ${Math.round(RATED*(1-b))} W`}
  $('#ps').textContent=sub;
  const prog=S.dust.map(x=>x/CT),ai=S.active;let bat=100-7*prog.reduce((x,y)=>x+y,0);bat+=(100-bat)*S.charge;
@@ -380,7 +434,7 @@ function plots(t){const n=70,dv=[],fv=[];for(let k=0;k<n;k++){const tt=t-20+20*k
  plot($('#c1'),dv,REACH,0.8,'#1f6feb');plot($('#c2'),fv,15,20,'#1a7f37')}
 
 /* mission log */
-function logAt(t){const out=[];let last='';for(const s of segs){if(s.t0>t)break;const key=s.ph+s.tb;if(key!==last){out.push(`<li>${fmt(s.t0)}  ${TXT[s.ph][0]}${s.tb>=0?' · T'+(s.tb+1):''}</li>`);last=key}}return out.reverse().slice(0,12).join('')}
+function logAt(t){const out=[];let last='';for(const s of segs){if(s.t0>t)break;const key=s.ph+s.tb+s.title;if(key!==last){out.push(`<li${s.ph==='fault'?' class="f"':''}>${fmt(s.t0)}  ${s.title||TXT[s.ph][0]}${s.tb>=0?' · T'+(s.tb+1):''}</li>`);last=key}}return out.reverse().slice(0,14).join('')}
 
 /* parameters */
 function reachInfo(){const D=reqD(PRM.tilt,PRM.edge,PRM.stand),m=(REACH-D)/REACH*100,ok=D<=REACH-0.02;
@@ -400,6 +454,12 @@ $('#spd').onclick=e=>{const b=e.target.closest('button');if(!b)return;speed=+b.d
 const look=V(-8,0.5,0.4);
 $('#view').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;for(const x of $('#view').children)x.setAttribute('aria-pressed',x===b);ctl.enabled=view==='orbit';if(ctl.enabled){ctl.target.copy(look);ctl.update()}};
 $('#ovl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.o;ovl[k]=!ovl[k];b.setAttribute('aria-pressed',ovl[k]);applyOverlays()};
+const FPH={tag:'loc',person:'place',force:'place',slip:'clean',rain:'clean',wifi:'clean'};
+$('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f,ph=FPH[f];let tb=S&&S.active>=0?S.active:0;
+ const s0=segs.find(x=>x.ph===ph&&x.tb===tb);if(s0&&t>s0.t0)tb=tb+1;if(tb>2)tb=0;
+ FAULT={type:f,table:tb};buildSegs();const s1=segs.find(x=>x.ph===ph&&x.tb===tb);t=Math.max(0,s1.t0-1);setPlay(true);
+ for(const x of $('#flt').children)x.setAttribute('aria-pressed',x===b);$('#fnote').textContent=`Active: ${b.textContent} on table T${tb+1}.`};
+$('#fclear').onclick=()=>{FAULT=null;buildSegs();t=0;setPlay(true);for(const x of $('#flt').children)x.setAttribute('aria-pressed',false);$('#fnote').textContent='Normal run, no fault injected.'};
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,cur=S?S.seg.tb:-1;const s=segs.find(x=>x.ph===k&&x.tb===cur&&cur>=0)||segs.find(x=>x.ph===k);t=s.t0+0.001};
 const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
 const ro=new ResizeObserver(fit);ro.observe(stage);fit();
