@@ -1,0 +1,43 @@
+name,verdict,notes,placed,place_err,slide,glass_place,glass_impact,picked,docked,dock_err,cradle,carrier_tilt,tau_max
+S0 nominal,pass,,True,2.6,0.0,9.6,76.8,True,True,2.0,25.2,0.0,0.23
+"S1 stiff, 15 mm over-travel",warning,glass force over 15 N; carrier tipped 6.2°; hard cradle contact,True,2.1,0.4,144.2,144.1,True,True,1.8,155.5,6.16,0.45
+"S1b stiff, 5 mm over-travel",warning,glass force over 15 N,True,1.9,0.0,35.2,40.2,True,True,1.9,35.8,0.0,0.23
+S2 grip 3 N,fail,,False,956.7,0.0,0.0,0.0,False,False,954.8,0.0,0.0,0.22
+S2 grip 4 N,fail,,False,956.7,0.0,0.0,0.0,False,False,953.6,0.0,0.0,0.23
+S2 grip 5 N,fail,,False,956.8,0.0,0.0,0.0,False,False,947.8,0.0,0.0,0.24
+S2 grip 6 N,pass,,True,2.4,0.0,7.0,60.9,True,True,2.0,20.4,0.0,0.23
+S2 grip 8 N,pass,,True,2.6,0.0,7.8,76.4,True,True,2.2,13.6,0.0,0.23
+S2 grip 10 N,pass,,True,2.6,0.0,7.0,77.2,True,True,2.2,24.7,0.0,0.23
+S2 grip 15 N,pass,,True,2.6,0.0,7.0,76.6,True,True,2.1,24.9,0.0,0.23
+S2 grip 20 N,pass,,True,2.6,0.0,9.6,76.8,True,True,2.0,25.2,0.0,0.23
+S2 grip 30 N,pass,,True,2.7,0.0,7.0,77.3,True,True,1.9,24.8,0.0,0.23
+S3 fast transfer x2,pass,,True,4.1,0.0,7.0,77.0,True,True,3.8,24.7,0.0,0.23
+S3 fast transfer x3,pass,,True,5.9,0.0,7.0,65.7,True,True,5.6,24.9,0.0,0.24
+"S3 fast x3, grip 6 N",fail,,False,1084.2,0.0,0.0,0.0,False,False,591.0,0.0,0.0,0.24
+S4 tilt est +4 deg,pass,,True,6.3,0.0,7.0,84.0,True,True,1.8,22.8,0.0,0.24
+S4 tilt est -4 deg,pass,,True,1.8,0.0,10.4,99.5,True,True,2.1,24.6,0.0,0.26
+S5 glass mu 0.3,fail,glass force over 15 N,False,487.4,450.7,29.0,75.1,False,False,589.5,0.0,0.0,0.22
+S5 glass mu 0.35,fail,glass force over 15 N,False,515.8,493.7,24.6,73.4,False,False,668.9,0.0,0.0,0.22
+S5 glass mu 0.4,fail,glass force over 15 N,False,493.3,466.8,20.9,71.1,False,False,616.3,0.0,0.0,0.22
+S5 glass mu 0.45,pass,,True,2.6,0.0,8.0,60.7,True,True,2.0,25.2,0.0,0.23
+S5 glass mu 0.5,pass,,True,2.6,0.0,8.3,60.1,True,True,2.0,25.2,0.0,0.23
+S6 stop error 60 mm,warning,glass force over 15 N,True,4.6,0.0,25.7,70.4,True,True,1.5,8.9,0.0,0.23
+S6 stop error 120 mm,warning,hard cradle contact,True,7.6,0.0,7.0,105.9,True,True,4.1,41.1,0.0,0.24
+S7 percep err across 5 mm,pass,,,,,,,True,True,2.1,25.0,0.0,0.25
+S7 percep err across 10 mm,pass,,,,,,,True,True,2.1,25.2,0.0,0.28
+S7 percep err across 20 mm,pass,,,,,,,True,True,2.1,25.0,0.0,0.27
+S7 percep err across 30 mm,pass,,,,,,,True,True,2.1,24.8,0.0,0.26
+S7 percep err across 35 mm,pass,,,,,,,True,True,2.1,24.8,0.0,0.26
+S7 percep err across 40 mm,fail,,,,,,,False,False,955.1,0.0,0.0,0.22
+S7 percep err across 45 mm,fail,,,,,,,False,False,955.1,0.0,0.0,0.21
+S7 percep err along 20 mm,pass,,,,,,,True,True,14.8,16.6,0.0,0.23
+S7 percep err along 40 mm,fail,,,,,,,False,False,57.0,17.2,0.0,0.23
+S7 percep err along 60 mm,fail,,,,,,,False,False,77.2,8.4,0.0,0.23
+S8 payload not set,pass,,True,4.7,0.0,13.3,33.4,True,True,2.1,15.0,0.0,0.24
+S9 tilt 10 deg,pass,,True,2.2,0.0,7.5,79.2,True,True,2.3,24.7,0.0,0.22
+S9 tilt 35 deg,fail,,False,434.1,421.3,14.1,48.9,True,True,1.7,24.5,0.0,0.3
+touch 10 mm/s,pass,,True,2.5,0.0,7.0,65.9,True,True,1.9,22.1,0.0,0.23
+touch 40 mm/s,pass,,True,2.7,0.0,10.7,64.8,True,True,2.1,23.5,0.0,0.23
+touch 80 mm/s,pass,,True,2.8,0.0,12.2,64.6,True,True,2.2,17.1,0.0,0.23
+preload 0 N,pass,,True,2.6,0.0,9.6,60.8,True,True,1.7,8.5,0.0,0.23
+release ramp 0.6 s,warning,glass force over 15 N,True,2.6,0.0,18.9,38.4,True,True,2.0,25.2,0.0,0.23
