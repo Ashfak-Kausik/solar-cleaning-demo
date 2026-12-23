@@ -12,6 +12,10 @@ Phase 2 (later): a UAV carries the cleaner to the panels, picks it up after clea
 
 Astronergy ASTRO N5, 590 W, model CHSM72N(DG)/F-BH: 2278 x 1134 x 30 mm, 2.0 mm front and back glass, aluminium frame. Site A tilt 22.5 deg, about 50 mm gap between modules in a row. Full specifications, sources and open (NULL) values are in our Google Sheet, tab "MIST Site and Panel".
 
+## Demo
+
+Live demo: https://ashfak-kausik.github.io/solar-cleaning-robot/ (source: `index.html`, screenshots in `docs/demo_screenshots/`). It is a kinematic illustration of our Phase 1 and Phase 2 plan, not a physics simulation. Our old arm demo is in `archive/arm-concept/demo/`.
+
 ## Folders
 
 | Folder | What we keep there |
