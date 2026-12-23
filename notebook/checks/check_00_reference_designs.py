@@ -67,7 +67,7 @@ def main():
         if not all(x["reason_" + c].strip() for c in CRITERIA):
             no_reason.append(key)
         scores[key] = values
-    r.claim("the catalogue has 30 entries", len(catalogue) == 30)
+    r.claim("the catalogue has 31 entries", len(catalogue) == 31)
     r.claim("no example is scored twice in one subsystem", len(scores) == len(rows), f"{len(rows)} rows")
     r.claim("every score is a whole number from 1 to 5", not bad_range, str(bad_range or ""))
     r.claim("every weighted total is computed correctly", not bad_total, str(bad_total or ""))
@@ -124,6 +124,12 @@ def main():
                 min(cases) >= 0, f"{len(cases)} cases, {ties} ties")
         r.claim(f"number of ties in ({code}) is the one the entry states",
                 ties == (2 if code == "e" else 0))
+
+    # The lines beside the shortlists must hold text, not blanks
+    kept = re.findall(r"^\*Keep in view:\*(.*)$", shortlist_text, re.M)
+    r.claim("each subsystem has a 'Keep in view' line that names examples",
+            len(kept) == len(CODES) and all("#" in k for k in kept), f"{len(kept)} lines")
+    r.claim("formulas avoid the thin space that GitHub shows as a comma", "\\," not in entry)
 
     # Numbers in the text
     tilt = math.radians(float(site[42]))

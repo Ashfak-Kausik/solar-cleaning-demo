@@ -1,6 +1,6 @@
 # 00: Reference designs, narrowing down
 
-*We compare our 30 catalogued examples, subsystem by subsystem, and keep a short list to study in the theory entries.*
+*We compare the first 30 examples in our catalogue, subsystem by subsystem, and keep a short list to study in the theory entries.*
 
 Status: checked. Date: 2026-12-24. Check script: `checks/check_00_reference_designs.py`.
 
@@ -17,7 +17,7 @@ So we ask a smaller question: **for each part of our robot, which examples teach
 1. **The robot can be studied as five subsystems.** We score each one separately. In reality they affect each other (water changes track friction, for example), and later entries must bring them back together.
 2. **A score is our judgement on a 1 to 5 scale, not a measurement.** The check script proves that the arithmetic is right. It cannot prove that the judgement is right.
 3. **An unknown is not a zero.** If an example does not inform a subsystem, we leave the score blank. If it does but a detail is unpublished, we say so in the reason.
-4. **The site values are for Site A.** The tilt is 22.5 deg (our site inspection) and the gap between modules in a row is about 50.8 mm (2 in, our approximate measurement, to be measured again with calipers).
+4. **The site values are for Site A.** The tilt is 22.5 deg (stated by the site technician, to be measured) and the gap between modules in a row is about 50.8 mm (2 in, our approximate measurement, to be measured again with calipers).
 5. **Friction is dry-contact (Coulomb) friction.** The friction force has a maximum equal to a coefficient times the force pressing the surfaces together. A wet rubber track only follows this roughly.
 
 ## Step 1: The five subsystems
@@ -44,13 +44,13 @@ $$\mu_s \ge n \tan\theta$$
 |---|---|---|---|
 | $\mu_s$ | coefficient of static friction: the largest friction force before sliding, divided by the force pressing the surfaces together | none | NULL for our glass, slide test needed |
 | $n$ | safety factor | none | 1 at the sliding limit; 1.5 as a target (our site sheet, row 65, a choice we can revise) |
-| $\theta$ | tilt of the panel | deg | 22.5 (our site inspection, site sheet row 42) |
+| $\theta$ | tilt of the panel | deg | 22.5 (stated by the site technician, to be measured, site sheet row 42) |
 
 This gives $\mu_s \ge 0.414$ at the limit and $\mu_s \ge 0.621$ with the safety factor.
 
 **Contact pressure.** Paper #16 reports friction against "area density", the mass resting on each unit of rubber area. We convert it to pressure so that we can compare it with our glass:
 
-$$p = \rho_A \, g$$
+$$p = \rho_A g$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
@@ -84,7 +84,7 @@ This gives about 14.0 mm. It assumes that the two edges are level and that no ot
 
 The weighted total is
 
-$$T = \sum_{k=1}^{5} w_k \, s_k$$
+$$T = \sum_{k=1}^{5} w_k s_k$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
@@ -97,9 +97,9 @@ $$T = \sum_{k=1}^{5} w_k \, s_k$$
 
 ## Step 4: What we confirmed at the source
 
-We opened the source pages where a detail could change the ranking. The catalogue in `data/raw/` stays unchanged. The differences are here.
+We opened the source pages where a detail could change the ranking. The table shows what we found. On 2026-12-24 we corrected rows 2, 13 and 16 in `data/raw/catalogue.csv` to match (`decisions.md`, Q5).
 
-| # | Catalogue says | Source says | Effect |
+| # | Catalogue said | Source says | Effect |
 |---|---|---|---|
 | 2 | tilt and size not published | 0 to 15 deg, wet cleaning only, 1440 x 650 x 150 mm [R7] | below our tilt |
 | 13 | MR-XY: 15 deg, 60 mm gap, hard to read | the specification table gives both values for **MR-T1**: 15 deg or less, 60 mm joint, and at most 20 mm between upper and lower panels [R8] | gap confirmed, tilt too low |
@@ -152,8 +152,9 @@ A blank cell means that the example does not inform that subsystem. It does not 
 | 28 | full_coverage_path_planner |  |  |  | 3.30 |  |
 | 29 | Soiling and tilt in Dhaka (thesis) |  |  |  |  |  |
 | 30 | Non-uniform soiling (I-V scanner) |  |  |  |  |  |
+| 31 | UAV cleaning of bird excrement |  |  |  |  |  |
 
-**Not scored:** #10 is unidentified and almost every cell is "?", so there is nothing to judge. #29 and #30 are studies of soiling at MIST, not robots. They inform how often we should clean and how we measure the benefit, so we keep them for the entry on soiling. The catalogue link for #29 answered with an error and the DOI of #30 did not open for us, so both still need checking.
+**Not scored:** #10 is unidentified and almost every cell is "?", so there is nothing to judge. #31 was added after we scored the others, and we have read only its bibliographic record. #29 and #30 are studies of soiling at MIST, not robots. They inform how often we should clean and how we measure the benefit, so we keep them for the entry on soiling. The catalogue link for #29 answered with an error and the DOI of #30 did not open for us, so both still need checking.
 
 ### (a) Body and drive
 
@@ -324,9 +325,9 @@ Two warnings come with the friction numbers:
 
 ## Step 7: Gaps
 
-These are the points that none of our 30 references covers for our case. "Not covered" means not found in the catalogue or in the sources we could open.
+These are the points that none of the 30 references we compared covers for our case. "Not covered" means not found in the catalogue or in the sources we could open.
 
-1. **Bird droppings on 2.0 mm glass.** No reference shows how much water, soaking time or brush pressure removes a dropping without scratching. A recent field study reports that rain alone did not restore output lost to droppings, and that manual cleaning did [R15]. Outside our catalogue we found a paper on a UAV that detects and cleans bird droppings [R16]. We have not read it, and we should add it to the catalogue.
+1. **Bird droppings on 2.0 mm glass.** No reference shows how much water, soaking time or brush pressure removes a dropping without scratching. A recent field study reports that rain alone did not restore output lost to droppings, and that manual cleaning did [R15]. A paper on a UAV that detects and cleans bird droppings [R16] is now #31 in our catalogue. We have read only its record, so it may narrow this gap.
 2. **Crossing gaps of about 50 mm on a 22.5 deg incline.** The examples give one or the other. MR-T1 states 60 mm but only 15 deg [R8]. TEMPUSX is reported to cross 30 cm but only at up to 20 deg [R17]. SR1 states 25 deg, with no gap in our catalogue. SolarCleano F1 lists both 70 cm gaps and pads for 25 deg, but it weighs 80 kg, and the catalogue does not say that both hold together. No one publishes a test of friction while part of the track hangs over a gap.
 3. **Brush force and track grip together.** Paper #15 says that it ignores the effect of the rotating brush on slipping. On our slope the brush pushes on the robot while water lowers the friction.
 4. **Local track load on 2.0 mm glass.** SolarCleano M1 states 3500 Pa, but we found no published limit for a small moving load on dual glass, near an edge or a gap.
@@ -350,7 +351,7 @@ These are the points that none of our 30 references covers for our case. "Not co
 - Dry or wet cleaning, friction alone or added downforce, and which sensors we use. This entry does not decide them.
 - Site values that are NULL in `data/raw/mist_site_panel.csv` and affect these choices: glass type and coating, frame lip height, gap between upper and lower modules, height difference between neighbouring modules, midday glass temperature, and friction and scratch results on our glass.
 - The gap along the row, which is approximate and needs a caliper measurement.
-- Full papers still to read: #14, #20, #22, #23 and the wear study behind #24. Their scores may change.
+- Full papers still to read: #14, #20, #22, #23, #31 and the wear study behind #24 (listed in `data/raw/papers/README.md`). Their scores may change.
 - A second person should score the examples independently before we mark this entry "audited".
 
 ## References
@@ -372,5 +373,5 @@ Pages opened on 2026-12-24 unless a note says otherwise.
 - [R13] #25, arXiv 2509.10979, version 3. https://arxiv.org/abs/2509.10979 (preprint, searched for the relevant passages)
 - [R14] #3, product page. https://circle-bird-kl6j.squarespace.com/ifbot-uav
 - [R15] Solar Energy 321, 115344. https://doi.org/10.1016/j.solener.2026.115344 (read only through a search summary of https://www.pv-magazine.com/2026/11/24/rainfall-alone-cannot-eliminate-bird-dropping-soiling-on-solar-panels-study-finds/)
-- [R16] "UAV-Based Automatic Detection, Localization, and Cleaning of Bird Excrement on Solar Panels", IEEE Transactions on Systems, Man, and Cybernetics: Systems 55(3), 1657 to 1670, 2025. https://doi.org/10.1109/TSMC.2024.3506533 (bibliographic record only, not in our catalogue)
+- [R16] #31, "UAV-Based Automatic Detection, Localization, and Cleaning of Bird Excrement on Solar Panels", IEEE Transactions on Systems, Man, and Cybernetics: Systems 55(3), 1657 to 1670, 2025. https://doi.org/10.1109/TSMC.2024.3506533 (bibliographic record only)
 - [R17] #9, press video page. https://interestingengineering.com/videos/this-little-tank-drives-over-solar-panels-to-scrub-them-clean

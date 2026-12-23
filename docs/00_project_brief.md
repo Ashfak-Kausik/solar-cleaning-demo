@@ -25,4 +25,4 @@ UAV carrying and docking, weight optimisation, and other refinements. We keep th
 
 ## Source of facts
 
-All panel and site numbers come from the Google Sheet tab "MIST Site and Panel". If we need a number that is not there, we add a row first.
+All panel and site numbers come from `data/raw/mist_site_panel.csv` in this repo. If we need a number that is not there, we add a row first.

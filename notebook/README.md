@@ -2,13 +2,14 @@
 
 This is where we work out our solar panel cleaning robot on paper before we build it. Each entry asks one question, reasons through it, and ends with what we now commit to. The notebook is the single source of truth for our design reasoning: if a slide, a model or a drawing disagrees with it, we fix one of them on purpose and record why in `decisions.md`.
 
-Measured facts about our site and panels are kept in `data/raw/mist_site_panel.csv`, exported from our Google Sheet. Entries use those values and do not keep their own.
+Measured facts about our site and panels are kept in `data/raw/mist_site_panel.csv`, and our reference examples in `data/raw/catalogue.csv`. These two files are the master copies, and we edit them here. Entries use those values and do not keep their own.
 
 ## Index
 
 | No. | Title | File | Status |
 |---|---|---|---|
 | 00 | Reference designs, narrowing down | [entry_00_reference_designs.md](entry_00_reference_designs.md) | checked |
+| 01 | Site and panel parameters | [entry_01_site_and_panel_parameters.md](entry_01_site_and_panel_parameters.md) | checked |
 
 What the status means:
 

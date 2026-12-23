@@ -1,4 +1,4 @@
-,Which part of the problem the fact belongs to,The quantity itself,The number or description. NULL means it's needed but nobody has found or measured it yet,"(mm, kg, Pa, V, °C, %)",How far you can trust the value (see below),"Where the value came from, so anyone can check it","How this value affects the robot, or what to do about it",Confused? Open the guide
+,Which part of the problem the fact belongs to,The quantity itself,The number or description. NULL means it's needed but nobody has found or measured it yet,"(mm, kg, Pa, V, °C, %)",How far you can trust the value (see below),"Where the value came from, so anyone can check it","How this value affects the robot, or what to do about it",Status meanings: see notebook/entry_01_site_and_panel_parameters.md
 #,Group,Parameter,Value,Unit,Status,Source,Why it matters / notes,
 1,Panel identity,Manufacturer,Astronergy (Chint New Energy),,Label (photo),Label on MIST module; datasheet,We get the exact datasheet revision from the installer if possible.,
 2,Panel identity,Model,CHSM72N(DG)/F-BH,,Label (photo),Label on MIST module,"DG = dual glass, F = framed.",
@@ -41,7 +41,7 @@
 39,Electrical,Temp. coefficient Isc,0.043,%/deg C,Datasheet,580 to 600 W sheet,,
 40,Electrical,Max system voltage,1500,VDC,Datasheet,580 to 600 W sheet,,
 41,Electrical,Bifaciality factor,NULL,%,NULL: not stated,Datasheet gives only rear-gain scenarios 5 to 25%,,
-42,Site A (brick-tile roof),Tilt,22.5,deg,Site inspection,"our measurement, 23 Dec 2026",We measure with a digital inclinometer on several tables.,
+42,Site A (brick-tile roof),Tilt,22.5,deg,Stated by the site technician (to be measured),"Site technician, 23 Dec 2026",We measure with a digital inclinometer on several tables.,
 43,Site A,Table layout,"2 modules high, portrait (to confirm)",,Photo (to confirm),Site photos,,
 44,Site A,Modules per table (along row),NULL,modules,NULL: to count,,,
 45,Site A,Gap between modules in a row,~50.8 (2 in),mm,Site inspection (approx),our measurement,We measure it exactly; our tracks must bridge it.,

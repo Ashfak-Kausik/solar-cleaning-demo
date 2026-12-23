@@ -10,7 +10,7 @@ Phase 2 (later): a UAV carries the cleaner to the panels, picks it up after clea
 
 ## Our panel
 
-Astronergy ASTRO N5, 590 W, model CHSM72N(DG)/F-BH: 2278 x 1134 x 30 mm, 2.0 mm front and back glass, aluminium frame. Site A tilt 22.5 deg, about 50 mm gap between modules in a row. Full specifications, sources and open (NULL) values are in our Google Sheet, tab "MIST Site and Panel".
+Astronergy ASTRO N5, 590 W, model CHSM72N(DG)/F-BH: 2278 x 1134 x 30 mm, 2.0 mm front and back glass, aluminium frame. Site A tilt 22.5 deg, about 50 mm gap between modules in a row. Full specifications, sources and open (NULL) values are in `data/raw/mist_site_panel.csv`.
 
 ## Demo
 
@@ -35,7 +35,7 @@ For sharing: [video of our Phase 2 mission at 4x speed](docs/demo_phase2.mp4) an
 
 ## Workflow
 
-1. Aligned examples catalogue and site/panel facts (Google Sheet).
+1. Aligned examples catalogue and site/panel facts (`data/raw/`).
 2. Theory and parts selection side by side.
 3. 2 x 2 test rig in the lab, early slide and scratch tests.
 4. Simulation to fix size, payload and parts.

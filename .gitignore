@@ -6,3 +6,6 @@ __pycache__/
 *.SLDASM~
 ~$*
 .DS_Store
+
+# Papers are under copyright, so we do not publish them
+*.pdf

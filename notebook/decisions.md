@@ -45,3 +45,47 @@ We record here every choice that shapes the design. We do not rewrite an old dec
 **Why.** An example that cannot work at 22.5 deg helps us little, so fit comes first. Evidence is next because much of the catalogue is marketing. Safety has a lower weight here only because few sources publish data on it. In the design itself, no scratches and no falls are requirements, not something we trade against other points.
 
 **Affects.** Entry 00, `data/processed/reference_scores.csv` and the shortlists. In entry 00, moving 0.05 of weight between any two criteria never lets an outside example overtake a shortlisted one. In the servicing interface, two examples draw level in 2 of the 20 cases.
+
+### Q5. Where are the master copies of our data?
+
+**Decision.** `data/raw/mist_site_panel.csv` and `data/raw/catalogue.csv` in this repo are now the master copies. We edit them here, not in the Google Sheet. **This replaces the part of Q1** that said we enter facts in the Google Sheet and export them. The rest of Q1 stands.
+
+**Alternatives rejected.** Keeping the Google Sheet as the master and exporting after each change. Keeping both and merging by hand.
+
+**Why.** Two copies drift apart. In the repo, every change to a value has a date and a reason, and the check scripts run on the same file that we edit.
+
+**Affects.** Every entry, both files, and `docs/00_project_brief.md`. With this decision we applied the corrections found in entry 00 to `catalogue.csv`:
+
+- #2 IFBOT M20: rated 0 to 15 deg, wet cleaning only. The size was also filled in from the same page.
+- #13 MULTIFIT: the 15 deg limit and the 60 mm gap belong to MR-T1, not MR-XY.
+- #16: the paper gives 0.85 as the dry hexagon friction in its results but as the wet value in its conclusion. We use 0.76 for wet.
+
+### Q6. Which coordinate frames do we use?
+
+**Decision.** The panel frame has its origin at the lower-left corner of the 2 x 2 block, x along the row to the right, y up the slope, and z out of the glass. The world frame shares the origin and the x axis, and has z straight up. The tilt is a positive rotation about x. Entry 01 gives the full definition.
+
+**Alternatives rejected.** z pointing into the glass, which gives the robot a negative height. An origin at the centre of the block, which makes lane and edge positions harder to read. y pointing down the slope.
+
+**Why.** Positions on the block are never negative, gravity has clear signs, and a person standing below the table sees the axes as drawn.
+
+**Affects.** Every later entry, simulation, CAD and firmware.
+
+### Q7. What range of panels must the robot handle? (OPEN)
+
+**Open decision.** Nothing is fixed yet. Entry 01 proposes these design ranges as a starting point, all "proposed, to be decided":
+
+| Parameter | Proposed range | Unit |
+|---|---|---|
+| tilt | 0 to 30 | deg |
+| module length | 1700 to 2400 | mm |
+| module width | 1000 to 1310 | mm |
+| row gap | 0 to 60 | mm |
+| slope gap | 0 to 60 | mm |
+| frame lip height | 0 to 5 | mm |
+| height mismatch | 0 to 10 | mm |
+
+**Why it is open.** The slope gap, frame lip height and height mismatch are still NULL at MIST, and the ranges for module size are assumed. Wide ranges also cost size and weight.
+
+**What will settle it.** The next roof visit (`docs/measurement_plan.md`), datasheets of other common modules, and the friction limits from entry 02. We then add a new dated decision that replaces this one.
+
+**Affects.** Track length, ground clearance, brush width and the holding force on the slope.
