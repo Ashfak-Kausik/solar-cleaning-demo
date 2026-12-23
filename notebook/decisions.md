@@ -101,3 +101,25 @@ We record here every choice that shapes the design. We do not rewrite an old dec
 **Affects.** Tracks, brush, mass layout, control of starts and stops, and the slide test.
 
 **Input to Q7, which stays open.** With this safety factor, the best wet tread in our catalogue holds up to about 26.9 deg without any brush force. A range up to 30 deg would need better friction, downforce or a smaller factor.
+
+### Q9. Which way does the brush turn?
+
+Status: **proposed**, to be confirmed by the brush force test (`docs/test_plan.md`, test 2).
+
+**Decision.** Where the brush touches the glass, the bristles sweep **down** the slope. The glass then pushes the robot up the slope ($F_b$ negative), which helps it to hold, and dirt and water go downhill. **This replaces the brush-sign part of Q8**, which said that we design for the bad sign until the direction is chosen. The rest of Q8 stands.
+
+**Alternatives rejected.** Sweeping up the slope: the reaction pushes the robot down, and dirt is moved against gravity. Keeping one motor direction: the sign of $F_b$ would then flip each time the robot turns around.
+
+**Why.** Entry 02 shows the effect with a safety factor of 1.5: the friction we need falls from 0.621 to 0.540 with $F_b$ = -0.05 $G$, and to 0.459 with -0.1 $G$. In the wrong direction, +0.1 $G$ raises it to 0.784.
+
+**Consequences.**
+
+- The brush motor reverses when the robot turns around, and must be able to run both ways.
+- Dirt gathers at the lower edge, so the coverage plan (a later entry) ends with a pass along the lower frame.
+- When the robot drives **up** with the brush in front, the bristles sweep dirt towards its own tracks. That is bad for grip and for scratches. We must solve this, for example by cleaning on the way down, or with a guard or wiper in front of the tracks. It is open.
+- When the robot drives **across** the slope, the bristles sweep along the row, so this rule does not apply there.
+- The help is not a safety feature. The tracks must hold without it, because the brush can stop or be lifted.
+
+**What will settle it.** The brush force test measures $N_b$ and $F_b$ in both directions. Entry 03 shows that the help is real only if the brush friction coefficient is above 0.414 at our tilt.
+
+**Affects.** Brush drive, track protection, coverage plan, entry 02 and entry 03.

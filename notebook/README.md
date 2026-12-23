@@ -11,6 +11,7 @@ Measured facts about our site and panels are kept in `data/raw/mist_site_panel.c
 | 00 | Reference designs, narrowing down | [entry_00_reference_designs.md](entry_00_reference_designs.md) | checked |
 | 01 | Site and panel parameters | [entry_01_site_and_panel_parameters.md](entry_01_site_and_panel_parameters.md) | checked |
 | 02 | Static stability on the inclined surface | [entry_02_static_stability_on_inclined_surface.md](entry_02_static_stability_on_inclined_surface.md) | checked |
+| 03 | Contact mechanics and abrasion | [entry_03_contact_mechanics_and_abrasion.md](entry_03_contact_mechanics_and_abrasion.md) | checked |
 
 What the status means:
 

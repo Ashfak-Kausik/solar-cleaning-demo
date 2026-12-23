@@ -37,7 +37,9 @@ A *free-body diagram* shows one body alone with every force that acts on it.
 - **Brush reaction** $F_b$ is the push of the glass on the robot through the brush. We count it **positive when it pushes the robot down the slope**.
 - **Downforce** $F_d$ is an optional push onto the glass, from a fan or suction.
 
-**The sign of $F_b$ depends on how the brush turns.** The glass always pushes against the way the bristles sweep. If the bristles at the glass sweep forward, away from the robot, the glass pushes the robot backward. Driving up the slope, backward means down, so $F_b$ is positive and works against us. If the robot turns around and drives down, the same brush gives a negative $F_b$, which helps to hold it. If it reverses down without turning around, the sign stays positive. Until we choose, we design for the bad sign.
+**The sign of $F_b$ depends on how the brush turns.** The glass always pushes against the way the bristles sweep. By decision Q9 (proposed) the bristles sweep **down the slope** where they touch the glass. The glass then pushes the robot **up** the slope, so $F_b$ is **negative** and helps to hold the robot. For this the brush motor must reverse whenever the robot turns around. If the robot only reverses its driving direction without turning, the motor keeps its direction.
+
+The figure draws $F_b$ in its positive direction, which is the bad case. That case stays in our calculations, because a brush that turns the wrong way pushes the robot down the slope. A brush that has stopped does the same while the robot drives up, because it is dragged along.
 
 Newton's second law along y and z gives
 
@@ -81,7 +83,7 @@ $$\mu_{req,x} = n \frac{\sqrt{(G \sin\theta)^2 + (|F_b| + (G/g) |a_x|)^2}}{G \co
 
 ### The cases side by side
 
-To see the size of each effect we use two example values: an acceleration or braking of 0.5 m/s² and a brush force of 0.1 $G$. **Both are assumed, to be measured.** All rows are for 22.5 deg and $F_d = 0$.
+To see the size of each effect we use two example values: an acceleration or braking of 0.5 m/s² and a brush force of 0.05 $G$ or 0.1 $G$. **All are assumed, to be measured.** All rows are for 22.5 deg and $F_d = 0$.
 
 <!-- cases start -->
 | Case | $a_y$ or $a_x$ (m/s²) | $F_b / G$ | $\mu_{req}$, n = 1 | $\mu_{req}$, n = 1.5 |
@@ -93,6 +95,9 @@ To see the size of each effect we use two example values: an acceleration or bra
 | Braking while driving down | 0.5 | 0 | 0.469 | 0.704 |
 | Braking while driving up | -0.5 | 0 | 0.359 | 0.539 |
 | Driving up, brush pushes down | 0 | 0.1 | 0.522 | 0.784 |
+| Driving up or down, brush pushes up (Q9) | 0 | -0.05 | 0.360 | 0.540 |
+| Driving up or down, brush pushes up (Q9) | 0 | -0.1 | 0.306 | 0.459 |
+| Speeding up while driving up, brush pushes up (Q9) | 0.5 | -0.1 | 0.361 | 0.542 |
 | Driving across, steady, no brush force | 0 | 0 | 0.414 | 0.621 |
 | Driving across, brush along x | 0 | 0.1 | 0.428 | 0.642 |
 | Speeding up while driving up, brush pushes down | 0.5 | 0.1 | 0.578 | 0.866 |
@@ -103,6 +108,8 @@ What we learn:
 - **Steady driving needs exactly as much friction as standing still**, in any direction. Even when the robot drives down, the tracks must push up the slope to hold it back.
 - **Speeding up while driving up and braking while driving down are equally bad.** Both accelerate the robot up the slope. Braking while driving up is the easy case.
 - **The brush matters more than gentle acceleration.** A brush push of a tenth of the weight raises the 1.5 target from 0.621 to 0.784, above every wet value in our catalogue.
+- **Sweeping down the slope turns the brush from a load into a help (Q9).** With $F_b$ = -0.05 $G$ the 1.5 target falls from 0.621 to 0.540, and with -0.1 $G$ to 0.459. The wrong direction costs just as much: 0.784 at +0.1 $G$. These rows leave out the load that the brush takes off the tracks. Entry 03 adds it and finds that the help is real only if the brush friction coefficient is above $\tan\theta$ = 0.414.
+- **We do not count on this help.** The tracks must hold the robot with the brush lifted or stopped, so 0.621 stays our target.
 - **Driving across is kinder to the brush**, because its force is at right angles to gravity.
 
 ### Does the mass matter?
@@ -131,7 +138,7 @@ $$\frac{\partial \mu_{req}}{\partial G} = n \frac{F_d \sin\theta - F_b \cos\thet
 
 ### How hard may the brush push?
 
-Turning the condition around, at steady speed and without downforce:
+This is the bad direction: a brush that turns the wrong way, or has stopped while the robot drives up. Turning the condition around, at steady speed and without downforce:
 
 $$\frac{F_{b,max}}{G} = \frac{\mu_s \cos\theta}{n} - \sin\theta$$
 
@@ -181,7 +188,7 @@ $$F_d \ge \frac{n (G \sin\theta + F_b)}{\mu_s} - G \cos\theta + N_b$$
 | $N_b$ | normal force of the glass on the brush | N | NULL, to be measured |
 | others | as above | | |
 
-So pressing the brush harder costs us twice: it raises $F_b$ and it unloads the tracks. Entry 03 must limit $N_b$ for this reason as well as for scratches.
+So with a brush that pushes down the slope, pressing harder costs us twice: it raises $F_b$ and it unloads the tracks. With the direction of Q9 only the second cost remains. Entry 03 must limit $N_b$ for this reason as well as for scratches.
 
 ## Step 4: Tipping
 
@@ -335,26 +342,9 @@ $$m_s = \frac{p A_s}{g}$$
 
 For three pads of 900 mm² this gives 0.50, 0.99 and 1.98 kg. On the tilted glass the real pressure is lower by the factor $\cos\theta_{slip}$, so we record both.
 
-**What we need:** a spare ASTRO N5 590 W module on a tilting frame that reaches at least 45 deg, an inclinometer, a flat holder with three pads, weights, a spray bottle, a scale, roof dust, clean cloths and a camera.
+**The procedure** is in our test plan, [docs/test_plan.md](../docs/test_plan.md), under "Test 1: slide test", with the material list, the record sheet and the pass rule.
 
-**Procedure**
-
-1. Fix the module to the frame, with a stop at the lower edge to catch the sample. Check that the glass is level along the row.
-2. Zero the inclinometer: read it, turn it by 180 deg and read again. The average of the two sizes removes the zero error.
-3. Measure the hardness and the real contact area of each rubber. For the area, press the inked sample on squared paper.
-4. Clean the rubber and the glass and let them dry. Always use the same method.
-5. Place the holder with its longer side along the slope and the weights low. The holder must obey Step 4 as well: if its centre of mass is higher than $d / \mu_s$, it tips instead of slides and the reading is wrong.
-6. Wait 30 s, the same time for every run (our choice), because rubber can grip more after resting.
-7. Raise the frame slowly and evenly, without jerks. Stop when the sample starts to slide and keeps sliding. Read the angle.
-8. Do 5 runs per combination. Move to a fresh strip of glass each time, and mix the order of the rubbers.
-9. Do all dry runs first, then dusty, then wet. For dust, weigh what we spread on a marked area and record it in g/m². For wet, spray the same amount before every run and record it.
-10. Look at the glass for marks after each rubber, with photos.
-
-**What we record:** date, rubber, tread, hardness, contact area, mass, surface, amount of dust or water, glass temperature, and every single angle. The results go to `data/raw/`, and row 68 of the site file gets the summary.
-
-**How exact is it?** An angle error of 0.5 deg changes $\mu_s$ by about 0.012 near 0.62. That is small compared with the differences between rubbers.
-
-**When does a rubber pass?** We propose: the **lowest** of the 5 readings, on the worst surface, at 3600 Pa, reaches at least 0.621. That covers steady driving without a brush force. When we know $F_b$ and the acceleration, the needed value goes up as in Step 2.
+**When does a rubber pass?** The lowest of 5 readings, on the worst surface, at 3600 Pa, must reach at least 0.621. That is the value for steady driving **without any help from the brush**. The brush may be lifted, stopped or slow to reverse, so we do not lower this target because of Q9.
 
 We do not name a test standard, because we have not checked one at its source.
 
@@ -363,7 +353,7 @@ We do not name a test standard, because we have not checked one at its source.
 **Commits us to:**
 
 - Checking every design against both conditions, sliding and tipping, with $n = 1.5$ as the target.
-- Counting $F_b$ as positive down the slope, and designing for that sign until the brush direction is chosen.
+- Counting $F_b$ as positive down the slope. The brush sweeps down the slope (Q9, proposed), so in normal cleaning $F_b$ is negative. We still design the tracks to hold without this help, and we check the wrong direction as a fault case.
 - Answering slip with contact area, rubber and tread first. We do not add weight for grip.
 - Choosing slow starts uphill and gentle braking downhill in the control software.
 - Running the slide test before we choose a track.
@@ -371,7 +361,7 @@ We do not name a test standard, because we have not checked one at its source.
 **Still open:**
 
 - $\mu_s$ on our glass, dry, dusty and wet (site file row 68).
-- $F_b$ and $N_b$ of a real brush. The 0.1 $G$ used here is only an example.
+- $F_b$ and $N_b$ of a real brush, and whether Q9 is confirmed. The 0.05 $G$ and 0.1 $G$ used here are only examples.
 - The real acceleration and braking of the robot. The 0.5 m/s² used here is only an example.
 - Robot mass, track length, track gauge and centre of mass height.
 - The tilt itself, which is not measured yet (site file row 42).

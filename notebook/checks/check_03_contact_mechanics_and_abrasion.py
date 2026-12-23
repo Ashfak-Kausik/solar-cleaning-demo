@@ -1,0 +1,250 @@
+"""Check entry 03: track pressure, glass bending, brush forces, wear and figures.
+
+Conditions are derived again from balance equations (sympy), the plate formula is
+compared with our own Navier series, and every table and figure is recomputed.
+This does not test the assumptions, for example a plate with small deflections.
+"""
+import csv
+import math
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import sympy as sp
+
+from report import Report
+
+ROOT = Path(__file__).resolve().parents[2]
+ENTRY = ROOT / "notebook/entry_03_contact_mechanics_and_abrasion.md"
+G_ACC = 9.81
+HEADER = "| Symbol | Meaning | Unit | Value or source |"
+BETA, ALPHA = 0.958, 0.1805  # long side / short side = 2.0, simply supported, Poisson's ratio 0.3
+
+
+def read_csv(name, skip=0):
+    with open(ROOT / "data/raw" / name, encoding="utf-8-sig", newline="") as f:
+        for _ in range(skip):
+            f.readline()
+        return {int(r["#"]): r for r in csv.DictReader(f)}
+
+
+def table(entry, name):
+    text = entry.split(f"<!-- {name} start -->")[1].split(f"<!-- {name} end -->")[0]
+    return [[c.strip() for c in line.strip().strip("|").split("|")] for line in text.strip().splitlines()][2:]
+
+
+def same(value, shown):
+    """True if the shown text is the value rounded to the decimals shown."""
+    decimals = len(shown.split(".")[1]) if "." in shown else 0
+    return abs(value - float(shown)) <= 0.5 * 10 ** -decimals * 1.0001
+
+
+def stress(load, t, radius, short, nu=0.3):
+    """Highest flexural stress in Pa; needs radius >= t / 2."""
+    assert radius >= t / 2
+    return 3 * load / (2 * math.pi * t ** 2) * ((1 + nu) * math.log(2 * short / (math.pi * radius)) + BETA)
+
+
+def navier(patches, a, b, nu=0.3, terms=500):
+    """Largest 6 M (stress times t^2) and centre deflection times D, for patches (x, y, lx, ly, load)."""
+    m = np.arange(1, terms)
+    M, N = np.meshgrid(m, m, indexing="ij")
+    al, be = M * np.pi / a, N * np.pi / b
+    q = sum(16 * P / (np.pi ** 2 * M * N * lx * ly) * np.sin(al * x) * np.sin(be * y)
+            * np.sin(al * lx / 2) * np.sin(be * ly / 2) for x, y, lx, ly, P in patches)
+    w = q / (al ** 2 + be ** 2) ** 2
+    xs, ys = np.linspace(a / 2 - 0.3, a / 2 + 0.3, 25), np.linspace(0.2, b - 0.2, 41)
+    sx, sy = np.sin(np.outer(xs, m * np.pi / a)), np.sin(np.outer(ys, m * np.pi / b))
+    moments = [sx @ (w * (u ** 2 + nu * v ** 2)) @ sy.T for u, v in ((al, be), (be, al))]
+    centre = np.sin(m * np.pi / 2) @ w @ np.sin(m * np.pi / 2)
+    return 6 * max(x.max() for x in moments), centre
+
+
+def main():
+    r = Report("Entry 03: contact mechanics and abrasion")
+    entry = ENTRY.read_text(encoding="utf-8")
+    plan = (ROOT / "docs/test_plan.md").read_text(encoding="utf-8")
+    entry02 = (ROOT / "notebook/entry_02_static_stability_on_inclined_surface.md").read_text(encoding="utf-8")
+    decisions = (ROOT / "notebook/decisions.md").read_text(encoding="utf-8")
+    site, catalogue = read_csv("mist_site_panel.csv", 1), read_csv("catalogue.csv")
+    tilt = math.radians(float(site[42]["Value"]))
+    sin, cos, tan = math.sin(tilt), math.cos(tilt), math.tan(tilt)
+    masses = [float(re.match(r"[\d.]+", catalogue[i]["Mass (kg)"])[0]) for i in (1, 2, 6)]
+    load_limit = float(site[23]["Value"])
+    long, short, glass = (float(site[i]["Value"]) / 1000 for i in (7, 8, 13))
+
+    # --- Step 1: tracks -------------------------------------------------------
+    length, width, gauge, height = 0.4, 0.05, 0.3, 0.1
+    r.claim("example sizes are stated and marked assumed", all(
+        re.search(rf"\| mm \| {v}, assumed \|", entry) for v in (400, 50, 300, 100)))
+    along, across = 1 + 6 * height * tan / length, 1 + 2 * height / gauge * tan
+    r.close("highest pressure factor, along", along, 1.62, 0.005)
+    r.close("lower track factor, across", across, 1.28, 0.005)
+    r.close("upper bound for any heading", along * across, 2.07, 0.005)
+    phi = np.linspace(0, np.pi / 2, 181)
+    diagonal = (1 + (along - 1) * np.cos(phi)) * (1 + (across - 1) * np.sin(phi))
+    r.claim("no heading exceeds the upper bound", diagonal.max() < along * across, f"worst heading {diagonal.max():.2f}")
+    wrong = []
+    for m, row in zip(masses, table(entry, "tracks")):
+        normal = m * G_ACC * cos
+        mean = normal / (2 * length * width)
+        values = [m, normal, mean, mean * across, mean * along, mean * along * across, normal * along / load_limit * 1e4]
+        wrong += [(m, v, c) for v, c in zip(values, row) if not same(v, c)]
+    r.claim("every value in the track table is right", not wrong, str(wrong or ""))
+    r.claim("limiting case: on level glass the pressure is even", 1 + 6 * height * math.tan(0) / length == 1)
+    whole = load_limit * long * short
+    r.close("3600 Pa on a whole module, in N", whole, 9300, 5)
+    r.close("20 kg robot as a share of that, in percent", 100 * masses[2] * G_ACC * cos / whole, 1.9, 0.05)
+
+    # --- Step 2: glass ----------------------------------------------------------
+    r.close("long side / short side is 2.0, as the coefficients need", long / short, 2.0, 0.01)
+    side = 0.1  # a small square patch, compared with a circle through its equivalent radius
+    series, _ = navier([(1.0, 0.5, side, side, 1.0)], 2.0, 1.0)
+    # For a square patch the equivalent circle has the same mean of ln(r) as the square
+    grid = (np.arange(400) + 0.5) / 400 * side / 2
+    X, Y = np.meshgrid(grid, grid)
+    radius = math.exp(np.log(np.hypot(X, Y)).mean() + 0.5)
+    r.claim("Roark's formula agrees with our Navier series within 0.2 percent",
+            abs(series / (stress(1.0, 0.001, radius, 1.0) * 0.001 ** 2) - 1) < 0.002,
+            f"series {series:.4f}, formula {stress(1.0, 0.001, radius, 1.0) * 0.001 ** 2:.4f}")
+    _, w = navier([(1.0, 0.5, 0.01, 0.01, 1.0)], 2.0, 1.0)
+    r.close("deflection coefficient from the series", w * 12 * (1 - 0.3 ** 2), ALPHA, 0.0005)
+    one_track = math.sqrt(length * width / math.pi)
+    bound = stress(1.0, 0.002, one_track, short) * 0.002 ** 2
+    strips = max(
+        navier([(long / 2, short / 2 - 0.15, 0.4, 0.05, 0.5), (long / 2, short / 2 + 0.15, 0.4, 0.05, 0.5)], long, short)[0],
+        navier([(long / 2 - 0.15, short / 2, 0.05, 0.4, across / 2),
+                (long / 2 + 0.15, short / 2, 0.05, 0.4, 1 - across / 2)], long, short)[0])
+    r.close("one circle against two track strips, ratio of stress", bound / strips, 1.6, 0.05)
+    loads = [(m * G_ACC * cos, one_track) for m in masses] + [(20 * G_ACC, 0.010), (35 * G_ACC, 0.030)]
+    wrong, stresses = [], []
+    for (P, rad), row in zip(loads, table(entry, "bending")):
+        a = stress(P, glass, rad, short) / 1e6
+        stresses.append((a, a / 2, stress(P, 2 * glass, rad, short) / 1e6))
+        wrong += [(row[0], v, c) for v, c in zip((P, rad * 1000, *stresses[-1]), row[1:]) if not same(v, c)]
+    r.claim("every value in the bending table is right", not wrong and len(stresses) == 5, str(wrong or ""))
+    r.claim("one 4 mm plate has a quarter of the stress", all(abs(a / c - 4) < 1e-9 for a, _, c in stresses))
+    r.close("one spot against a track, 20 kg", stresses[3][0] / stresses[2][0], 1.8, 0.05)
+    r.claim("a knee gives more stress than any robot case", stresses[4][0] > max(x[0] for x in stresses[:4]))
+    r.claim("a lower Poisson's ratio gives a lower stress", stress(1, 0.002, one_track, short, 0.22) < stress(1, 0.002, one_track, short))
+    deflection = ALPHA * loads[2][0] * short ** 2 / (70e9 * 0.004 ** 3) * 1000
+    r.close("deflection for 20 kg in case C, in mm", deflection, 9.4, 0.05)
+    r.claim("this is more than twice the plate thickness, so the formula is outside its range", deflection > 2 * 4)
+    # Even load: Navier series with a patch over the whole plate
+    even = navier([(long / 2, short / 2, long, short, float(site[21]["Value"]) * long * short)], long, short)[0]
+    r.claim("5400 Pa gives 1059 and 265 MPa in the same theory",
+            abs(even / 0.002 ** 2 / 1e6 / 1059 - 1) < 0.005 and abs(even / 0.004 ** 2 / 1e6 / 265 - 1) < 0.005,
+            f"{even / 0.002 ** 2 / 1e6:.0f} and {even / 0.004 ** 2 / 1e6:.0f} MPa")
+    wrong = [(row[0], c) for row in table(entry, "strength")
+             for v, c in zip((stresses[2][0], stresses[2][2], stresses[3][2]), row[3:]) if not same(v / float(row[2]), c)]
+    r.claim("stress ratios are right", not wrong, str(wrong or ""))
+    r.claim("glass type is still NULL in the site file", site[15]["Value"] == "NULL")
+
+    # --- Step 3: brush -------------------------------------------------------------
+    R, dl, x = sp.symbols("R delta x", positive=True)
+    chord = sp.solve(sp.Eq(x ** 2 + (R - dl) ** 2, R ** 2), x)
+    r.claim("contact width is the chord of the brush circle",
+            any(sp.simplify((2 * c) ** 2 - 4 * (2 * R * dl - dl ** 2)) == 0 for c in chord))
+    radius_b, depth, brush = 0.05, 0.005, 0.6
+    strip = 2 * math.sqrt(2 * radius_b * depth - depth ** 2)
+    speed = 2 * math.pi * radius_b * 360 / 60
+    r.close("bristle speed at 360 rpm, in m/s", speed, 1.88, 0.006)
+    wrong = []
+    for pressure, row in zip((9.81, 49.05, 98.1, 1500), table(entry, "brush")):
+        N = pressure * strip * brush
+        F = 0.5 * N
+        values = (pressure, N, N / brush, F, F * (radius_b - depth), F * speed)
+        wrong += [(row[0], v, c) for v, c in zip(values, row[1:]) if not same(v, c)]
+    r.claim("every value in the brush table is right", not wrong, str(wrong or ""))
+    r.claim("limiting case: no interference gives no contact width", 2 * math.sqrt(2 * radius_b * 0 - 0) == 0)
+
+    G, th, n, mt, mb = sp.symbols("G theta n mu_s mu_b", positive=True)
+    Nb = sp.symbols("N_b", nonnegative=True)
+    need = n * (G * sp.sin(th) - mb * Nb) / (G * sp.cos(th) - Nb)
+    slope = sp.simplify(sp.diff(need, Nb) * (G * sp.cos(th) - Nb) ** 2 / (n * G))
+    r.claim("pressing harder helps grip only if mu_b > tan(theta)",
+            sp.simplify(slope - (sp.sin(th) - mb * sp.cos(th))) == 0)
+    r.claim("limiting case: without a brush the need is n tan(theta), as in entry 02",
+            sp.simplify(need.subs(Nb, 0) - n * sp.tan(th)) == 0)
+    fault = sp.solve(sp.Eq(mt * (G * sp.cos(th) - Nb), n * (G * sp.sin(th) + mb * Nb)), Nb)[0]
+    r.claim("fault case limit follows from the force balance",
+            sp.simplify(fault - G * (mt * sp.cos(th) - n * sp.sin(th)) / (mt + n * mb)) == 0)
+    hexagon = float(re.search(r"hexagon grooves [\d.]+/(\d\.\d+)", catalogue[16]["Why it matters for us"])[1])
+    r.close("track friction used for the fault case", hexagon, 0.76, 1e-9)
+    limit = sp.lambdify((G, th, n, mt, mb), fault, "math")
+    wrong = [(m, c) for m, row in zip(masses, table(entry, "fault")) for u, c in zip((0.2, 0.4, 0.6, 0.8), row[1:])
+             if not same(limit(m * G_ACC, tilt, 1.5, hexagon, u), c)]
+    r.claim("every value in the fault table is right", not wrong, str(wrong or ""))
+    r.claim("the microfibre examples stay inside for the lightest robot",
+            98.1 * strip * brush < limit(masses[0] * G_ACC, tilt, 1.5, hexagon, 0.8))
+    r.close("margin of entry 02 at N_b = 0, as a share of G", hexagon * cos / 1.5 - sin, 0.085, 0.0005)
+
+    # --- Step 4: wear -----------------------------------------------------------------
+    K, H, q, w_, vb, vr, p_ = sp.symbols("K H q w v_b v_r p", positive=True)
+    per_area = K * (q / w_) * (vb * w_ / vr) / H  # Archard per area: K p s / H, one pass
+    r.claim("contact width drops out of the wear per pass", w_ not in sp.simplify(per_area).free_symbols
+            and sp.simplify(per_area - K / H * q * vb / vr) == 0)
+    r.close("speed ratio", speed / 0.2, 9.4, 0.05)
+    r.close("passes per second of standing still", 0.2 / strip, 4.6, 0.05)
+    r.close("sliding distance in one pass, in mm", strip * speed / 0.2 * 1000, 411, 0.5)
+    r.close("skid of 1 mm at the mean pressure of 20 kg, in Pa m",
+            masses[2] * G_ACC * cos / (2 * length * width) * 0.001, 4.5, 0.05)
+    r.close("one gentle brush pass, in Pa m", 9.81 * strip * speed / 0.2, 4.0, 0.05)
+    days = [int(d) for d in re.findall(r"\d+", site[57]["Value"])]
+    passes = [25 * 365.25 / d for d in days]
+    r.claim("4 to 6 days give 1520 to 2280 passes in 25 years",
+            days == [4, 6] and abs(passes[0] - 2280) < 5 and abs(passes[1] - 1520) < 5, str([round(p) for p in passes]))
+
+    # --- Step 5, decision Q9 and test plan ------------------------------------------------
+    limits = table(entry, "limits")
+    r.claim("all limits are numbered and marked proposed",
+            [x[0] for x in limits] == [f"L{i}" for i in range(1, 9)] and all(x[-1] == "proposed" for x in limits))
+    q9 = decisions.split("### Q9.")[1]
+    r.claim("Q9 is marked proposed and names what it replaces", "**proposed**" in q9 and "replaces the brush-sign part of Q8" in q9)
+    for share, shown in ((-0.05, "0.540"), (-0.1, "0.459"), (0.1, "0.784")):
+        r.claim(f"Q9 quotes the right need for F_b = {share:g} G", same(1.5 * (sin + share) / cos, shown) and shown in q9)
+    r.claim("the test plan holds the three tests", all(f"## Test {i}:" in plan for i in (1, 2, 3)))
+    r.claim("the slide test moved: entry 02 links to it and no longer holds the steps",
+            "docs/test_plan.md" in entry02 and "Raise the frame slowly" in plan and "Raise the frame slowly" not in entry02)
+    r.claim("slide test numbers agree in both places",
+            all(x in plan and x in entry02 for x in ("0.50, 0.99 and 1.98 kg", "0.621", "1800, 3600 and 7200 Pa")))
+    r.claim("brush test: 12 settings and 60 readings per brush", 3 * 2 * 2 == 12 and "= 12 settings" in plan and "60 readings" in plan)
+    r.claim("the test covers 25 years at one cleaning every 4 days", 2300 >= passes[0] and "2300 passes" in plan)
+    r.claim("the grip threshold in the test plan is tan(theta)", same(tan, "0.414") and "**0.414**" in plan)
+
+    # --- Figures ----------------------------------------------------------------------------
+    with open(ROOT / "data/processed/entry_03_plot_data.csv", encoding="utf-8", newline="") as f:
+        points = [(p["figure"], p["curve"], float(p["x"]), float(p["y"])) for p in csv.DictReader(f)]
+    worst = {}
+    for figure, curve, x_, y in points:
+        if figure == "pressure_vs_area_kPa":
+            expected = float(curve.split()[0]) * G_ACC * cos / (x_ * 1e-4) / 1000 * (along if "peak" in curve else 1)
+        elif figure == "brush_force":
+            expected = float(curve.split()[1]) * x_
+        else:  # on the margin, the available friction equals 1.5 times the need
+            weight = float(curve.split()[0]) * G_ACC
+            expected = y + hexagon * (weight * cos - x_) - 1.5 * (weight * sin + y)
+        worst.setdefault(figure, []).append(abs(expected - y))
+    r.claim("all three data sets of the figures are present", len(worst) == 3, str(sorted(worst)))
+    for figure, errors in worst.items():
+        r.claim(f"plotted data of {figure} follow the equations", max(errors) < 2e-3, f"{len(errors)} points")
+    images = re.findall(r"!\[.+?\]\((.+?)\)", entry)
+    r.claim("both figures exist", len(images) == 2 and all((ENTRY.parent / i).is_file() for i in images))
+
+    # --- Writing rules a script can test --------------------------------------------------------
+    r.claim("no em or en dashes in the entry and the test plan", not re.search("[\u2012-\u2015\u2212]", entry + plan))
+    r.claim("formulas avoid the thin space that GitHub shows as a comma", "\\," not in entry + plan)
+    r.claim("entry ends with its commitments section, then references", re.findall(r"^## (.+)", entry, re.M)[-2:]
+            == ["What this entry commits us to, and what is still open", "References"])
+    parts = re.split(r"^\$\$[^\n]+\$\$$", entry, flags=re.M)[1:]
+    r.claim("every equation, or group of them, is followed by a symbol table",
+            bool(parts) and HEADER in parts[-1] and all(len(p.split(HEADER)[0].strip()) < 220 for p in parts),
+            f"{len(parts)} equations")
+    cited, listed = (set(re.findall(r"\[(R\d)\]", x)) for x in entry.split("## References"))
+    r.claim("every reference is cited and listed", cited == listed, str(sorted(listed)))
+    return r.exit_code()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

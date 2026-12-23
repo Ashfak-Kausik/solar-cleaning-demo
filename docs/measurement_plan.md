@@ -1,6 +1,6 @@
 # Measurement plan: next roof and lab visit
 
-For the team to print (landscape, A4). It covers every value in `data/raw/mist_site_panel.csv` that is NULL or not confirmed. "Row" is the row number in that file. The reasoning is in `notebook/entry_01_site_and_panel_parameters.md`, and the tables here must match it.
+For the team to print (landscape, A4). It covers every value in `data/raw/mist_site_panel.csv` that is NULL or not confirmed. "Row" is the row number in that file. The reasoning is in `notebook/entry_01_site_and_panel_parameters.md`, and the tables here must match it. The lab tests (No. 25 and 26) are described step by step in [test_plan.md](test_plan.md).
 
 ## Before we start
 
@@ -59,7 +59,7 @@ For the team to print (landscape, A4). It covers every value in `data/raw/mist_s
 | 23 | 20 | Mounting hole positions | back of 1 module | tape; calipers for hole size | 2 per hole | mm from the nearest frame corner, on a sketch |
 | 24 | 12 | Cell size | 1 module, through the glass | tape or ruler | 3 cells, both directions | mm, to 1 |
 | 25 | 68 | Friction of track rubbers on this glass | spare 590 W module on a tilting frame | inclinometer and rubber samples (slide test) | 5 per rubber, for dry, dusty and wet glass | deg at which it starts to slide; rubber type and hardness |
-| 26 | 69 | Scratches from candidate brushes | spare 590 W module, marked test areas | brush samples, our own dust, microscope or macro photos (scratch test) | 3 areas per brush, plus 1 area not brushed | photos before and after; brush, force, number of passes |
+| 26 | 69 | Scratches from candidate brushes | spare 590 W module, marked test areas | brush samples, our own dust, microscope or macro photos (scratch test) | 3 areas per brush for dry and 3 for wet, plus 1 area not brushed and 1 cleaned by hand | photos before and after; brush, force, number of passes |
 
 **Questions to the manufacturer or installer**
 
