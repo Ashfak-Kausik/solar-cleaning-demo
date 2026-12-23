@@ -288,6 +288,15 @@ def main():
     q11 = decisions.split("### Q11.")[1]
     r.claim("Q11 is proposed and leaves the open choices open", "Status: **proposed**" in q11 and "not decided here" in q11
             and all(x in q11 for x in ("109 s against 190 s", "12.7% to 16.3%", "8.2%", "74%", "88.5%")))
+    plan = (ROOT / "docs/test_plan.md").read_text(encoding="utf-8")
+    part_d = plan.split("### Part D: a loaded track piece")[1].split("## Test 4:")[0]
+    link = "../docs/test_plan.md#part-d-a-loaded-track-piece"
+    r.claim("entry 05 and Q11 link to test 3, part D", link in entry and link in q11 and "## Test 3:" in plan.split("### Part D: a loaded")[0])
+    highest = [mass * G_ACC * cos / (2 * LT * WT * 1e-6) * (1 + 6 * 100 * tan / LT) for mass in (masses[0], masses[2])]
+    r.claim("part D uses the highest track pressures of entry 03", all(f"{p:.0f} Pa" in part_d for p in highest), str([round(p) for p in highest]))
+    r.claim("part D: loads for a piece of 100 x 50 mm", all(f"**{p * 0.005 / G_ACC:.2f} kg**" in part_d for p in highest))
+    r.claim("part D: 12 rolled areas and 36 drag marks", 2 * 2 * 3 == 12 and 2 * 3 * 2 * 3 == 36 and "= 12 rolled areas" in part_d and "= 36 drag marks" in part_d)
+    r.claim("part D drags at least as far as one turn slides", 40 >= spot.mean() and 110 >= spot.max() and "39 mm" in part_d and "106 mm" in part_d)
     r.claim("friction values match the catalogue", "0.76" in str(catalogue[16]) and "0.5275" in str(catalogue[15]))
     r.claim("no em or en dashes in the entry and in Q11", not re.search("[\u2012-\u2015\u2212]", entry + q11))
     r.claim("formulas avoid the thin space that GitHub shows as a comma", "\\," not in entry)

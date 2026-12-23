@@ -1,10 +1,10 @@
 # Test plan: slide, brush force, scratch and wear, and droppings removal
 
-These are our lab tests, for the team to print and follow. The reasons are in the notebook: [entry 02](../notebook/entry_02_static_stability_on_inclined_surface.md) for the slide test and [entry 03](../notebook/entry_03_contact_mechanics_and_abrasion.md) for the two brush tests, and [entry 04](../notebook/entry_04_soiling_and_removal.md) for the dust and droppings tests. What we measure on the roof is in [measurement_plan.md](measurement_plan.md).
+These are our lab tests, for the team to print and follow. The reasons are in the notebook: [entry 02](../notebook/entry_02_static_stability_on_inclined_surface.md) for the slide test, [entry 03](../notebook/entry_03_contact_mechanics_and_abrasion.md) for the two brush tests, [entry 04](../notebook/entry_04_soiling_and_removal.md) for the dust and droppings tests, and [entry 05](../notebook/entry_05_coverage_and_kinematics.md) for the track piece in test 3, part D. What we measure on the roof is in [measurement_plan.md](measurement_plan.md).
 
 Numbers marked "our choice" are test settings that we picked. We name no test standard as the basis of these tests, because we have not read one at its source.
 
-**Order:** the dust size estimate (test 4, part A) comes first, because tests 3 and 4 use that dust. Test 1 and test 2 can run side by side. Tests 3 and 4 come after test 2, because they use the brush forces found there. The glass samples for test 4 need up to 7 days outdoors, so we put them out early.
+**Order:** the dust size estimate (test 4, part A) comes first, because tests 3 and 4 use that dust. Test 1 and test 2 can run side by side. Tests 3 and 4 come after test 2, because they use the brush forces found there. Test 3, part D, needs no brush. It comes after test 1, which picks the rubber. The glass samples for test 4 need up to 7 days outdoors, so we put them out early.
 
 ## Stay safe
 
@@ -160,6 +160,50 @@ A setting that fails late is not useless: we record the passes it survived. The 
 |   |   |   |   |   |   |   |   |   |   |
 |   |   |   |   |   |   |   |   |   |   |
 
+### Part D: a loaded track piece
+
+The brush test above is the main part of test 3. We call this one part D so that nobody mixes it up with parts A to C of test 4.
+
+**Question:** does a track harm the glass when it rolls over dust that is not brushed yet (decision [Q11](../notebook/decisions.md)), and when it skids in a turn ([entry 05](../notebook/entry_05_coverage_and_kinematics.md), Step 3)?
+
+**What we vary**
+
+- Rubber: the best one or two from test 1.
+- Pressure: **2278 Pa and 7347 Pa**, the highest track pressures of entry 03 for the 6.2 kg and the 20 kg example robot, heading along the slope.
+- Movement: *rolled*, or *dragged* over 10, 40 or 110 mm (our choice). In entry 05, one 90 deg turn slides over the glass by 39 mm on average and 106 mm at the worst spot.
+- Surface: dry with dust, and wet with dust, with the dust batch and the amounts of the brush test.
+
+For each rubber, with 3 repeats, that is 2 pressures x 2 surfaces x 3 = 12 rolled areas, and 2 pressures x 3 distances x 2 surfaces x 3 = 36 drag marks. All of them lie on the same kind of glass as the brush areas, next to one area that is never touched and one that is only cleaned by hand.
+
+**What we need:** as for the brush test, and a flat track piece of 100 x 50 mm on a stiff holder, weights, a guide rail, and a spring scale for the drag force. On level glass, 5000 mm² of rubber needs **1.16 kg** for 2278 Pa and **3.74 kg** for 7347 Pa, holder included. For a tread, we use the area that really touches (test 1, step 3) and change the mass to match.
+
+**Procedure**
+
+1. **Write down the pass rule below and sign the date before the first pass.** Do part D after test 1 and after the dust estimate (test 4, part A).
+2. Clean, mark and inspect all areas at 0 passes, exactly as in the brush test.
+3. Spread the weighed dust. Renew it every 100 rolled passes, and before every new drag mark.
+4. **Rolled:** push a short loaded track loop along the rail without slipping. If we do not have a loop yet, set the loaded piece down and lift it straight up again, because that is what a rolling track does to the glass (entry 03, Step 4). Record which of the two we used. Inspect at 100, 500, 1000 and 2300 passes.
+5. **Dragged:** set the loaded piece down and pull it sideways over the chosen distance with the spring scale. Record the force. Lift it, bring it back through the air, and repeat on the same mark. Inspect after 1, 10 and 100 drags.
+6. Inspect like the brush areas: rinse, clean with a wet soft cloth without pressing, let it dry, then lamp from the side and microscope or macro photos at the same spots.
+7. Look at the rubber too: grit that is pressed into it.
+
+**Pass (proposed), fixed before the test:** the checks "by eye" and "microscope or macro photo" of the brush test, in all 3 repeats.
+
+| Result | What it means |
+|---|---|
+| Rolled passes at 2300 passes, dry and wet, at both pressures | Rolling over unbrushed dust does not harm the glass. The reason for Q11 that concerns scratches falls away, and we look at the faster lane order again. |
+| Rolled fails | Q11 stands. We must also protect the strip at the upper edge, where the tracks still roll on dust. |
+| Dragged fails at any distance | Limit L1 stays: no skid turns on dusty glass. We record the shortest distance and the fewest drags that left a mark. |
+| Dragged passes at 110 mm and 100 drags, dry and wet, at both pressures | We may look at L1 again in a new dated decision. |
+
+The drag force divided by the load also gives the sideways friction coefficient, which is NULL in entry 05.
+
+| Area | Rubber | Pressure (Pa) | Rolled (loop, or set down and lifted) or dragged (mm) | Dry or wet | Dust (g/m²) | Passes or drags | Drag force (N) | New lines by eye | Scratches in photos | Coating gone? | Photo No. |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |   |   |
+
 ## Test 4: droppings removal test
 
 **Question:** how long must a bird dropping soak, how much water does it need, and how short can the brushing be, so that nothing is left on the glass? We also need to know our dust, so part A comes first.
@@ -237,6 +281,6 @@ This small part gives the dust numbers for our choice between dry and wet cleani
 ## After the tests
 
 1. We save every single reading in `data/raw/`, not only the averages, with the date and the instrument. We do not write people's names.
-2. The summary goes into `data/raw/mist_site_panel.csv`: row 68 for the slide test and row 69 for the scratch test. The dust and droppings results get new rows.
-3. We update entries 02, 03 and 04, and add a dated decision that confirms or replaces Q9 and Q10.
+2. The summary goes into `data/raw/mist_site_panel.csv`: row 68 for the slide test and row 69 for the scratch test. The dust, droppings and track piece results get new rows.
+3. We update entries 02 to 05, and add a dated decision that confirms or replaces Q9, Q10 and Q11.
 4. We run `python notebook/checks/run_all.py`.

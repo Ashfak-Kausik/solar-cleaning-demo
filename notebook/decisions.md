@@ -150,11 +150,11 @@ Status: **proposed**, to be confirmed by the brush force test (`docs/test_plan.m
 
 ### Q11. In which order do we clean the lanes, and where does the robot start?
 
-Status: **proposed**, to be confirmed by the upper edge height (site file row 48) and by the scratch and wear test (`docs/test_plan.md`, test 3).
+Status: **proposed**, to be confirmed by the upper edge height (site file row 48) and by the loaded track piece test ([test 3, part D](../docs/test_plan.md#part-d-a-loaded-track-piece)).
 
 **Decision.** For lanes up and down the slope, each lane is brushed **from the top down**. The robot then drives back up in the lane that it has just cleaned, with the brush lifted or stopped, and moves over at the top. It starts at an **upper corner**, with the brush pointing down the slope. If a person cannot reach the upper edge safely in Phase 1, it starts at a lower corner and first climbs one lane. This answers the third open point of Q10.
 
-**Alternatives rejected.** Brushing up and down in turn: it is faster (109 s against 190 s for the example robot), but the tracks roll over dust on 12.7% to 16.3% of the glass, against 8.2%. We come back to it if test 3 shows that rolling over dust does no harm.
+**Alternatives rejected.** Brushing up and down in turn: it is faster (109 s against 190 s for the example robot), but the tracks roll over dust on 12.7% to 16.3% of the glass, against 8.2%. We come back to it if test 3, part D, shows that rolling over dust does no harm.
 
 **Why.** Going down, the brush leads, so the tracks follow on brushed glass (entry 05, Step 5).
 
@@ -166,6 +166,6 @@ Status: **proposed**, to be confirmed by the upper edge height (site file row 48
 
 **Still open, and not decided here.** Lane direction, the mechanism for the sideways move, and the way to reach the upper edge. Q10 alone covers only 88.5% of the glass, so "full coverage" needs one more part or move. Entry 05 compares the options.
 
-**What will settle it.** The height of the upper edge, and a test of a loaded track piece on dusty glass, which we must still add to test 3.
+**What will settle it.** The height of the upper edge, and a loaded track piece rolled over dusty glass ([test 3, part D](../docs/test_plan.md#part-d-a-loaded-track-piece)).
 
-**Affects.** Coverage plan, brush lift, placement in both phases, entry 06 and entry 09.
+**Affects.** Coverage plan, brush lift, placement in both phases, entry 07 and entry 10.

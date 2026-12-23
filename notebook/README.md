@@ -15,7 +15,15 @@ Measured facts about our site and panels are kept in `data/raw/mist_site_panel.c
 | 04 | Soiling and removal | [entry_04_soiling_and_removal.md](entry_04_soiling_and_removal.md) | checked |
 | 05 | Coverage and kinematics | [entry_05_coverage_and_kinematics.md](entry_05_coverage_and_kinematics.md) | checked |
 
-Planned next: entry 06 is gap and step crossing, and entry 09 is edge sensing. Entries 07 and 08 have no title yet.
+Planned entries, not started yet:
+
+| No. | Title |
+|---|---|
+| 06 | Candidate concepts |
+| 07 | Gap and step crossing |
+| 08 | Traction and drive sizing |
+| 09 | Energy and water budget |
+| 10 | Edge sensing and fall prevention |
 
 What the status means:
 

@@ -14,7 +14,7 @@ The short answer: two tracks and one brush cannot do it. With our example sizes,
 
 ## Modelling assumptions made in this entry
 
-1. **The block is one flat rectangle.** The robot crosses both gaps without trouble. Entry 06 checks that.
+1. **The block is one flat rectangle.** The robot crosses both gaps without trouble. Entry 07 will check that.
 2. **A spot counts as brushed when the brush has touched it once.** Whether one pass is enough is a question for tests 3 and 4.
 3. **The robot follows its path exactly.** Real position errors need more overlap.
 4. **Lane changes are pure sideways moves.** Step 3 asks which mechanisms can do that.
@@ -236,7 +236,7 @@ One lane change by turning needs two turns of 90 deg. So **turning at the end of
 Two numbers help to judge them:
 
 - **Turntable plate:** to stay at our yardstick of 3600 Pa (site file row 23), a round plate needs a diameter of at least 141, 202 or 253 mm for 6.2, 12.7 or 20 kg. This is for even pressure. The slope makes the lower side press harder.
-- **Crossed wheels:** wheels have much smaller contacts than tracks, so they may break limit L4. Entry 06 and a contact print must check this.
+- **Crossed wheels:** wheels have much smaller contacts than tracks, so they may break limit L4. Entry 08 and a contact print must check this.
 
 ## Step 4: Reaching the edges
 
@@ -309,7 +309,7 @@ Going down, the brush leads and the tracks follow on brushed glass. Going up in 
 
 ## Step 6: How early must the robot see an edge?
 
-Here we only need the distance for the plan. Sensors come in entry 09. From the moment a sensor could see the edge, the robot still moves by
+Here we only need the distance for the plan. Sensors come in entry 10. From the moment a sensor could see the edge, the robot still moves by
 
 $$d_{stop} = v_r t_r + \frac{v_r^2}{2 a_b}$$
 
@@ -349,7 +349,7 @@ What follows for the plan:
 - **At the uphill end** the sensor must look at least 110 mm past the track end.
 - **At the lower edge** the tracks stop $e_b$ = 100 mm before the edge, so the edge must be seen 160 mm ahead of the tracks. That is 60 mm beyond the middle of the brush, so the sensor must look past the brush.
 - **At the sides** the same rule holds for the sideways move, at its own speed.
-- A sensor that only looks for "no glass" also reacts to the 50.8 mm row gap. The robot must tell a gap from an edge (entries 06 and 09).
+- A sensor that only looks for "no glass" also reacts to the 50.8 mm row gap. The robot must tell a gap from an edge (entries 07 and 10).
 - Driving more slowly near an edge is the cheapest help: at 0.1 m/s the stopping distance is a third.
 
 ## Open choices
@@ -359,10 +359,10 @@ We do not decide these here. The last column says what would settle each one.
 <!-- choices start -->
 | Choice | Options | What would settle it |
 |---|---|---|
-| Lane direction | up and down; along the row | gap crossing (entry 06), slide test (test 1), brush force (test 2) |
-| Sideways move | crossed drive sets; turntable; round crawler; angled rollers; suction cups; brush as long as the block | mass, contact pressure and gap crossing (entry 06) |
+| Lane direction | up and down; along the row | gap crossing (entry 07), slide test (test 1), brush force (test 2) |
+| Sideways move | crossed drive sets; turntable; round crawler; angled rollers; suction cups; brush as long as the block | gap crossing (entry 07), mass and contact pressure (entry 08) |
 | Upper edge | top pass in both headings; side brushes; full-length second brush | which sideways move we take; grit check (test 2) |
-| Lane order | snake; each lane from the top | how much rolling over dust harms the glass (test 3 with a loaded track piece, to be added) |
+| Lane order | snake; each lane from the top | how much rolling over dust harms the glass ([test 3, part D](../docs/test_plan.md#part-d-a-loaded-track-piece)) |
 | Placement in Phase 1 | upper corner; lower corner | height of the upper edge (site file row 48) |
 | Brush length | 400 to 1185 mm in our table | mass, what a person can carry, what the UAV can lift |
 <!-- choices end -->
@@ -383,9 +383,9 @@ We do not decide these here. The last column says what would settle each one.
 - The slope gap, the frame lip and the height mismatch (all NULL), and the strip beside each lip.
 - Whether one pass is enough to clean (tests 3 and 4).
 - How well the robot can hold its lane on a slope, which sets the overlap that we really need.
-- The sideways friction while turning, and whether rubber and bristles wear the coating alike.
+- The sideways friction while turning, and whether rubber and bristles wear the coating alike. [Test 3, part D](../docs/test_plan.md#part-d-a-loaded-track-piece) drags a loaded track piece over dusty glass to find out how much a skid harms.
 - Extra mass of every option in Steps 3 and 4.
-- Crossing both gaps, also sideways (entry 06), and telling a gap from an edge (entry 09).
+- Crossing both gaps, also sideways (entry 07), and telling a gap from an edge (entry 10).
 
 ## References
 
