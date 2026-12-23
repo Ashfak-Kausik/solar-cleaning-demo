@@ -1,6 +1,6 @@
 # Solar Cleaning Robot (MIST)
 
-An autonomous cleaning robot for the rooftop PV arrays at MIST, Dhaka. Team: Dr. Ahsan Kabir and Dr. Mohazzem (MIST), MD Ashfakul Karim Kausik (Ashfak), and the MIST student team.
+An autonomous cleaning robot for the rooftop PV arrays at MIST, Dhaka.
 
 ## Where we are
 
