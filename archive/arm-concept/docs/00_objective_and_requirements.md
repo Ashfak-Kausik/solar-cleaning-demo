@@ -1,6 +1,6 @@
 # 00. Objective and requirements
 
-Revision 0.1, 21 December 2026. Author: MD Ashfakul Karim Kausik (Ashfak), with Dr. Ahsan Kabir (MIST EECE).
+Revision 0.1, 21 December 2026. Author: our team, with MIST EECE.
 
 This file fixes what the robot is for before any part is bought. Every part in `hardware/bom.csv` and every test in the plan traces back to a numbered requirement here. A value marked **TBV** (to be verified) is taken from a datasheet or estimate and must be measured on the real part before it is relied on.
 
@@ -49,7 +49,7 @@ The glass load rating is used only as an upper bound. The robot's own force limi
 
 ### 2.3 Reference rooftop (Stage B)
 
-Fixed-tilt rows of the same module, tilt 10° to 25°, lower edge 0.3 to 0.9 m, row aisle at least 0.9 m. The site will be chosen with Dr. Ahsan Kabir; its survey becomes revision 0.2 of this file.
+Fixed-tilt rows of the same module, tilt 10° to 25°, lower edge 0.3 to 0.9 m, row aisle at least 0.9 m. The site will be chosen with MIST EECE; its survey becomes revision 0.2 of this file.
 
 ## 3. Requirements
 

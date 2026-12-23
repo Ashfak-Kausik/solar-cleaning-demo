@@ -1,6 +1,6 @@
 # PV cleaning robot: mobile manipulator with a handoff crawler
 
-A research robot for dry cleaning of ground and rooftop solar arrays in Bangladesh. An arm places a small cleaning crawler on each PV table, lets it clean, takes it back and moves on. Work with Dr. Ahsan Kabir (MIST EECE). Author: MD Ashfakul Karim Kausik (Ashfak).
+A research robot for dry cleaning of ground and rooftop solar arrays in Bangladesh. An arm places a small cleaning crawler on each PV table, lets it clean, takes it back and moves on. Work by our team with MIST EECE.
 
 ## Live pages
 
