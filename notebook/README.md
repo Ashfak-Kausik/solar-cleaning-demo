@@ -2,7 +2,7 @@
 
 This is where we work out our solar panel cleaning robot on paper before we build it. Each entry asks one question, reasons through it, and ends with what we now commit to. The notebook is the single source of truth for our design reasoning: if a slide, a model or a drawing disagrees with it, we fix one of them on purpose and record why in `decisions.md`.
 
-Measured facts about our site and panels are kept in `data/raw/mist_site_panel.csv`, and our reference examples in `data/raw/catalogue.csv`. These two files are the master copies, and we edit them here. Entries use those values and do not keep their own.
+Measured facts about our site and panels are kept in `data/raw/mist_site_panel.csv`, and our reference examples in `data/raw/catalogue.csv`. These two files are the master copies, and we edit them here. The [glossary](../docs/glossary.md) explains the columns, the status labels and the technical words. Entries use those values and do not keep their own.
 
 ## Index
 
@@ -10,6 +10,7 @@ Measured facts about our site and panels are kept in `data/raw/mist_site_panel.c
 |---|---|---|---|
 | 00 | Reference designs, narrowing down | [entry_00_reference_designs.md](entry_00_reference_designs.md) | checked |
 | 01 | Site and panel parameters | [entry_01_site_and_panel_parameters.md](entry_01_site_and_panel_parameters.md) | checked |
+| 02 | Static stability on the inclined surface | [entry_02_static_stability_on_inclined_surface.md](entry_02_static_stability_on_inclined_surface.md) | checked |
 
 What the status means:
 
@@ -32,7 +33,7 @@ File names follow `entry_NN_snake_case_title.md`.
 
 ## Running the checks
 
-From the root of the repository, with Python 3 and no extra packages:
+From the root of the repository, after `pip install -r requirements.txt` (the checks need `sympy`, and the figures need `matplotlib`):
 
 ```
 python notebook/checks/run_all.py
@@ -46,4 +47,5 @@ It prints PASS or FAIL for every claim, and ends with an error code if anything 
 |---|---|
 | `entry_NN_*.md` | the entries |
 | `decisions.md` | dated decisions, with the alternatives we rejected and why |
+| `figures/` | figures of the entries, and the scripts that draw them |
 | `checks/` | one check script per entry, and `run_all.py` |

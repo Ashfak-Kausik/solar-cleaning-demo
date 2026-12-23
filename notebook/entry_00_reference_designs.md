@@ -104,7 +104,7 @@ We opened the source pages where a detail could change the ranking. The table sh
 | 2 | tilt and size not published | 0 to 15 deg, wet cleaning only, 1440 x 650 x 150 mm [R7] | below our tilt |
 | 13 | MR-XY: 15 deg, 60 mm gap, hard to read | the specification table gives both values for **MR-T1**: 15 deg or less, 60 mm joint, and at most 20 mm between upper and lower panels [R8] | gap confirmed, tilt too low |
 | 4 | crosses to adjacent panels, edge detection | the article says it crosses between adjacent panels but gives no gap width, and does not describe edge sensors [R9] | gap ability is only a statement |
-| 16 | hexagon tread 0.85 dry, 0.76 wet (from our notes) | the results text agrees, but the conclusion gives 0.85 as the **wet** value [R2] | we use 0.76 for wet, the lower value |
+| 16 | hexagon tread 0.85 dry, 0.76 wet (from our notes) | the results text and Figure 11 agree; the conclusion gives 0.85 as the **wet** value, which we treat as a slip [R2] | we use 0.76 for wet |
 | 17 | year about 2016, venue to confirm | IEEE INTELLECT conference, 2017 [R3] | reference completed |
 | 19 | drive and cleaning: see paper | a tracked ground vehicle with a robot arm and water nozzles [R10] | informs software, not driving on glass |
 | 24 | journal paper to find | a related wear study is in Solar Energy 146, 2017 [R4]; the 2018 paper is still not found | stronger evidence |
@@ -359,7 +359,7 @@ These are the points that none of the 30 references we compared covers for our c
 Pages opened on 2026-12-24 unless a note says otherwise.
 
 - [R1] #15, Applied Sciences 12(13), 6605, 2022. https://doi.org/10.3390/app12136605 (full text)
-- [R2] #16, Applied Sciences 14(1), 145, 2023. https://doi.org/10.3390/app14010145 (full text; sections 5.2, 5.3 and 6)
+- [R2] #16, Applied Sciences 14(1), 145, 2023. https://doi.org/10.3390/app14010145 (full text; sections 5.2, 5.3 and 6, and Figures 9, 11 and 12)
 - [R3] #17, INTELLECT 2017, IEEE. https://doi.org/10.1109/INTELLECT.2017.8277631 (bibliographic record only; technical details from our catalogue)
 - [R4] "Accelerated testbed for studying the wear, optical and electrical characteristics of dry cleaned PV solar panels", Solar Energy 146, 8 to 19, 2017. https://doi.org/10.1016/j.solener.2017.02.014 (bibliographic record, and a search summary of the abstract at https://sindex.sdl.edu.sa/esploro/outputs/journalArticle/Accelerated-testbed-for-studying-the-wear/9923836108331)
 - [R5] #14, Mechatronics 68, 102372, 2020. https://doi.org/10.1016/j.mechatronics.2020.102372 (bibliographic record, and a search summary of the abstract)

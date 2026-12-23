@@ -89,3 +89,15 @@ We record here every choice that shapes the design. We do not rewrite an old dec
 **What will settle it.** The next roof visit (`docs/measurement_plan.md`), datasheets of other common modules, and the friction limits from entry 02. We then add a new dated decision that replaces this one.
 
 **Affects.** Track length, ground clearance, brush width and the holding force on the slope.
+
+### Q8. How do we count stability, and how do we answer slip?
+
+**Decision.** We check every design against sliding and tipping with a safety factor of 1.5 as the target. The brush reaction is positive when it pushes the robot down the slope, and we design for that sign until the brush direction is chosen. If a track slips, we first change contact area, rubber or tread. Downforce is the backup. We do not add weight to gain grip.
+
+**Alternatives rejected.** A safety factor of 1, which leaves nothing for dust, water or braking. Adding weight: it leaves the needed friction unchanged and raises the contact pressure, and the measured data in paper #16 show friction falling with pressure.
+
+**Why.** Entry 02 derives the conditions. The factor 1.5 was already our target in the site file (row 65). We can revise it when we have slide test results.
+
+**Affects.** Tracks, brush, mass layout, control of starts and stops, and the slide test.
+
+**Input to Q7, which stays open.** With this safety factor, the best wet tread in our catalogue holds up to about 26.9 deg without any brush force. A range up to 30 deg would need better friction, downforce or a smaller factor.

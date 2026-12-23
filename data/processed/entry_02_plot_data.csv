@@ -1,0 +1,805 @@
+figure,curve,x,y
+mu_vs_tilt,"limit, no margin (n = 1)",0,0
+mu_vs_tilt,"limit, no margin (n = 1)",0.5,0.00872687
+mu_vs_tilt,"limit, no margin (n = 1)",1,0.0174551
+mu_vs_tilt,"limit, no margin (n = 1)",1.5,0.0261859
+mu_vs_tilt,"limit, no margin (n = 1)",2,0.0349208
+mu_vs_tilt,"limit, no margin (n = 1)",2.5,0.0436609
+mu_vs_tilt,"limit, no margin (n = 1)",3,0.0524078
+mu_vs_tilt,"limit, no margin (n = 1)",3.5,0.0611626
+mu_vs_tilt,"limit, no margin (n = 1)",4,0.0699268
+mu_vs_tilt,"limit, no margin (n = 1)",4.5,0.0787017
+mu_vs_tilt,"limit, no margin (n = 1)",5,0.0874887
+mu_vs_tilt,"limit, no margin (n = 1)",5.5,0.096289
+mu_vs_tilt,"limit, no margin (n = 1)",6,0.105104
+mu_vs_tilt,"limit, no margin (n = 1)",6.5,0.113936
+mu_vs_tilt,"limit, no margin (n = 1)",7,0.122785
+mu_vs_tilt,"limit, no margin (n = 1)",7.5,0.131652
+mu_vs_tilt,"limit, no margin (n = 1)",8,0.140541
+mu_vs_tilt,"limit, no margin (n = 1)",8.5,0.149451
+mu_vs_tilt,"limit, no margin (n = 1)",9,0.158384
+mu_vs_tilt,"limit, no margin (n = 1)",9.5,0.167343
+mu_vs_tilt,"limit, no margin (n = 1)",10,0.176327
+mu_vs_tilt,"limit, no margin (n = 1)",10.5,0.185339
+mu_vs_tilt,"limit, no margin (n = 1)",11,0.19438
+mu_vs_tilt,"limit, no margin (n = 1)",11.5,0.203452
+mu_vs_tilt,"limit, no margin (n = 1)",12,0.212557
+mu_vs_tilt,"limit, no margin (n = 1)",12.5,0.221695
+mu_vs_tilt,"limit, no margin (n = 1)",13,0.230868
+mu_vs_tilt,"limit, no margin (n = 1)",13.5,0.240079
+mu_vs_tilt,"limit, no margin (n = 1)",14,0.249328
+mu_vs_tilt,"limit, no margin (n = 1)",14.5,0.258618
+mu_vs_tilt,"limit, no margin (n = 1)",15,0.267949
+mu_vs_tilt,"limit, no margin (n = 1)",15.5,0.277325
+mu_vs_tilt,"limit, no margin (n = 1)",16,0.286745
+mu_vs_tilt,"limit, no margin (n = 1)",16.5,0.296213
+mu_vs_tilt,"limit, no margin (n = 1)",17,0.305731
+mu_vs_tilt,"limit, no margin (n = 1)",17.5,0.315299
+mu_vs_tilt,"limit, no margin (n = 1)",18,0.32492
+mu_vs_tilt,"limit, no margin (n = 1)",18.5,0.334595
+mu_vs_tilt,"limit, no margin (n = 1)",19,0.344328
+mu_vs_tilt,"limit, no margin (n = 1)",19.5,0.354119
+mu_vs_tilt,"limit, no margin (n = 1)",20,0.36397
+mu_vs_tilt,"limit, no margin (n = 1)",20.5,0.373885
+mu_vs_tilt,"limit, no margin (n = 1)",21,0.383864
+mu_vs_tilt,"limit, no margin (n = 1)",21.5,0.39391
+mu_vs_tilt,"limit, no margin (n = 1)",22,0.404026
+mu_vs_tilt,"limit, no margin (n = 1)",22.5,0.414214
+mu_vs_tilt,"limit, no margin (n = 1)",23,0.424475
+mu_vs_tilt,"limit, no margin (n = 1)",23.5,0.434812
+mu_vs_tilt,"limit, no margin (n = 1)",24,0.445229
+mu_vs_tilt,"limit, no margin (n = 1)",24.5,0.455726
+mu_vs_tilt,"limit, no margin (n = 1)",25,0.466308
+mu_vs_tilt,"limit, no margin (n = 1)",25.5,0.476976
+mu_vs_tilt,"limit, no margin (n = 1)",26,0.487733
+mu_vs_tilt,"limit, no margin (n = 1)",26.5,0.498582
+mu_vs_tilt,"limit, no margin (n = 1)",27,0.509525
+mu_vs_tilt,"limit, no margin (n = 1)",27.5,0.520567
+mu_vs_tilt,"limit, no margin (n = 1)",28,0.531709
+mu_vs_tilt,"limit, no margin (n = 1)",28.5,0.542956
+mu_vs_tilt,"limit, no margin (n = 1)",29,0.554309
+mu_vs_tilt,"limit, no margin (n = 1)",29.5,0.565773
+mu_vs_tilt,"limit, no margin (n = 1)",30,0.57735
+mu_vs_tilt,"steady, n = 1.5",0,0
+mu_vs_tilt,"steady, n = 1.5",0.5,0.0130903
+mu_vs_tilt,"steady, n = 1.5",1,0.0261826
+mu_vs_tilt,"steady, n = 1.5",1.5,0.0392789
+mu_vs_tilt,"steady, n = 1.5",2,0.0523812
+mu_vs_tilt,"steady, n = 1.5",2.5,0.0654914
+mu_vs_tilt,"steady, n = 1.5",3,0.0786117
+mu_vs_tilt,"steady, n = 1.5",3.5,0.0917439
+mu_vs_tilt,"steady, n = 1.5",4,0.10489
+mu_vs_tilt,"steady, n = 1.5",4.5,0.118053
+mu_vs_tilt,"steady, n = 1.5",5,0.131233
+mu_vs_tilt,"steady, n = 1.5",5.5,0.144434
+mu_vs_tilt,"steady, n = 1.5",6,0.157656
+mu_vs_tilt,"steady, n = 1.5",6.5,0.170903
+mu_vs_tilt,"steady, n = 1.5",7,0.184177
+mu_vs_tilt,"steady, n = 1.5",7.5,0.197479
+mu_vs_tilt,"steady, n = 1.5",8,0.210811
+mu_vs_tilt,"steady, n = 1.5",8.5,0.224177
+mu_vs_tilt,"steady, n = 1.5",9,0.237577
+mu_vs_tilt,"steady, n = 1.5",9.5,0.251014
+mu_vs_tilt,"steady, n = 1.5",10,0.26449
+mu_vs_tilt,"steady, n = 1.5",10.5,0.278009
+mu_vs_tilt,"steady, n = 1.5",11,0.29157
+mu_vs_tilt,"steady, n = 1.5",11.5,0.305178
+mu_vs_tilt,"steady, n = 1.5",12,0.318835
+mu_vs_tilt,"steady, n = 1.5",12.5,0.332542
+mu_vs_tilt,"steady, n = 1.5",13,0.346302
+mu_vs_tilt,"steady, n = 1.5",13.5,0.360118
+mu_vs_tilt,"steady, n = 1.5",14,0.373992
+mu_vs_tilt,"steady, n = 1.5",14.5,0.387926
+mu_vs_tilt,"steady, n = 1.5",15,0.401924
+mu_vs_tilt,"steady, n = 1.5",15.5,0.415987
+mu_vs_tilt,"steady, n = 1.5",16,0.430118
+mu_vs_tilt,"steady, n = 1.5",16.5,0.44432
+mu_vs_tilt,"steady, n = 1.5",17,0.458596
+mu_vs_tilt,"steady, n = 1.5",17.5,0.472948
+mu_vs_tilt,"steady, n = 1.5",18,0.48738
+mu_vs_tilt,"steady, n = 1.5",18.5,0.501893
+mu_vs_tilt,"steady, n = 1.5",19,0.516491
+mu_vs_tilt,"steady, n = 1.5",19.5,0.531178
+mu_vs_tilt,"steady, n = 1.5",20,0.545955
+mu_vs_tilt,"steady, n = 1.5",20.5,0.560827
+mu_vs_tilt,"steady, n = 1.5",21,0.575796
+mu_vs_tilt,"steady, n = 1.5",21.5,0.590866
+mu_vs_tilt,"steady, n = 1.5",22,0.606039
+mu_vs_tilt,"steady, n = 1.5",22.5,0.62132
+mu_vs_tilt,"steady, n = 1.5",23,0.636712
+mu_vs_tilt,"steady, n = 1.5",23.5,0.652219
+mu_vs_tilt,"steady, n = 1.5",24,0.667843
+mu_vs_tilt,"steady, n = 1.5",24.5,0.683589
+mu_vs_tilt,"steady, n = 1.5",25,0.699461
+mu_vs_tilt,"steady, n = 1.5",25.5,0.715463
+mu_vs_tilt,"steady, n = 1.5",26,0.731599
+mu_vs_tilt,"steady, n = 1.5",26.5,0.747872
+mu_vs_tilt,"steady, n = 1.5",27,0.764288
+mu_vs_tilt,"steady, n = 1.5",27.5,0.780851
+mu_vs_tilt,"steady, n = 1.5",28,0.797564
+mu_vs_tilt,"steady, n = 1.5",28.5,0.814434
+mu_vs_tilt,"steady, n = 1.5",29,0.831464
+mu_vs_tilt,"steady, n = 1.5",29.5,0.848659
+mu_vs_tilt,"steady, n = 1.5",30,0.866025
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",0,0.0764526
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",0.5,0.0895458
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",1,0.102647
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",1.5,0.115758
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",2,0.12888
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",2.5,0.142017
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",3,0.155169
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",3.5,0.168339
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",4,0.18153
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",4.5,0.194742
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",5,0.207978
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",5.5,0.22124
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",6,0.23453
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",6.5,0.247851
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",7,0.261204
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",7.5,0.274591
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",8,0.288015
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",8.5,0.301478
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",9,0.314982
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",9.5,0.32853
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",10,0.342122
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",10.5,0.355763
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",11,0.369454
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",11.5,0.383197
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",12,0.396995
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",12.5,0.410851
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",13,0.424766
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",13.5,0.438743
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",14,0.452785
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",14.5,0.466894
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",15,0.481073
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",15.5,0.495325
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",16,0.509652
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",16.5,0.524056
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",17,0.538542
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",17.5,0.553111
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",18,0.567767
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",18.5,0.582512
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",19,0.597349
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",19.5,0.612282
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",20,0.627315
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",20.5,0.642449
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",21,0.657688
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",21.5,0.673036
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",22,0.688496
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",22.5,0.704072
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",23,0.719767
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",23.5,0.735586
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",24,0.751531
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",24.5,0.767607
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",25,0.783818
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",25.5,0.800167
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",26,0.81666
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",26.5,0.833301
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",27,0.850093
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",27.5,0.867042
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",28,0.884152
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",28.5,0.901428
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",29,0.918876
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",29.5,0.9365
+mu_vs_tilt,"n = 1.5, speeding up at 0.5 m/s2",30,0.954305
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",0,0.15
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",0.5,0.163096
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",1,0.176205
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",1.5,0.18933
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",2,0.202473
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",2.5,0.215634
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",3,0.228818
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",3.5,0.242024
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",4,0.255257
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",4.5,0.268516
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",5,0.281806
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",5.5,0.295127
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",6,0.308483
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",6.5,0.321874
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",7,0.335303
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",7.5,0.348773
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",8,0.362285
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",8.5,0.375842
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",9,0.389446
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",9.5,0.4031
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",10,0.416804
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",10.5,0.430563
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",11,0.444378
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",11.5,0.458251
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",12,0.472186
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",12.5,0.486184
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",13,0.500248
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",13.5,0.51438
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",14,0.528584
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",14.5,0.542861
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",15,0.557215
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",15.5,0.571648
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",16,0.586163
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",16.5,0.600763
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",17,0.61545
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",17.5,0.630228
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",18,0.645099
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",18.5,0.660067
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",19,0.675135
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",19.5,0.690305
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",20,0.705582
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",20.5,0.720968
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",21,0.736468
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",21.5,0.752084
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",22,0.76782
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",22.5,0.783679
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",23,0.799666
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",23.5,0.815785
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",24,0.832038
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",24.5,0.848432
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",25,0.864968
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",25.5,0.881653
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",26,0.898489
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",26.5,0.915482
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",27,0.932637
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",27.5,0.949958
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",28,0.96745
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",28.5,0.985118
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",29,1.00297
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",29.5,1.021
+mu_vs_tilt,"n = 1.5, brush pushes down with 0.1 G",30,1.03923
+downforce_vs_mu_22.5deg,6.2 kg,0.25,83.4612
+downforce_vs_mu_22.5deg,6.2 kg,0.26,78.0899
+downforce_vs_mu_22.5deg,6.2 kg,0.27,73.1165
+downforce_vs_mu_22.5deg,6.2 kg,0.28,68.4984
+downforce_vs_mu_22.5deg,6.2 kg,0.29,64.1987
+downforce_vs_mu_22.5deg,6.2 kg,0.3,60.1857
+downforce_vs_mu_22.5deg,6.2 kg,0.31,56.4315
+downforce_vs_mu_22.5deg,6.2 kg,0.32,52.912
+downforce_vs_mu_22.5deg,6.2 kg,0.33,49.6059
+downforce_vs_mu_22.5deg,6.2 kg,0.34,46.4941
+downforce_vs_mu_22.5deg,6.2 kg,0.35,43.5602
+downforce_vs_mu_22.5deg,6.2 kg,0.36,40.7893
+downforce_vs_mu_22.5deg,6.2 kg,0.37,38.1682
+downforce_vs_mu_22.5deg,6.2 kg,0.38,35.6851
+downforce_vs_mu_22.5deg,6.2 kg,0.39,33.3292
+downforce_vs_mu_22.5deg,6.2 kg,0.4,31.0912
+downforce_vs_mu_22.5deg,6.2 kg,0.41,28.9623
+downforce_vs_mu_22.5deg,6.2 kg,0.42,26.9348
+downforce_vs_mu_22.5deg,6.2 kg,0.43,25.0017
+downforce_vs_mu_22.5deg,6.2 kg,0.44,23.1563
+downforce_vs_mu_22.5deg,6.2 kg,0.45,21.393
+downforce_vs_mu_22.5deg,6.2 kg,0.46,19.7064
+downforce_vs_mu_22.5deg,6.2 kg,0.47,18.0915
+downforce_vs_mu_22.5deg,6.2 kg,0.48,16.544
+downforce_vs_mu_22.5deg,6.2 kg,0.49,15.0595
+downforce_vs_mu_22.5deg,6.2 kg,0.5,13.6345
+downforce_vs_mu_22.5deg,6.2 kg,0.51,12.2654
+downforce_vs_mu_22.5deg,6.2 kg,0.52,10.9489
+downforce_vs_mu_22.5deg,6.2 kg,0.53,9.68206
+downforce_vs_mu_22.5deg,6.2 kg,0.54,8.46216
+downforce_vs_mu_22.5deg,6.2 kg,0.55,7.28663
+downforce_vs_mu_22.5deg,6.2 kg,0.56,6.15308
+downforce_vs_mu_22.5deg,6.2 kg,0.57,5.0593
+downforce_vs_mu_22.5deg,6.2 kg,0.58,4.00324
+downforce_vs_mu_22.5deg,6.2 kg,0.59,2.98298
+downforce_vs_mu_22.5deg,6.2 kg,0.6,1.99673
+downforce_vs_mu_22.5deg,6.2 kg,0.61,1.04281
+downforce_vs_mu_22.5deg,6.2 kg,0.62,0.119666
+downforce_vs_mu_22.5deg,6.2 kg,0.63,0
+downforce_vs_mu_22.5deg,6.2 kg,0.64,0
+downforce_vs_mu_22.5deg,6.2 kg,0.65,0
+downforce_vs_mu_22.5deg,6.2 kg,0.66,0
+downforce_vs_mu_22.5deg,6.2 kg,0.67,0
+downforce_vs_mu_22.5deg,6.2 kg,0.68,0
+downforce_vs_mu_22.5deg,6.2 kg,0.69,0
+downforce_vs_mu_22.5deg,6.2 kg,0.7,0
+downforce_vs_mu_22.5deg,6.2 kg,0.71,0
+downforce_vs_mu_22.5deg,6.2 kg,0.72,0
+downforce_vs_mu_22.5deg,6.2 kg,0.73,0
+downforce_vs_mu_22.5deg,6.2 kg,0.74,0
+downforce_vs_mu_22.5deg,6.2 kg,0.75,0
+downforce_vs_mu_22.5deg,6.2 kg,0.76,0
+downforce_vs_mu_22.5deg,6.2 kg,0.77,0
+downforce_vs_mu_22.5deg,6.2 kg,0.78,0
+downforce_vs_mu_22.5deg,6.2 kg,0.79,0
+downforce_vs_mu_22.5deg,6.2 kg,0.8,0
+downforce_vs_mu_22.5deg,6.2 kg,0.81,0
+downforce_vs_mu_22.5deg,6.2 kg,0.82,0
+downforce_vs_mu_22.5deg,6.2 kg,0.83,0
+downforce_vs_mu_22.5deg,6.2 kg,0.84,0
+downforce_vs_mu_22.5deg,6.2 kg,0.85,0
+downforce_vs_mu_22.5deg,6.2 kg,0.86,0
+downforce_vs_mu_22.5deg,6.2 kg,0.87,0
+downforce_vs_mu_22.5deg,6.2 kg,0.88,0
+downforce_vs_mu_22.5deg,6.2 kg,0.89,0
+downforce_vs_mu_22.5deg,6.2 kg,0.9,0
+downforce_vs_mu_22.5deg,12.7 kg,0.25,170.961
+downforce_vs_mu_22.5deg,12.7 kg,0.26,159.958
+downforce_vs_mu_22.5deg,12.7 kg,0.27,149.771
+downforce_vs_mu_22.5deg,12.7 kg,0.28,140.311
+downforce_vs_mu_22.5deg,12.7 kg,0.29,131.504
+downforce_vs_mu_22.5deg,12.7 kg,0.3,123.284
+downforce_vs_mu_22.5deg,12.7 kg,0.31,115.594
+downforce_vs_mu_22.5deg,12.7 kg,0.32,108.384
+downforce_vs_mu_22.5deg,12.7 kg,0.33,101.612
+downforce_vs_mu_22.5deg,12.7 kg,0.34,95.238
+downforce_vs_mu_22.5deg,12.7 kg,0.35,89.2283
+downforce_vs_mu_22.5deg,12.7 kg,0.36,83.5524
+downforce_vs_mu_22.5deg,12.7 kg,0.37,78.1833
+downforce_vs_mu_22.5deg,12.7 kg,0.38,73.0968
+downforce_vs_mu_22.5deg,12.7 kg,0.39,68.2712
+downforce_vs_mu_22.5deg,12.7 kg,0.4,63.6868
+downforce_vs_mu_22.5deg,12.7 kg,0.41,59.3261
+downforce_vs_mu_22.5deg,12.7 kg,0.42,55.173
+downforce_vs_mu_22.5deg,12.7 kg,0.43,51.2131
+downforce_vs_mu_22.5deg,12.7 kg,0.44,47.4331
+downforce_vs_mu_22.5deg,12.7 kg,0.45,43.8212
+downforce_vs_mu_22.5deg,12.7 kg,0.46,40.3663
+downforce_vs_mu_22.5deg,12.7 kg,0.47,37.0585
+downforce_vs_mu_22.5deg,12.7 kg,0.48,33.8884
+downforce_vs_mu_22.5deg,12.7 kg,0.49,30.8478
+downforce_vs_mu_22.5deg,12.7 kg,0.5,27.9288
+downforce_vs_mu_22.5deg,12.7 kg,0.51,25.1242
+downforce_vs_mu_22.5deg,12.7 kg,0.52,22.4275
+downforce_vs_mu_22.5deg,12.7 kg,0.53,19.8326
+downforce_vs_mu_22.5deg,12.7 kg,0.54,17.3338
+downforce_vs_mu_22.5deg,12.7 kg,0.55,14.9258
+downforce_vs_mu_22.5deg,12.7 kg,0.56,12.6039
+downforce_vs_mu_22.5deg,12.7 kg,0.57,10.3634
+downforce_vs_mu_22.5deg,12.7 kg,0.58,8.20019
+downforce_vs_mu_22.5deg,12.7 kg,0.59,6.1103
+downforce_vs_mu_22.5deg,12.7 kg,0.6,4.09007
+downforce_vs_mu_22.5deg,12.7 kg,0.61,2.13608
+downforce_vs_mu_22.5deg,12.7 kg,0.62,0.245123
+downforce_vs_mu_22.5deg,12.7 kg,0.63,0
+downforce_vs_mu_22.5deg,12.7 kg,0.64,0
+downforce_vs_mu_22.5deg,12.7 kg,0.65,0
+downforce_vs_mu_22.5deg,12.7 kg,0.66,0
+downforce_vs_mu_22.5deg,12.7 kg,0.67,0
+downforce_vs_mu_22.5deg,12.7 kg,0.68,0
+downforce_vs_mu_22.5deg,12.7 kg,0.69,0
+downforce_vs_mu_22.5deg,12.7 kg,0.7,0
+downforce_vs_mu_22.5deg,12.7 kg,0.71,0
+downforce_vs_mu_22.5deg,12.7 kg,0.72,0
+downforce_vs_mu_22.5deg,12.7 kg,0.73,0
+downforce_vs_mu_22.5deg,12.7 kg,0.74,0
+downforce_vs_mu_22.5deg,12.7 kg,0.75,0
+downforce_vs_mu_22.5deg,12.7 kg,0.76,0
+downforce_vs_mu_22.5deg,12.7 kg,0.77,0
+downforce_vs_mu_22.5deg,12.7 kg,0.78,0
+downforce_vs_mu_22.5deg,12.7 kg,0.79,0
+downforce_vs_mu_22.5deg,12.7 kg,0.8,0
+downforce_vs_mu_22.5deg,12.7 kg,0.81,0
+downforce_vs_mu_22.5deg,12.7 kg,0.82,0
+downforce_vs_mu_22.5deg,12.7 kg,0.83,0
+downforce_vs_mu_22.5deg,12.7 kg,0.84,0
+downforce_vs_mu_22.5deg,12.7 kg,0.85,0
+downforce_vs_mu_22.5deg,12.7 kg,0.86,0
+downforce_vs_mu_22.5deg,12.7 kg,0.87,0
+downforce_vs_mu_22.5deg,12.7 kg,0.88,0
+downforce_vs_mu_22.5deg,12.7 kg,0.89,0
+downforce_vs_mu_22.5deg,12.7 kg,0.9,0
+downforce_vs_mu_22.5deg,20 kg,0.25,269.23
+downforce_vs_mu_22.5deg,20 kg,0.26,251.903
+downforce_vs_mu_22.5deg,20 kg,0.27,235.86
+downforce_vs_mu_22.5deg,20 kg,0.28,220.962
+downforce_vs_mu_22.5deg,20 kg,0.29,207.093
+downforce_vs_mu_22.5deg,20 kg,0.3,194.147
+downforce_vs_mu_22.5deg,20 kg,0.31,182.037
+downforce_vs_mu_22.5deg,20 kg,0.32,170.684
+downforce_vs_mu_22.5deg,20 kg,0.33,160.019
+downforce_vs_mu_22.5deg,20 kg,0.34,149.981
+downforce_vs_mu_22.5deg,20 kg,0.35,140.517
+downforce_vs_mu_22.5deg,20 kg,0.36,131.579
+downforce_vs_mu_22.5deg,20 kg,0.37,123.123
+downforce_vs_mu_22.5deg,20 kg,0.38,115.113
+downforce_vs_mu_22.5deg,20 kg,0.39,107.514
+downforce_vs_mu_22.5deg,20 kg,0.4,100.294
+downforce_vs_mu_22.5deg,20 kg,0.41,93.4269
+downforce_vs_mu_22.5deg,20 kg,0.42,86.8866
+downforce_vs_mu_22.5deg,20 kg,0.43,80.6505
+downforce_vs_mu_22.5deg,20 kg,0.44,74.6979
+downforce_vs_mu_22.5deg,20 kg,0.45,69.0098
+downforce_vs_mu_22.5deg,20 kg,0.46,63.569
+downforce_vs_mu_22.5deg,20 kg,0.47,58.3598
+downforce_vs_mu_22.5deg,20 kg,0.48,53.3676
+downforce_vs_mu_22.5deg,20 kg,0.49,48.5792
+downforce_vs_mu_22.5deg,20 kg,0.5,43.9823
+downforce_vs_mu_22.5deg,20 kg,0.51,39.5657
+downforce_vs_mu_22.5deg,20 kg,0.52,35.3189
+downforce_vs_mu_22.5deg,20 kg,0.53,31.2324
+downforce_vs_mu_22.5deg,20 kg,0.54,27.2973
+downforce_vs_mu_22.5deg,20 kg,0.55,23.5053
+downforce_vs_mu_22.5deg,20 kg,0.56,19.8486
+downforce_vs_mu_22.5deg,20 kg,0.57,16.3203
+downforce_vs_mu_22.5deg,20 kg,0.58,12.9137
+downforce_vs_mu_22.5deg,20 kg,0.59,9.62252
+downforce_vs_mu_22.5deg,20 kg,0.6,6.44106
+downforce_vs_mu_22.5deg,20 kg,0.61,3.36391
+downforce_vs_mu_22.5deg,20 kg,0.62,0.38602
+downforce_vs_mu_22.5deg,20 kg,0.63,0
+downforce_vs_mu_22.5deg,20 kg,0.64,0
+downforce_vs_mu_22.5deg,20 kg,0.65,0
+downforce_vs_mu_22.5deg,20 kg,0.66,0
+downforce_vs_mu_22.5deg,20 kg,0.67,0
+downforce_vs_mu_22.5deg,20 kg,0.68,0
+downforce_vs_mu_22.5deg,20 kg,0.69,0
+downforce_vs_mu_22.5deg,20 kg,0.7,0
+downforce_vs_mu_22.5deg,20 kg,0.71,0
+downforce_vs_mu_22.5deg,20 kg,0.72,0
+downforce_vs_mu_22.5deg,20 kg,0.73,0
+downforce_vs_mu_22.5deg,20 kg,0.74,0
+downforce_vs_mu_22.5deg,20 kg,0.75,0
+downforce_vs_mu_22.5deg,20 kg,0.76,0
+downforce_vs_mu_22.5deg,20 kg,0.77,0
+downforce_vs_mu_22.5deg,20 kg,0.78,0
+downforce_vs_mu_22.5deg,20 kg,0.79,0
+downforce_vs_mu_22.5deg,20 kg,0.8,0
+downforce_vs_mu_22.5deg,20 kg,0.81,0
+downforce_vs_mu_22.5deg,20 kg,0.82,0
+downforce_vs_mu_22.5deg,20 kg,0.83,0
+downforce_vs_mu_22.5deg,20 kg,0.84,0
+downforce_vs_mu_22.5deg,20 kg,0.85,0
+downforce_vs_mu_22.5deg,20 kg,0.86,0
+downforce_vs_mu_22.5deg,20 kg,0.87,0
+downforce_vs_mu_22.5deg,20 kg,0.88,0
+downforce_vs_mu_22.5deg,20 kg,0.89,0
+downforce_vs_mu_22.5deg,20 kg,0.9,0
+downforce_vs_mu_30deg,6.2 kg,0.25,129.793
+downforce_vs_mu_30deg,6.2 kg,0.26,122.775
+downforce_vs_mu_30deg,6.2 kg,0.27,116.277
+downforce_vs_mu_30deg,6.2 kg,0.28,110.243
+downforce_vs_mu_30deg,6.2 kg,0.29,104.625
+downforce_vs_mu_30deg,6.2 kg,0.3,99.3816
+downforce_vs_mu_30deg,6.2 kg,0.31,94.4766
+downforce_vs_mu_30deg,6.2 kg,0.32,89.8782
+downforce_vs_mu_30deg,6.2 kg,0.33,85.5584
+downforce_vs_mu_30deg,6.2 kg,0.34,81.4928
+downforce_vs_mu_30deg,6.2 kg,0.35,77.6595
+downforce_vs_mu_30deg,6.2 kg,0.36,74.0391
+downforce_vs_mu_30deg,6.2 kg,0.37,70.6144
+downforce_vs_mu_30deg,6.2 kg,0.38,67.37
+downforce_vs_mu_30deg,6.2 kg,0.39,64.292
+downforce_vs_mu_30deg,6.2 kg,0.4,61.3679
+downforce_vs_mu_30deg,6.2 kg,0.41,58.5864
+downforce_vs_mu_30deg,6.2 kg,0.42,55.9373
+downforce_vs_mu_30deg,6.2 kg,0.43,53.4115
+downforce_vs_mu_30deg,6.2 kg,0.44,51.0005
+downforce_vs_mu_30deg,6.2 kg,0.45,48.6966
+downforce_vs_mu_30deg,6.2 kg,0.46,46.4929
+downforce_vs_mu_30deg,6.2 kg,0.47,44.383
+downforce_vs_mu_30deg,6.2 kg,0.48,42.361
+downforce_vs_mu_30deg,6.2 kg,0.49,40.4215
+downforce_vs_mu_30deg,6.2 kg,0.5,38.5596
+downforce_vs_mu_30deg,6.2 kg,0.51,36.7707
+downforce_vs_mu_30deg,6.2 kg,0.52,35.0506
+downforce_vs_mu_30deg,6.2 kg,0.53,33.3955
+downforce_vs_mu_30deg,6.2 kg,0.54,31.8016
+downforce_vs_mu_30deg,6.2 kg,0.55,30.2657
+downforce_vs_mu_30deg,6.2 kg,0.56,28.7846
+downforce_vs_mu_30deg,6.2 kg,0.57,27.3556
+downforce_vs_mu_30deg,6.2 kg,0.58,25.9757
+downforce_vs_mu_30deg,6.2 kg,0.59,24.6427
+downforce_vs_mu_30deg,6.2 kg,0.6,23.3541
+downforce_vs_mu_30deg,6.2 kg,0.61,22.1078
+downforce_vs_mu_30deg,6.2 kg,0.62,20.9016
+downforce_vs_mu_30deg,6.2 kg,0.63,19.7337
+downforce_vs_mu_30deg,6.2 kg,0.64,18.6024
+downforce_vs_mu_30deg,6.2 kg,0.65,17.5058
+downforce_vs_mu_30deg,6.2 kg,0.66,16.4425
+downforce_vs_mu_30deg,6.2 kg,0.67,15.4109
+downforce_vs_mu_30deg,6.2 kg,0.68,14.4097
+downforce_vs_mu_30deg,6.2 kg,0.69,13.4375
+downforce_vs_mu_30deg,6.2 kg,0.7,12.493
+downforce_vs_mu_30deg,6.2 kg,0.71,11.5752
+downforce_vs_mu_30deg,6.2 kg,0.72,10.6829
+downforce_vs_mu_30deg,6.2 kg,0.73,9.81496
+downforce_vs_mu_30deg,6.2 kg,0.74,8.97052
+downforce_vs_mu_30deg,6.2 kg,0.75,8.1486
+downforce_vs_mu_30deg,6.2 kg,0.76,7.34831
+downforce_vs_mu_30deg,6.2 kg,0.77,6.56881
+downforce_vs_mu_30deg,6.2 kg,0.78,5.8093
+downforce_vs_mu_30deg,6.2 kg,0.79,5.06901
+downforce_vs_mu_30deg,6.2 kg,0.8,4.34723
+downforce_vs_mu_30deg,6.2 kg,0.81,3.64327
+downforce_vs_mu_30deg,6.2 kg,0.82,2.95648
+downforce_vs_mu_30deg,6.2 kg,0.83,2.28624
+downforce_vs_mu_30deg,6.2 kg,0.84,1.63196
+downforce_vs_mu_30deg,6.2 kg,0.85,0.993073
+downforce_vs_mu_30deg,6.2 kg,0.86,0.369045
+downforce_vs_mu_30deg,6.2 kg,0.87,0
+downforce_vs_mu_30deg,6.2 kg,0.88,0
+downforce_vs_mu_30deg,6.2 kg,0.89,0
+downforce_vs_mu_30deg,6.2 kg,0.9,0
+downforce_vs_mu_30deg,12.7 kg,0.25,265.865
+downforce_vs_mu_30deg,12.7 kg,0.26,251.49
+downforce_vs_mu_30deg,12.7 kg,0.27,238.179
+downforce_vs_mu_30deg,12.7 kg,0.28,225.82
+downforce_vs_mu_30deg,12.7 kg,0.29,214.312
+downforce_vs_mu_30deg,12.7 kg,0.3,203.572
+downforce_vs_mu_30deg,12.7 kg,0.31,193.525
+downforce_vs_mu_30deg,12.7 kg,0.32,184.105
+downforce_vs_mu_30deg,12.7 kg,0.33,175.257
+downforce_vs_mu_30deg,12.7 kg,0.34,166.929
+downforce_vs_mu_30deg,12.7 kg,0.35,159.077
+downforce_vs_mu_30deg,12.7 kg,0.36,151.661
+downforce_vs_mu_30deg,12.7 kg,0.37,144.646
+downforce_vs_mu_30deg,12.7 kg,0.38,138
+downforce_vs_mu_30deg,12.7 kg,0.39,131.695
+downforce_vs_mu_30deg,12.7 kg,0.4,125.705
+downforce_vs_mu_30deg,12.7 kg,0.41,120.008
+downforce_vs_mu_30deg,12.7 kg,0.42,114.581
+downforce_vs_mu_30deg,12.7 kg,0.43,109.407
+downforce_vs_mu_30deg,12.7 kg,0.44,104.469
+downforce_vs_mu_30deg,12.7 kg,0.45,99.7495
+downforce_vs_mu_30deg,12.7 kg,0.46,95.2355
+downforce_vs_mu_30deg,12.7 kg,0.47,90.9135
+downforce_vs_mu_30deg,12.7 kg,0.48,86.7717
+downforce_vs_mu_30deg,12.7 kg,0.49,82.7989
+downforce_vs_mu_30deg,12.7 kg,0.5,78.985
+downforce_vs_mu_30deg,12.7 kg,0.51,75.3207
+downforce_vs_mu_30deg,12.7 kg,0.52,71.7973
+downforce_vs_mu_30deg,12.7 kg,0.53,68.4069
+downforce_vs_mu_30deg,12.7 kg,0.54,65.142
+downforce_vs_mu_30deg,12.7 kg,0.55,61.9959
+downforce_vs_mu_30deg,12.7 kg,0.56,58.9621
+downforce_vs_mu_30deg,12.7 kg,0.57,56.0348
+downforce_vs_mu_30deg,12.7 kg,0.58,53.2084
+downforce_vs_mu_30deg,12.7 kg,0.59,50.4778
+downforce_vs_mu_30deg,12.7 kg,0.6,47.8382
+downforce_vs_mu_30deg,12.7 kg,0.61,45.2852
+downforce_vs_mu_30deg,12.7 kg,0.62,42.8146
+downforce_vs_mu_30deg,12.7 kg,0.63,40.4224
+downforce_vs_mu_30deg,12.7 kg,0.64,38.1049
+downforce_vs_mu_30deg,12.7 kg,0.65,35.8587
+downforce_vs_mu_30deg,12.7 kg,0.66,33.6806
+downforce_vs_mu_30deg,12.7 kg,0.67,31.5676
+downforce_vs_mu_30deg,12.7 kg,0.68,29.5166
+downforce_vs_mu_30deg,12.7 kg,0.69,27.5251
+downforce_vs_mu_30deg,12.7 kg,0.7,25.5906
+downforce_vs_mu_30deg,12.7 kg,0.71,23.7105
+downforce_vs_mu_30deg,12.7 kg,0.72,21.8826
+downforce_vs_mu_30deg,12.7 kg,0.73,20.1048
+downforce_vs_mu_30deg,12.7 kg,0.74,18.3751
+downforce_vs_mu_30deg,12.7 kg,0.75,16.6915
+downforce_vs_mu_30deg,12.7 kg,0.76,15.0522
+downforce_vs_mu_30deg,12.7 kg,0.77,13.4555
+downforce_vs_mu_30deg,12.7 kg,0.78,11.8997
+downforce_vs_mu_30deg,12.7 kg,0.79,10.3833
+downforce_vs_mu_30deg,12.7 kg,0.8,8.90481
+downforce_vs_mu_30deg,12.7 kg,0.81,7.46283
+downforce_vs_mu_30deg,12.7 kg,0.82,6.05602
+downforce_vs_mu_30deg,12.7 kg,0.83,4.68311
+downforce_vs_mu_30deg,12.7 kg,0.84,3.34289
+downforce_vs_mu_30deg,12.7 kg,0.85,2.0342
+downforce_vs_mu_30deg,12.7 kg,0.86,0.755947
+downforce_vs_mu_30deg,12.7 kg,0.87,0
+downforce_vs_mu_30deg,12.7 kg,0.88,0
+downforce_vs_mu_30deg,12.7 kg,0.89,0
+downforce_vs_mu_30deg,12.7 kg,0.9,0
+downforce_vs_mu_30deg,20 kg,0.25,418.686
+downforce_vs_mu_30deg,20 kg,0.26,396.047
+downforce_vs_mu_30deg,20 kg,0.27,375.086
+downforce_vs_mu_30deg,20 kg,0.28,355.622
+downforce_vs_mu_30deg,20 kg,0.29,337.5
+downforce_vs_mu_30deg,20 kg,0.3,320.586
+downforce_vs_mu_30deg,20 kg,0.31,304.763
+downforce_vs_mu_30deg,20 kg,0.32,289.93
+downforce_vs_mu_30deg,20 kg,0.33,275.995
+downforce_vs_mu_30deg,20 kg,0.34,262.88
+downforce_vs_mu_30deg,20 kg,0.35,250.514
+downforce_vs_mu_30deg,20 kg,0.36,238.836
+downforce_vs_mu_30deg,20 kg,0.37,227.789
+downforce_vs_mu_30deg,20 kg,0.38,217.323
+downforce_vs_mu_30deg,20 kg,0.39,207.394
+downforce_vs_mu_30deg,20 kg,0.4,197.961
+downforce_vs_mu_30deg,20 kg,0.41,188.988
+downforce_vs_mu_30deg,20 kg,0.42,180.443
+downforce_vs_mu_30deg,20 kg,0.43,172.295
+downforce_vs_mu_30deg,20 kg,0.44,164.518
+downforce_vs_mu_30deg,20 kg,0.45,157.086
+downforce_vs_mu_30deg,20 kg,0.46,149.977
+downforce_vs_mu_30deg,20 kg,0.47,143.171
+downforce_vs_mu_30deg,20 kg,0.48,136.648
+downforce_vs_mu_30deg,20 kg,0.49,130.392
+downforce_vs_mu_30deg,20 kg,0.5,124.386
+downforce_vs_mu_30deg,20 kg,0.51,118.615
+downforce_vs_mu_30deg,20 kg,0.52,113.067
+downforce_vs_mu_30deg,20 kg,0.53,107.727
+downforce_vs_mu_30deg,20 kg,0.54,102.586
+downforce_vs_mu_30deg,20 kg,0.55,97.6313
+downforce_vs_mu_30deg,20 kg,0.56,92.8537
+downforce_vs_mu_30deg,20 kg,0.57,88.2437
+downforce_vs_mu_30deg,20 kg,0.58,83.7927
+downforce_vs_mu_30deg,20 kg,0.59,79.4926
+downforce_vs_mu_30deg,20 kg,0.6,75.3358
+downforce_vs_mu_30deg,20 kg,0.61,71.3153
+downforce_vs_mu_30deg,20 kg,0.62,67.4245
+downforce_vs_mu_30deg,20 kg,0.63,63.6572
+downforce_vs_mu_30deg,20 kg,0.64,60.0077
+downforce_vs_mu_30deg,20 kg,0.65,56.4704
+downforce_vs_mu_30deg,20 kg,0.66,53.0404
+downforce_vs_mu_30deg,20 kg,0.67,49.7127
+downforce_vs_mu_30deg,20 kg,0.68,46.4829
+downforce_vs_mu_30deg,20 kg,0.69,43.3467
+downforce_vs_mu_30deg,20 kg,0.7,40.3001
+downforce_vs_mu_30deg,20 kg,0.71,37.3393
+downforce_vs_mu_30deg,20 kg,0.72,34.4608
+downforce_vs_mu_30deg,20 kg,0.73,31.6612
+downforce_vs_mu_30deg,20 kg,0.74,28.9372
+downforce_vs_mu_30deg,20 kg,0.75,26.2858
+downforce_vs_mu_30deg,20 kg,0.76,23.7042
+downforce_vs_mu_30deg,20 kg,0.77,21.1897
+downforce_vs_mu_30deg,20 kg,0.78,18.7397
+downforce_vs_mu_30deg,20 kg,0.79,16.3516
+downforce_vs_mu_30deg,20 kg,0.8,14.0233
+downforce_vs_mu_30deg,20 kg,0.81,11.7525
+downforce_vs_mu_30deg,20 kg,0.82,9.53704
+downforce_vs_mu_30deg,20 kg,0.83,7.37497
+downforce_vs_mu_30deg,20 kg,0.84,5.26439
+downforce_vs_mu_30deg,20 kg,0.85,3.20346
+downforce_vs_mu_30deg,20 kg,0.86,1.19047
+downforce_vs_mu_30deg,20 kg,0.87,0
+downforce_vs_mu_30deg,20 kg,0.88,0
+downforce_vs_mu_30deg,20 kg,0.89,0
+downforce_vs_mu_30deg,20 kg,0.9,0
+tipping,tips at,0.2,78.6901
+tipping,tips at,0.225,77.3196
+tipping,tips at,0.25,75.9638
+tipping,tips at,0.275,74.6237
+tipping,tips at,0.3,73.3008
+tipping,tips at,0.325,71.9958
+tipping,tips at,0.35,70.71
+tipping,tips at,0.375,69.444
+tipping,tips at,0.4,68.1986
+tipping,tips at,0.425,66.9745
+tipping,tips at,0.45,65.7723
+tipping,tips at,0.475,64.5923
+tipping,tips at,0.5,63.4349
+tipping,tips at,0.525,62.3005
+tipping,tips at,0.55,61.1892
+tipping,tips at,0.575,60.1011
+tipping,tips at,0.6,59.0362
+tipping,tips at,0.625,57.9946
+tipping,tips at,0.65,56.9761
+tipping,tips at,0.675,55.9807
+tipping,tips at,0.7,55.008
+tipping,tips at,0.725,54.0579
+tipping,tips at,0.75,53.1301
+tipping,tips at,0.775,52.2243
+tipping,tips at,0.8,51.3402
+tipping,tips at,0.825,50.4774
+tipping,tips at,0.85,49.6355
+tipping,tips at,0.875,48.8141
+tipping,tips at,0.9,48.0128
+tipping,tips at,0.925,47.2312
+tipping,tips at,0.95,46.4688
+tipping,tips at,0.975,45.7252
+tipping,tips at,1,45
+tipping,tips at,1.025,44.2927
+tipping,tips at,1.05,43.6028
+tipping,tips at,1.075,42.93
+tipping,tips at,1.1,42.2737
+tipping,tips at,1.125,41.6335
+tipping,tips at,1.15,41.0091
+tipping,tips at,1.175,40.3999
+tipping,tips at,1.2,39.8056
+tipping,tips at,1.225,39.2257
+tipping,tips at,1.25,38.6598
+tipping,tips at,1.275,38.1076
+tipping,tips at,1.3,37.5686
+tipping,tips at,1.325,37.0425
+tipping,tips at,1.35,36.5289
+tipping,tips at,1.375,36.0274
+tipping,tips at,1.4,35.5377
+tipping,tips at,1.425,35.0594
+tipping,tips at,1.45,34.5923
+tipping,tips at,1.475,34.1359
+tipping,tips at,1.5,33.6901
+tipping,tips at,1.525,33.2544
+tipping,tips at,1.55,32.8285
+tipping,tips at,1.575,32.4123
+tipping,tips at,1.6,32.0054
+tipping,tips at,1.625,31.6075
+tipping,tips at,1.65,31.2184
+tipping,tips at,1.675,30.8378
+tipping,tips at,1.7,30.4655
+tipping,tips at,1.725,30.1013
+tipping,tips at,1.75,29.7449
+tipping,tips at,1.775,29.3961
+tipping,tips at,1.8,29.0546
+tipping,tips at,1.825,28.7203
+tipping,tips at,1.85,28.393
+tipping,tips at,1.875,28.0725
+tipping,tips at,1.9,27.7585
+tipping,tips at,1.925,27.451
+tipping,tips at,1.95,27.1497
+tipping,tips at,1.975,26.8544
+tipping,tips at,2,26.5651
+tipping,tips at,2.025,26.2814
+tipping,tips at,2.05,26.0033
+tipping,tips at,2.075,25.7307
+tipping,tips at,2.1,25.4633
+tipping,tips at,2.125,25.2011
+tipping,tips at,2.15,24.9439
+tipping,tips at,2.175,24.6916
+tipping,tips at,2.2,24.444
+tipping,tips at,2.225,24.201
+tipping,tips at,2.25,23.9625
+tipping,tips at,2.275,23.7284
+tipping,tips at,2.3,23.4986
+tipping,tips at,2.325,23.2729
+tipping,tips at,2.35,23.0513
+tipping,tips at,2.375,22.8337
+tipping,tips at,2.4,22.6199
+tipping,tips at,2.425,22.4098
+tipping,tips at,2.45,22.2035
+tipping,tips at,2.475,22.0007
+tipping,tips at,2.5,21.8014
+tipping,tips at,2.525,21.6055
+tipping,tips at,2.55,21.413
+tipping,tips at,2.575,21.2237
+tipping,tips at,2.6,21.0375
+tipping,tips at,2.625,20.8545
+tipping,tips at,2.65,20.6744
+tipping,tips at,2.675,20.4973
+tipping,tips at,2.7,20.3231
+tipping,tips at,2.725,20.1517
+tipping,tips at,2.75,19.9831
+tipping,tips at,2.775,19.8172
+tipping,tips at,2.8,19.6538
+tipping,tips at,2.825,19.4931
+tipping,tips at,2.85,19.3348
+tipping,tips at,2.875,19.179
+tipping,tips at,2.9,19.0256
+tipping,tips at,2.925,18.8745
+tipping,tips at,2.95,18.7258
+tipping,tips at,2.975,18.5793
+tipping,tips at,3,18.4349
+tipping,tips at,3.025,18.2928
+tipping,tips at,3.05,18.1527
+tipping,tips at,3.075,18.0147
+tipping,tips at,3.1,17.8787
+tipping,tips at,3.125,17.7447
+tipping,tips at,3.15,17.6126
+tipping,tips at,3.175,17.4824
+tipping,tips at,3.2,17.354
+tipping,tips at,3.225,17.2275
+tipping,tips at,3.25,17.1027
+tipping,tips at,3.275,16.9797
+tipping,tips at,3.3,16.8584
+tipping,tips at,3.325,16.7388
+tipping,tips at,3.35,16.6208
+tipping,tips at,3.375,16.5044
+tipping,tips at,3.4,16.3895
+tipping,tips at,3.425,16.2763
+tipping,tips at,3.45,16.1645
+tipping,tips at,3.475,16.0542
+tipping,tips at,3.5,15.9454
+tipping,tips at,3.525,15.838
+tipping,tips at,3.55,15.732
+tipping,tips at,3.575,15.6274
+tipping,tips at,3.6,15.5241
+tipping,tips at,3.625,15.4222
+tipping,tips at,3.65,15.3215
+tipping,tips at,3.675,15.2221
+tipping,tips at,3.7,15.124
+tipping,tips at,3.725,15.0271
+tipping,tips at,3.75,14.9314
+tipping,tips at,3.775,14.8369
+tipping,tips at,3.8,14.7436
+tipping,tips at,3.825,14.6514
+tipping,tips at,3.85,14.5603
+tipping,tips at,3.875,14.4703
+tipping,tips at,3.9,14.3814
+tipping,tips at,3.925,14.2936
+tipping,tips at,3.95,14.2068
+tipping,tips at,3.975,14.121
+tipping,tips at,4,14.0362
+tipping,crossing 0.76,1.31579,37.2348
+tipping,crossing 0.5275,1.89573,27.8116
+tipping,crossing 0.4,2.5,21.8014
+mu_vs_pressure_kPa,dry,4.3164,0.8
+mu_vs_pressure_kPa,dry,5.7879,0.68
+mu_vs_pressure_kPa,dry,8.7309,0.64
+mu_vs_pressure_kPa,dry,17.4618,0.59
+mu_vs_pressure_kPa,wet,4.3164,0.58
+mu_vs_pressure_kPa,wet,5.7879,0.5
+mu_vs_pressure_kPa,wet,8.7309,0.43
+mu_vs_pressure_kPa,wet,17.4618,0.4
