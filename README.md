@@ -23,6 +23,7 @@ For sharing: [video of our Phase 2 mission at 4x speed](docs/demo_phase2.mp4) an
 | Folder | What we keep there |
 |---|---|
 | docs/ | project brief, requirements, decisions, meeting notes |
+| [notebook/](notebook/) | our theory notebook: reasoning, decision log and check scripts, the single source of truth for the design |
 | theory/ | pen-and-paper formulations, derivations, hand calculations (scans or LaTeX) |
 | analysis/ | Python scripts and notebooks that check the theory with numbers |
 | sim/ | simulation models and results |

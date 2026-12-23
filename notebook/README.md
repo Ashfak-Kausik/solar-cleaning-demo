@@ -1,0 +1,48 @@
+# Theory notebook
+
+This is where we work out our solar panel cleaning robot on paper before we build it. Each entry asks one question, reasons through it, and ends with what we now commit to. The notebook is the single source of truth for our design reasoning: if a slide, a model or a drawing disagrees with it, we fix one of them on purpose and record why in `decisions.md`.
+
+Measured facts about our site and panels are kept in `data/raw/mist_site_panel.csv`, exported from our Google Sheet. Entries use those values and do not keep their own.
+
+## Index
+
+| No. | Title | File | Status |
+|---|---|---|---|
+| 00 | Reference designs, narrowing down | [entry_00_reference_designs.md](entry_00_reference_designs.md) | checked |
+
+What the status means:
+
+- **draft**: we are still writing it, and its numbers may be wrong.
+- **checked**: its check script passes. This covers the arithmetic and the claims that a script can test.
+- **audited**: a team member who did not write it has also gone through the reasoning and the sources.
+
+## Rules for every entry
+
+1. We write in team voice ("we"), and reasoning comes first: why we ask the question, then the answer.
+2. We use only established technical and engineering terms and never invent our own. We define each term in plain English the first time it appears.
+3. We state the modelling assumptions at the top.
+4. After every equation we give a table of symbols: symbol, meaning, unit, value or source.
+5. We use SI units (mm for drawings and deg for angles are fine). We do not use em dashes or en dashes.
+6. Every number has a source (datasheet, paper with DOI, our measurement) or is marked "assumed, to be measured". We never invent a value. An unknown value stays NULL.
+7. Every entry ends with "What this entry commits us to, and what is still open".
+8. Every entry has a matching `checks/check_NN_*.py` that verifies its arithmetic and claims.
+
+File names follow `entry_NN_snake_case_title.md`.
+
+## Running the checks
+
+From the root of the repository, with Python 3 and no extra packages:
+
+```
+python notebook/checks/run_all.py
+```
+
+It prints PASS or FAIL for every claim, and ends with an error code if anything fails.
+
+## Files
+
+| File | What it holds |
+|---|---|
+| `entry_NN_*.md` | the entries |
+| `decisions.md` | dated decisions, with the alternatives we rejected and why |
+| `checks/` | one check script per entry, and `run_all.py` |
