@@ -143,6 +143,12 @@ def main():
         wrong += [(m, v, s) for v, s in zip(values, (along_, across_)) if abs(v - float(s)) > 0.005]
     r.claim("every value in the acceleration table is right", not wrong and len(table(entry, "accel")) == 4, str(wrong or ""))
     r.claim("no fixed acceleration is left in the entry", "0.5 m/s" not in entry and "0.704" not in entry)
+    plan = (ROOT / "docs/test_plan.md").read_text(encoding="utf-8").split("## Test 1:")[1].split("## Test 2:")[0]
+    q18 = (ROOT / "notebook/decisions.md").read_text(encoding="utf-8").split("### Q18.")[1]
+    r.claim("the minimum 0.621 holds the robot and the preferred 0.70 leaves 0.48 m/s2 (Q18)",
+            abs(1.5 * tan - 0.621) < 0.0005 and abs(G_ACC * (0.70 * cos / 1.5 - sin) - 0.48) < 0.005)
+    r.claim("entry 02, test 1 and Q18 state the same two values", all(
+        "0.621" in x and "0.70" in x and "0.48 m/s²" in x and re.search("prefer", x) for x in (entry, plan, q18)))
     steep = math.radians(25)
     r.claim("25 deg needs 0.699 and leaves 0.36 m/s2 at 0.76", abs(1.5 * math.tan(steep) - 0.699) < 0.0005
             and abs(G_ACC * (0.76 * math.cos(steep) / 1.5 - math.sin(steep)) - 0.36) < 0.005)

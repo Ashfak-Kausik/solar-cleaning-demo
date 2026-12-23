@@ -304,6 +304,8 @@ Status: **proposed**.
 - A rubber that only just passes test 1 can hold the robot, but it cannot brake or start uphill inside the safety factor. We either take a better rubber, or accept a smaller safety factor for short stops in a new decision. **This is open.**
 - Speed near an edge depends on the measured friction (entry 05, Step 6).
 
+**Note added 2026-12-24.** Q18 answers part of the open point above: test 1 now has a preferred value of 0.70 beside the minimum of 0.621.
+
 **What will settle it.** Test 1, then a braking test on the rig.
 
 **Affects.** Entries 02, 05, 08 and 10, test 1, firmware.
@@ -326,3 +328,28 @@ Status: **proposed**.
 **What will settle it.** The frame face width from the roof visit.
 
 **Affects.** Entries 01, 03, 04 and 05, test 3.
+
+### Q18. When does a track rubber pass test 1, and how fast may the robot drive downhill?
+
+Status: **proposed**.
+
+**Decision.** Test 1 gets two values. Both are judged by the lowest reading, on the worst surface, at 3600 Pa:
+
+- **Minimum: 0.621.** The rubber can hold the robot still, with the brush lifted and our safety factor of 1.5.
+- **Preferred: 0.70.** This leaves about 0.48 m/s² for braking.
+
+The measured friction also sets a **highest speed downhill**, $v_{max} = a_{max} (\sqrt{t_r^2 + 2 d_a / a_{max}} - t_r)$, where $d_a$ is the stopping distance that we allow at the lower edge and $t_r$ the reaction time (entry 05, Step 6). **This replaces the single pass value of 0.621** in test 1 and entry 02, and answers part of the open point in Q16.
+
+**Alternatives rejected.** Only 0.621: a rubber that just passes cannot brake inside the safety factor. Making 0.70 the minimum: it would throw out rubbers that still work at a lower speed. Q16 already rejected a higher pass value for that reason, and we keep the minimum. One fixed speed limit: it would be too fast for a weak rubber and needlessly slow for a good one.
+
+**Why.** With a reaction time of 0.1 s (assumed) and 50 mm for stopping, the highest speed is 0.11 m/s at a friction of 0.65, 0.17 at 0.70 and 0.21 at 0.76. With 100 mm it is 0.16, 0.26 and 0.33. At 0.621 it is zero.
+
+**Consequences.**
+
+- At the preferred value, our example speed of 0.2 m/s needs 62 mm to stop. The robot must slow down near the lower edge, or its sensor must look at least that far past the middle of the brush.
+- The best wet value that we have read is 0.76 (paper #16), on other glass. So 0.70 looks reachable, but it is not certain.
+- A rubber between the two values stays possible at a lower speed. Whether a smaller safety factor is allowed for short stops is **still open**.
+
+**What will settle it.** Test 1 for the friction, a braking test on the rig for $t_r$, and entry 10 for $d_a$.
+
+**Affects.** Entries 02, 05, 08 and 10, test 1, firmware.

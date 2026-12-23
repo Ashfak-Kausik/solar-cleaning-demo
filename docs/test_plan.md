@@ -46,9 +46,25 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 
 **How exact is it?** An angle error of 0.5 deg changes the result by about 0.012 near 0.62. That is small compared with the differences between rubbers.
 
-**Pass (proposed):** the **lowest** of the 5 readings, on the worst surface, at 3600 Pa, is at least **0.621**. This is the need at steady speed with the brush lifted.
+**Pass (proposed, decision Q18):** we judge the **lowest** of the 5 readings, on the worst surface, at 3600 Pa, with the need for the brush lifted.
+
+| Lowest reading | Result | What it means |
+|---|---|---|
+| below 0.621 | fail | It cannot even hold the robot inside our safety factor. |
+| 0.621 to below 0.70 | passes the minimum | It holds the robot, but leaves little or nothing for braking. We use it only at a lower speed, or look for a better one. |
+| 0.70 or more | **preferred** | It leaves at least about 0.48 m/s² for braking. |
 
 **The same lowest reading also sets the braking limit** $a_{max} = g (\mu_s \cos\theta / n - \sin\theta)$ for our controller (decision Q16; entry 02, Step 2). At 0.621 it is zero, at 0.65 it is 0.17 m/s², at 0.70 it is 0.48 and at 0.76 it is 0.84. So we write down this limit for every rubber that passes, and prefer the rubber with the most room for braking.
+
+**It sets the highest speed downhill too** (entry 05, Step 6). With a reaction time of 0.1 s (assumed), the limits are:
+
+<!-- speed start -->
+| Lowest reading | Highest speed if we allow 50 mm for stopping (m/s) | If we allow 100 mm (m/s) |
+|---|---|---|
+| 0.65 | 0.11 | 0.16 |
+| 0.70 | 0.17 | 0.26 |
+| 0.76 | 0.21 | 0.33 |
+<!-- speed end -->
 
 | Run | Rubber and tread | Surface | Pressure (Pa) | Dust (g/m²) or water (ml) | Angle (deg) | $\tan\theta_{slip}$ | Marks on the glass |
 |---|---|---|---|---|---|---|---|
@@ -172,7 +188,7 @@ The brush test above is the main part of test 3. We call this one part D so that
 
 - Rubber: the best one or two from test 1.
 - Pressure: **3600 Pa and 7200 Pa**. The first is limit L4, the highest pressure under our example tracks at every robot mass (entry 03). The second is twice that, for peaks under road wheels and for faults (our choice). Test 1 uses the same two values.
-- Movement: *rolled*, or *dragged* over 10, 40 or 110 mm (our choice). In entry 05, one 90 deg turn would slide over the glass by 28 to 63 mm on average, and by 66 to 148 mm at the worst spot, depending on the track width.
+- Movement: *rolled*, or *dragged* over 10, 40 or 110 mm (our choice). In entry 05, one 90 deg turn would slide over the glass by 27 to 63 mm on average, and by 66 to 149 mm at the worst spot, depending on the track width.
 - Surface: dry with dust, and wet with dust, with the dust batch and the amounts of the brush test.
 
 For each rubber, with 3 repeats, that is 2 pressures x 2 surfaces x 3 = 12 rolled areas, and 2 pressures x 3 distances x 2 surfaces x 3 = 36 drag marks. All of them lie on the same kind of glass as the brush areas, next to one area that is never touched and one that is only cleaned by hand.

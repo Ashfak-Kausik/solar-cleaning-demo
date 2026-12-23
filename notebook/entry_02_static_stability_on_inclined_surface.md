@@ -131,7 +131,7 @@ $$a_{max,x} = g \sqrt{\left(\frac{\mu_s \cos\theta}{n}\right)^2 - \sin^2\theta}$
 | 0.76 | 0.84 | 2.64 |
 <!-- accel end -->
 
-- **A rubber that only just passes our target of 0.621 has nothing left for braking.** It can hold the robot and drive it steadily, but every stop on the way down uses up part of the safety factor. This is a real limit of the target, and we keep it open in Q16.
+- **A rubber that only just passes our target of 0.621 has nothing left for braking.** It can hold the robot and drive it steadily, but every stop on the way down uses up part of the safety factor. So test 1 has a second, **preferred** value of 0.70 (Q18, proposed), which leaves 0.48 m/s² for braking.
 - Even a small gain in friction helps a lot: from 0.65 to 0.70 the limit nearly triples.
 - **Across the slope there is far more room**, because the acceleration is at right angles to gravity.
 
@@ -369,7 +369,7 @@ For three pads of 900 mm² this gives 0.50, 0.99 and 1.98 kg. On the tilted glas
 
 **The procedure** is in our test plan, [docs/test_plan.md](../docs/test_plan.md), under "Test 1: slide test", with the material list, the record sheet and the pass rule.
 
-**When does a rubber pass?** The lowest of 5 readings, on the worst surface, at 3600 Pa, must reach at least 0.621. That is the value for steady driving **with the brush lifted**, so without any help from it. We do not lower this target because of Q9. The same lowest reading also sets $a_{max}$ (Step 2): the pass value alone leaves nothing for braking.
+**When does a rubber pass?** The lowest of 5 readings, on the worst surface, at 3600 Pa, must reach at least **0.621**. This **minimum** holds the robot still, and at steady speed, **with the brush lifted**, so without any help from it. We **prefer** a rubber that reaches **0.70** in the same test, because that leaves 0.48 m/s² for braking (Q18, proposed). We do not lower this target because of Q9. The same lowest reading also sets $a_{max}$ (Step 2) and the highest speed downhill: 0.11, 0.17 and 0.21 m/s for friction 0.65, 0.70 and 0.76, if we allow 50 mm for stopping (entry 05, Step 6).
 
 We do not name a test standard, because we have not checked one at its source.
 
@@ -389,7 +389,7 @@ We do not name a test standard, because we have not checked one at its source.
 
 - $\mu_s$ on our glass, dry, dusty and wet (site file row 68).
 - $F_b$ and $N_b$ of a real brush, and whether Q9 and Q10 are confirmed. The 0.05 $G$ and 0.1 $G$ used here are only examples.
-- What we do if the best rubber only just passes 0.621, because then $a_{max}$ is zero (Q16).
+- What we do if the best rubber passes 0.621 but not the preferred 0.70 (Q16 and Q18).
 - Robot mass, track length, track gauge and centre of mass height.
 - The tilt itself, which is not measured yet (site file row 42).
 - Whether we need downforce. That follows from the slide test.

@@ -272,15 +272,38 @@ $$F_t = \frac{M_r}{b_t}$$
 | $F_t$ | extra force on each track, forwards on one and backwards on the other | N | calculated |
 | others | as above | | |
 
-For wear we need the sliding that each spot of **glass** feels, not each piece of track. The tracks sweep over fresh glass as they turn, so the sliding is shared out over a larger area. We simulated this as well. A wider track stays longer over the same spot, so the glass feels more. We multiply by the mean pressure of entry 03, 2220 Pa for every mass, and compare with one gentle brush pass (4.0 Pa m), assuming the same wear coefficient as entry 03 did.
+For wear we need the sliding that each spot of **glass** feels, not each piece of track. The tracks sweep over fresh glass as they turn, so the sliding is shared out over a larger area. We simulated this as well. We multiply by the mean pressure of entry 03, 2220 Pa for every mass, and compare with one gentle brush pass (4.0 Pa m, the same for every mass), assuming the same wear coefficient as entry 03 did.
 
 <!-- turn start -->
 | Robot mass (kg) | Track width (mm) | $M_r$ (N m) | $F_t$ (N) | Slide felt by the glass, mean and worst (mm) | Wear, mean (brush passes) | Wear, worst spot (brush passes) |
 |---|---|---|---|---|---|---|
-| 6.2 | 31.6 | 4.3 | 14 | 28 and 66 | 15 | 37 |
-| 12.7 | 64.8 | 8.7 | 29 | 47 and 117 | 26 | 65 |
-| 20 | 102.0 | 13.8 | 46 | 63 and 148 | 35 | 82 |
+| 6.2 | 31.6 | 4.3 | 14 | 27 and 66 | 15 | 37 |
+| 12.7 | 64.8 | 8.7 | 29 | 46 and 118 | 26 | 65 |
+| 20 | 102.0 | 13.8 | 46 | 63 and 149 | 35 | 82 |
 <!-- turn end -->
+
+**Why does the wear grow with mass, when the pressure is the same?** By Archard's law, the wear at a spot follows the pressure times the sliding *at that spot*. All three robots press with 2220 Pa, and every piece of **rubber** slides about the same distance. But a spot of **glass** feels sliding only while a track is above it. In a turn, a wider track stays above the same spot for longer:
+
+$$d_g = \frac{A_t d_r}{A_g}$$
+
+| Symbol | Meaning | Unit | Value or source |
+|---|---|---|---|
+| $d_g$ | sliding felt by a spot of glass, mean over all glass that was touched | mm | calculated |
+| $d_r$ | sliding of a piece of rubber, mean over both tracks | mm | about 160; 157 for a very narrow track |
+| $A_t$ | area of both tracks | cm² | entry 03 |
+| $A_g$ | glass that the tracks touch during the turn | cm² | simulated |
+
+<!-- why start -->
+| Robot mass (kg) | $A_t$ (cm²) | $d_r$ (mm) | $A_g$ (cm²) | $d_g$ (mm) | $d_g$ / 1.8 mm = brush passes |
+|---|---|---|---|---|---|
+| 6.2 | 253 | 158 | 1465 | 27 | 15 |
+| 12.7 | 518 | 162 | 1807 | 46 | 26 |
+| 20 | 816 | 167 | 2174 | 63 | 35 |
+<!-- why end -->
+
+From 6.2 to 20 kg the track area grows 3.2 times, but the touched glass only 1.5 times, because a wider track mostly sweeps over the same ring again. So each spot feels 2.3 times as much sliding. **The cause is the track width, not the pressure and not the brush:** with one track size at the same pressure, all masses would wear the glass alike. The brush pass we compare with is the gentlest brush of entry 03, not the largest force that limit L3 allows.
+
+**This agrees with entry 03.** A skid of 1.8 mm (2 mm when rounded) at 2220 Pa wears like one gentle brush pass. A turn is not a skid of 2 mm: it drags 27 to 63 mm over each spot, which is 15 to 35 times as much.
 
 **Longer or wider?** Entry 03 meets L4 in two ways. The table above keeps the length at 400 mm and makes the tracks wider. The other way keeps them 50 mm wide and makes them longer:
 
@@ -429,7 +452,7 @@ $$a_{max} = g \left(\frac{\mu_s \cos\theta}{n} - \sin\theta\right)$$
 | 0.65 | 0.17 | 0.3 | 30 | 260 | 290 | 340 |
 <!-- stop end -->
 
-The rows for 0.70 and 0.65 have no tread behind them. They show what happens if our own rubber is weaker than 0.76. At 0.621, the pass value of test 1, nothing is left for braking inside the safety factor, so there is no stopping distance to give. **A rubber that only just passes the slide test is not enough for a robot that must stop at an edge.**
+The rows for 0.70 and 0.65 have no tread behind them. They show what happens if our own rubber is weaker than 0.76. At 0.621, the minimum of test 1, nothing is left for braking inside the safety factor, so there is no stopping distance to give. **A rubber that only just passes the slide test is not enough for a robot that must stop at an edge.**
 
 What follows for the plan, at 0.2 m/s and 0.76:
 
@@ -438,6 +461,35 @@ What follows for the plan, at 0.2 m/s and 0.76:
 - **At the sides** the same rule holds for the sideways move, at its own speed.
 - A sensor that only looks for "no glass" also reacts to the 50.8 mm row gap. The robot must tell a gap from an edge (entries 07 and 10).
 - Driving more slowly near an edge is the cheapest help: at 0.1 m/s, even a friction of 0.65 stops within 39 mm.
+
+### How fast may the robot drive downhill?
+
+We can turn the stopping distance around. We first say how much distance we allow for stopping at the lower edge, and then find the highest speed (Q18, proposed). Solving the equation for $d_{stop}$ for the speed gives
+
+$$v_{max} = a_{max} \left(\sqrt{t_r^2 + \frac{2 d_a}{a_{max}}} - t_r\right)$$
+
+| Symbol | Meaning | Unit | Value or source |
+|---|---|---|---|
+| $v_{max}$ | highest speed downhill while a lower edge may lie ahead | m/s | calculated, rounded down |
+| $d_a$ | stopping distance that we allow at the lower edge | mm | 50 and 100 compared; assumed, to be decided in entry 10 |
+| others | as above | | |
+
+How large can $d_a$ be? The robot stops with the middle of the brush at the edge. A sensor just in front of our example brush (radius 50 mm, entry 03) sees the edge when 50 mm are left. For 100 mm it must look 50 mm further ahead.
+
+<!-- speed start -->
+| Friction $\mu_s$ | $a_{max}$ (m/s²) | $v_{max}$ for $d_a$ = 50 mm (m/s) | $v_{max}$ for $d_a$ = 100 mm (m/s) | $d_a$ needed for 0.2 m/s (mm) |
+|---|---|---|---|---|
+| 0.65 | 0.17 | 0.11 | 0.16 | 135 |
+| 0.70 | 0.48 | 0.17 | 0.26 | 62 |
+| 0.76 | 0.84 | 0.21 | 0.33 | 44 |
+<!-- speed end -->
+
+- **At 0.76** our example speed of 0.2 m/s is safe with a sensor just in front of the brush.
+- **At 0.70,** the preferred value of test 1, it is not: the robot must slow to 0.17 m/s, or see the edge 62 mm ahead.
+- **At 0.65** it must slow to 0.11 m/s.
+- **At 0.621** the limit is zero. Such a rubber can hold the robot still, but it cannot stop it at an edge inside our safety factor.
+
+The limit counts wherever an edge may lie ahead. Whether the robot may drive faster in the middle of a lane depends on how well it knows its position (entry 10).
 
 ## Open choices
 
@@ -464,7 +516,7 @@ We do not decide these here. The last column says what would settle each one.
 - Q11 in `decisions.md` (proposed): each lane is cleaned from the top down, and the robot starts at an upper corner if it can be placed there.
 - Ending with a pass along the lower edge (Q9), after any return to droppings.
 - Counting coverage over glass, and passes with overlap (Q17, proposed).
-- Braking no harder than the measured friction allows (Q16, proposed).
+- Braking no harder than the measured friction allows (Q16, proposed), and driving downhill no faster than $v_{max}$ (Q18, proposed).
 - A brush overhang of at least the track margin on both sides.
 
 **Still open:**
@@ -474,7 +526,7 @@ We do not decide these here. The last column says what would settle each one.
 - Whether one pass is enough to clean (tests 3 and 4).
 - How well the robot can hold its lane on a slope, which sets the overlap that we really need.
 - The sideways friction while turning, and whether rubber and bristles wear the coating alike. [Test 3, part D](../docs/test_plan.md#part-d-a-loaded-track-piece) drags a loaded track piece over dusty glass to find out how much an accidental skid harms.
-- What we do if our best rubber only just passes 0.621, because $a_{max}$ is then zero.
+- What we do if our best rubber stays below the preferred 0.70 (Q18), and which stopping distance $d_a$ we allow (entry 10).
 - Extra mass of every option in Steps 3 and 4.
 - Crossing both gaps, also sideways (entry 07), and telling a gap from an edge (entry 10).
 

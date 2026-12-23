@@ -232,6 +232,41 @@ def main():
     r.claim("every value in the turning table is right", not wrong and len(table(entry, "turn")) == 3, str(wrong or ""))
     r.claim("track width adds less than 6 percent of sliding", 0.97 < min(extra_width) and max(extra_width) < 1.06,
             str([round(x, 3) for x in extra_width]))
+    # Why the wear grows with mass at the same pressure: track area x slide of the rubber = touched glass x slide of the glass.
+    def touched(width, cell=4, steps=500):
+        radius = math.hypot(LT / 2, BT / 2 + width / 2)
+        axis = np.arange(-radius, radius, cell) + cell / 2
+        x, y = (q.ravel() for q in np.meshgrid(axis, axis))
+        hit = np.zeros(x.size, bool)
+        for a in (np.arange(steps) + 0.5) / steps * math.pi / 2:
+            u, v = x * math.cos(a) + y * math.sin(a), y * math.cos(a) - x * math.sin(a)
+            hit |= (np.abs(np.abs(u) - BT / 2) < width / 2) & (np.abs(v) < LT / 2)
+        return hit.sum() * cell * cell / 100
+
+    def rubber(width):
+        across = (np.arange(200) + 0.5) / 200 * width - width / 2
+        return math.pi / 2 * np.hypot(*np.meshgrid(across, pos[::10])).mean()
+
+    wrong, passes, skid = [], [], 1000 * one_pass / (normals[0] / areas[0])
+    for mass, area, width, spot, row, turned in zip(masses, areas, widths, spots, table(entry, "why"), table(entry, "turn")):
+        track, slide, glass_area = 2 * LT * width / 100, rubber(width), touched(width)
+        felt = track * slide / glass_area
+        passes.append(felt / skid)
+        wrong += [(mass, round(v, 1), c) for v, c in zip((mass, track, slide), row) if not same(v, c)]
+        wrong += [(mass, round(v, 1), c) for v, c in zip((glass_area, felt, felt / skid), row[3:]) if abs(v - float(c)) > max(0.5, 0.03 * v)]  # simulated, so allow a few percent
+        wrong += [(mass, "simulated", round(spot[0], 1), round(felt, 1))] if abs(spot[0] / felt - 1) > 0.03 else []
+        wrong += [(mass, "tables differ", row[5], turned[5])] if row[5] != turned[5] or row[4] != turned[4].split(" and ")[0] else []
+    r.claim("wear per turn is the slide felt by the glass, and follows from area x slide", not wrong and len(table(entry, "why")) == 3, str(wrong or ""))
+    pressures = [n / a for n, a in zip(normals, areas)]
+    r.claim("the pressure is the same for every mass, so only the track width makes the wear grow",
+            max(pressures) / min(pressures) < 1.001 and passes[0] < passes[1] < passes[2]
+            and max(rubber(w) for w in widths) / min(rubber(w) for w in widths) < 1.06)
+    r.close("skid that wears like one gentle brush pass, in mm", skid, 1.8, 0.05)
+    entry03 = next((ROOT / "notebook").glob("entry_03_*.md")).read_text(encoding="utf-8")
+    review = (ROOT / "docs/status_review_2026-12-24.md").read_text(encoding="utf-8")
+    shown = [[x[i] for x in table(entry, "why")] for i in (4, 5)]
+    r.claim("entry 03, entry 05 and the status review tell the same story", "skid of two millimetres" in entry03 and "2 mm of skid" in review
+            and all("{}, {} and {}".format(*x) in review for x in shown))
     wrong = []
     for mass, normal, row in zip(masses, normals, table(entry, "length")):
         k = normal / (2 * 0.05 * 3600)
@@ -315,6 +350,7 @@ def main():
 
     # --- Step 6: stopping -----------------------------------------------------------------------------
     limit = lambda u: G_ACC * (u * cos / 1.5 - sin)
+    v_room = lambda v, a: v * 0.1 + v * v / (2 * a)  # distance to stop from speed v
     wrong = []
     for row in table(entry, "stop"):
         a, v = limit(float(row[0])), float(row[2])
@@ -327,6 +363,22 @@ def main():
     stop = 1000 * (0.2 * 0.1 + 0.2 ** 2 / 2 / limit(0.76))
     r.claim("lower edge: 144 mm ahead of the tracks, 44 mm past the brush", round(stop) == 44 and round(stop + EB) == 144
             and "144 mm ahead of the tracks" in body and "44 mm beyond the middle" in body)
+
+    top_speed = lambda u, room: limit(u) * (math.sqrt(0.1 ** 2 + 2 * room / limit(u)) - 0.1)
+    down = lambda v: math.floor(100 * v) / 100
+    plan = (ROOT / "docs/test_plan.md").read_text(encoding="utf-8")
+    wrong = []
+    for row, brief in zip(table(entry, "speed"), table(plan, "speed")):
+        u = float(row[0])
+        speeds = [down(top_speed(u, room)) for room in (0.05, 0.1)]
+        wrong += [(u, speeds, row, brief)] if speeds != [float(x) for x in row[2:4]] or [row[0], *row[2:4]] != brief else []
+        wrong += [(u, "stop", row[4])] if not same(limit(u), row[1]) or not same(1000 * (0.02 + 0.04 / 2 / limit(u)), row[4]) else []
+        wrong += [(u, "round trip")] if abs(v_room(top_speed(u, 0.05), limit(u)) - 0.05) > 1e-9 else []
+    r.claim("highest speed downhill is right, here and in test 1", not wrong and len(table(entry, "speed")) == len(table(plan, "speed")) == 3, str(wrong or ""))
+    r.claim("limiting case: with almost no braking left, the highest speed goes to zero", 1e-9 * (math.sqrt(0.01 + 0.1 / 1e-9) - 0.1) < 1e-4)
+    q18 = decisions.split("### Q18.")[1]
+    r.claim("Q18 is proposed and quotes these speeds", "Status: **proposed**" in q18 and "0.11 m/s at a friction of 0.65, 0.17 at 0.70 and 0.21 at 0.76" in q18
+            and "0.16, 0.26 and 0.33" in q18)
 
     # --- Figures ----------------------------------------------------------------------------------------
     with open(ROOT / "data/processed/entry_05_plot_data.csv", encoding="utf-8", newline="") as f:
@@ -360,7 +412,7 @@ def main():
     r.claim("part D: loads for a piece of 100 x 50 mm", all(f"**{q * 0.005 / G_ACC:.2f} kg**" in part_d for q in (3600, 7200)))
     r.claim("part D: 12 rolled areas and 36 drag marks", 2 * 2 * 3 == 12 and 2 * 3 * 2 * 3 == 36 and "= 12 rolled areas" in part_d and "= 36 drag marks" in part_d)
     r.claim("part D drags at least as far as the mean slide of a turn, and quotes this entry", 110 >= max(x[0] for x in spots)
-            and "by 28 to 63 mm on average, and by 66 to 148 mm" in part_d)
+            and "by 27 to 63 mm on average, and by 66 to 149 mm" in part_d)
     r.claim("the wear test runs to 4600 passes", "**4600 passes**" in plan and "4600 passes" in body and 2 * 25 * 365.25 / 4 < 4600)
     r.claim("friction values match the catalogue", "0.76" in str(catalogue[16]) and "0.5275" in str(catalogue[15]))
     r.claim("no em or en dashes in the entry and in Q11", not re.search("[\u2012-\u2015\u2212]", entry + q11))
