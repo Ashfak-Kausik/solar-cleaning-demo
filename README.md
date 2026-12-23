@@ -8,6 +8,8 @@ Phase 1 (now): we build an autonomous cleaner that cleans a 2 x 2 block of MIST 
 
 Phase 2 (later): a UAV carries the cleaner to the panels, picks it up after cleaning or on a fault, and returns it to its station.
 
+Our [status review of 24 December 2026](docs/status_review_2026-12-24.md) sums up what we have found, what we have decided, what is still open and what comes next.
+
 ## Our panel
 
 Astronergy ASTRO N5, 590 W, model CHSM72N(DG)/F-BH: 2278 x 1134 x 30 mm, 2.0 mm front and back glass, aluminium frame. Site A tilt 22.5 deg, about 50 mm gap between modules in a row. Full specifications, sources and open (NULL) values are in `data/raw/mist_site_panel.csv`. Our [glossary](docs/glossary.md) explains its columns and words.
