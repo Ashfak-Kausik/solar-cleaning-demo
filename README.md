@@ -1,30 +1,35 @@
-# PV cleaning robot: mobile manipulator with a handoff crawler
+# Solar Cleaning Robot (MIST)
 
-A research robot for dry cleaning of ground and rooftop solar arrays in Bangladesh. An arm places a small cleaning crawler on each PV table, lets it clean, takes it back and moves on. Work with Dr. Ahsan Kabir (MIST EECE). Author: MD Ashfakul Karim Kausik (Ashfak).
+An autonomous cleaning robot for the rooftop PV arrays at MIST, Dhaka. Team: Dr. Ahsan Kabir and Dr. Mohazzem (MIST), MD Ashfakul Karim Kausik (Ashfak), and the MIST student team.
 
-## Live pages
+## Where we are
 
-- Mission console (kinematic demo): https://ashfak-kausik.github.io/solar-cleaning-demo/
-- Contact dynamics study: https://ashfak-kausik.github.io/solar-cleaning-demo/physics.html
+Phase 1 (now): we build an autonomous cleaner that cleans a 2 x 2 block of MIST panels (two modules along the row, two up the slope) completely, without scratching the glass and without falling, in one run. A person places it and takes it away.
 
-## Repository
+Phase 2 (later): a UAV carries the cleaner to the panels, picks it up after cleaning or on a fault, and returns it to its station.
 
-| Path | Contents |
+## Our panel
+
+Astronergy ASTRO N5, 590 W, model CHSM72N(DG)/F-BH: 2278 x 1134 x 30 mm, 2.0 mm front and back glass, aluminium frame. Site A tilt 22.5 deg, about 50 mm gap between modules in a row. Full specifications, sources and open (NULL) values are in our Google Sheet, tab "MIST Site and Panel".
+
+## Folders
+
+| Folder | What we keep there |
 |---|---|
-| `docs/00_objective_and_requirements.md` | objective (Stage A lab platform, then Stage B rooftop), reference panel, numbered requirements |
-| `docs/01_arm_selection.md` | why xArm 6 and not xArm 5 (kinematics, payload, cost) |
-| `docs/02_roadmap.md` | simulation to SOLIDWORKS to deployment, with exit checks |
-| `docs/proposal_short.pdf` | 6-page research proposal |
-| `hardware/bom.csv` | parts list v0.1: every part with size, mass, power, interface, price, source |
-| `hardware/README.md` | unit specs and the cost, mass and power budgets |
-| `hardware/interfaces.md` | mechanical, electrical and data interfaces between units |
-| `sim/` | simulation results |
-| `cad/`, `software/` | planned SOLIDWORKS models and ROS 2 packages |
+| docs/ | project brief, requirements, decisions, meeting notes |
+| theory/ | pen-and-paper formulations, derivations, hand calculations (scans or LaTeX) |
+| analysis/ | Python scripts and notebooks that check the theory with numbers |
+| sim/ | simulation models and results |
+| cad/ | SOLIDWORKS files and exported STEP/STL |
+| firmware/ | robot control code |
+| tests/ | lab and roof test protocols (slide test, scratch test, coverage test) |
+| data/ | raw and processed measurements |
+| archive/arm-concept/ | our earlier arm + crawler concept, demo console and contact study (not active) |
 
-## Reference panel
+## Workflow
 
-LONGi Hi-MO 5 LR5-72HPH-550M (2278 × 1134 × 35 mm, 27.5 kg, 3.2 mm tempered glass), one of the most widely installed modules in Bangladesh. All geometry is built around it.
-
-## Status
-
-December 2026: objective, requirements, arm choice and BOM v0.1 done; CAD next.
+1. Aligned examples catalogue and site/panel facts (Google Sheet).
+2. Theory and parts selection side by side.
+3. 2 x 2 test rig in the lab, early slide and scratch tests.
+4. Simulation to fix size, payload and parts.
+5. CAD, build, lab tests, roof deployment.
