@@ -89,16 +89,17 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
 .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;font-size:12px;color:var(--mid)}
 .st{font:700 10.5px/1 var(--mono);padding:4px 6px;border:1px solid var(--line2);background:var(--pane2)}
 .st.on{border-color:var(--amb);background:#fdeebd}.st.ok{border-color:#2f9d53;color:var(--grn);background:#e6f3e9}
-.br{display:grid;grid-template-columns:62px 1fr 46px;gap:4px 8px;align-items:center;font-size:12px;color:var(--mid);margin-top:4px}
+.br{display:grid;grid-template-columns:84px 1fr 46px;gap:4px 8px;align-items:center;font-size:12px;color:var(--mid);margin-top:4px}
 .br b{font:500 11.5px/1.35 var(--mono);color:var(--ink);text-align:right}
 .tk{height:8px;background:#dcdfdc}.tk i{display:block;height:100%;width:0;background:#2f9d53}
+.tk.lim{position:relative;height:10px}.tk.lim i{background:#7a5195}.tk.lim em{position:absolute;left:87%;top:-3px;bottom:-4px;width:2px;background:var(--red)}.limt{font:500 10.5px/1.2 var(--mono);color:var(--red);text-align:right;margin-top:3px;padding-right:56px}
 .br .big{font-size:14px;font-weight:700}.tk.big2{height:12px}
 .hint{font-size:11px;color:var(--dim);line-height:1.35;margin-top:5px}
 
 #log{list-style:none;margin:0;padding:4px 0;font-size:12px;line-height:1.4}
 #log li{display:grid;grid-template-columns:36px 1fr;gap:6px;padding:2px 10px;color:var(--mid);border-left:3px solid transparent}
 #log li span:first-child{font:400 10.5px/1.6 var(--mono);color:var(--dim)}
-#log li.ok{border-left-color:#2f9d53}#log li.edge{border-left-color:var(--amb)}#log li.uav{border-left-color:#3b82bd}#log li.svc{border-left-color:var(--red)}
+#log li.ok{border-left-color:#2f9d53}#log li.edge{border-left-color:var(--amb)}#log li.uav{border-left-color:#3b82bd}#log li.spot{border-left-color:#7a5195}#log li.svc{border-left-color:var(--red)}
 #log li:first-child{color:var(--ink);font-weight:600}
 
 /* timeline */
@@ -118,11 +119,12 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
 
 @media (min-width:1181px) and (min-height:900px){
  .prog li{height:28px;font-size:13.5px}.kv{font-size:13px;gap:3px 10px}.kv span:nth-child(even){font-size:12px}
- .bd{padding:9px 12px 10px}.br{font-size:13px;gap:6px 8px}.sh{font-size:13px}#log{font-size:13px}.hint{font-size:12px}
+ .bd{padding:9px 12px 10px}.br{font-size:13px;gap:6px 8px;grid-template-columns:94px 1fr 46px}.sh{font-size:13px}#log{font-size:13px}.hint{font-size:12px}
  .pane.tgt{flex:1 0 auto}#mapbox{display:block}
  .card{width:350px}.card b{font-size:21px}.card p{font-size:14px}.lab{font-size:12px}
 }
 @media (min-width:1181px) and (min-height:760px) and (max-height:899px){.p1 .prog li{height:30px}.p1 .kv{row-gap:4px}}
+@media (min-width:1181px) and (max-height:759px){.prog li{height:20px}.kv{line-height:1.36}}
 @media (min-width:1700px){.main{grid-template-columns:320px minmax(0,1fr) 350px}}
 @media (max-width:1330px){.stat{display:none}.clk{margin-left:auto}}
 @media (max-width:1180px){
@@ -153,7 +155,7 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
  <div class="col">
   <section class="pane"><div class="ph"><span class="n">01</span><h2>Mission</h2><span class="r">click a step to jump</span></div><ul class="prog" id="prog"></ul></section>
   <section class="pane tgt"><div class="ph"><span class="n">02</span><h2>Our target</h2><span class="r">2 x 2 block</span></div>
-   <div class="bd"><div class="kv"><span>Block</span><span>2 wide x 2 up slope</span><span>Module area</span><span>10.33 m²</span><span>Width x slope length</span><span id="f-size"></span><span>Rise at 22.5 deg</span><span id="f-rise"></span><span>Lower edge height</span><span>about 0.5 m</span><span>Cleaning lanes</span><span id="f-lanes"></span></div></div>
+   <div class="bd"><div class="kv"><span>Block</span><span>2 wide x 2 up slope</span><span>Module area</span><span>10.33 m²</span><span>Width x slope</span><span id="f-size"></span><span>Rise at 22.5 deg</span><span id="f-rise"></span><span>Lower edge height</span><span>about 0.5 m</span><span>Cleaning lanes</span><span id="f-lanes"></span><span>Lane overlap</span><span id="f-ovl"></span></div></div>
    <div id="mapbox"><canvas id="map" aria-label="Plan of the 2 x 2 block showing what is already clean"></canvas></div></section>
   <section class="pane" style="border-bottom:none"><div class="ph"><span class="n">03</span><h2>Panel</h2><span class="r">Astronergy</span></div>
    <div class="bd"><div class="kv"><span>Model</span><span>ASTRO N5, 590 W</span><span>Type</span><span>CHSM72N(DG)/F-BH</span><span>Size</span><span>2278 x 1134 x 30 mm</span><span>Cells</span><span>144 half-cut (6 x 24)</span><span>Frame</span><span>silver anodised Al</span><span>Gap along row</span><span>50 mm (2 in)</span><span>Gap up the slope</span><span>20 mm, to be measured</span></div></div></section>
@@ -171,16 +173,17 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
  <div class="col">
   <section class="pane"><div class="ph"><span class="n">04</span><h2>Cleaner status</h2></div>
    <div class="bd"><div class="sh"><span id="c-lane"></span><span class="st" id="c-st"></span></div>
-    <div class="br"><span>Coverage</span><div class="tk big2"><i id="b-cov"></i></div><b class="big" id="c-cov"></b><span>Battery</span><div class="tk"><i id="b-bat"></i></div><b id="c-bat"></b><span>Water</span><div class="tk"><i id="b-wat" style="background:#3b82bd"></i></div><b id="c-wat"></b></div>
+    <div class="br"><span>Coverage</span><div class="tk big2"><i id="b-cov"></i></div><b class="big" id="c-cov"></b><span>Battery</span><div class="tk"><i id="b-bat"></i></div><b id="c-bat"></b><span>Water</span><div class="tk"><i id="b-wat" style="background:#3b82bd"></i></div><b id="c-wat"></b><span title="Brush pressure">Brush pressure</span><div class="tk lim" id="prs"><i id="b-prs"></i><em></em></div><b id="c-prs"></b></div>
+    <div class="limt">scratch limit (to be set by tests)</div>
     <div class="kv" style="margin-top:5px"><span>Speed (demo time)</span><span id="c-v"></span><span>Edge sensors</span><span id="c-e"></span></div>
-    <div class="hint">Battery and water values are illustrative. We have not yet chosen dry or wet cleaning.</div></div></section>
+    <div class="hint">Battery, water and pressure values are illustrative. We have not yet chosen dry or wet cleaning.</div></div></section>
   <section class="pane"><div class="ph"><span class="n">05</span><h2>UAV status</h2></div>
    <div class="bd"><div class="sh"><span>State</span><span class="st" id="u-st"></span></div><div class="kv"><span>Altitude above roof</span><span id="u-alt"></span><span>Carrying cleaner</span><span id="u-car"></span></div></div></section>
   <section class="pane fill"><div class="ph"><span class="n">06</span><h2>Event log</h2><span class="r">newest first</span></div><div class="scroll" tabindex="0" aria-label="Event log"><ul id="log"></ul></div></section>
  </div>
 </main>
 
-<section class="tl"><div class="ph"><span class="n">07</span><h2>Timeline</h2><span class="lg"><span><i style="background:#3b82bd"></i><span id="lg1">UAV</span></span><span><i style="background:#2f9d53"></i>cleaning</span><span><i style="background:#f2b300"></i>edge, turn or placing</span><span id="lg4"><i style="background:#c4452f"></i>service</span><span>drag to scrub, or use the arrow keys</span></span></div>
+<section class="tl"><div class="ph"><span class="n">07</span><h2>Timeline</h2><span class="lg"><span><i style="background:#3b82bd"></i><span id="lg1">UAV</span></span><span><i style="background:#2f9d53"></i>cleaning</span><span><i style="background:#f2b300"></i>edge, turn or placing</span><span><i style="background:#7a5195"></i>bird dropping</span><span id="lg4"><i style="background:#c4452f"></i>service</span><span>drag to scrub, or use the arrow keys</span></span></div>
  <canvas id="tl" tabindex="0" role="slider" aria-label="Mission timeline, drag to scrub" aria-valuemin="0"></canvas></section>
 </div>
 
@@ -195,7 +198,8 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
 <section><h3>What is real and what is not</h3>
 <p><b>This is a kinematic illustration of our plan (scripted motion), not a physics simulation. Robot shapes and sizes are not final.</b></p>
 <p>Module size, tilt and the 50 mm row gap are our site values. The 0.5 m lower edge is approximate, the 20 mm slope gap is still to be measured, and the surrounding roof is simplified.</p>
-<p>Coverage is computed from the area the brush actually passes over. Time is compressed, so speeds are not our design speeds.</p></section>
+<p><b>Bird droppings need more effort than dust.</b> We plan to soften them and scrub them longer with capped pressure rather than press harder, because pressing harder on gritty glass is what scratches it. Our slide and scratch tests will set the limits.</p>
+<p>Coverage is computed from the area the brush actually passes over, and a spot counts only when its dropping is gone too. Time is compressed, so speeds are not our design speeds.</p></section>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -203,6 +207,8 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
 'use strict';
 {
 const $=s=>document.querySelector(s);
+const noGL=()=>{$('#load').innerHTML='<div>This demo needs WebGL and the three.js library. Please check your connection or open it in a current desktop browser.<br><br>You can also <a href="docs/demo_phase2.mp4">watch the video of our Phase 2 mission</a>.</div>'};
+if(!window.THREE){noGL();throw new Error('three.js did not load')}
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const E=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -228,7 +234,7 @@ const panel=(row,u,v,n=0)=>V(X0+u,Y0,-row*RP).addScaledVector(EV,v).addScaledVec
 
 /* ---- renderer ---- */
 const stage=$('#stage');let R;
-try{R=new THREE.WebGLRenderer({antialias:true})}catch(e){$('#load').textContent='This demo needs WebGL and the three.js library. Please check your connection or open it in a current desktop browser.';throw e}
+try{R=new THREE.WebGLRenderer({antialias:true})}catch(e){noGL();throw e}
 R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
 $('#load').remove();stage.append(R.domElement);
 const HAZE=0xd3d6d3,scene=new THREE.Scene();scene.background=new THREE.Color(HAZE);scene.fog=new THREE.Fog(HAZE,32,170);
@@ -291,13 +297,12 @@ const glassC=cnv(CW,CH);{const x=glassC.getContext('2d');x.fillStyle='#0a0f1b';x
  for(let r=0;r<24;r++)for(let c=0;c<6;c++){const px=mx+c*cw,py=my+r*ch+(r>=12?split:0);x.fillStyle=(r+c)%2?'#0c1426':'#0b1222';x.fillRect(px+1.2,py+1.2,cw-2.4,ch-2.4);
   x.fillStyle='rgba(214,222,232,.26)';for(let b=1;b<=8;b++)x.fillRect(px+cw*b/9-0.4,py+1.2,0.9,ch-2.4)}
  x.fillStyle='#8f9aa6';x.fillRect(mx,CH/2-1.6,CW-2*mx,3.2)}
-function dustCanvas(seed){const c=cnv(CW,CH),x=c.getContext('2d'),r=rng(seed);
- x.fillStyle='rgba(168,148,120,.50)';x.fillRect(0,0,CW,CH);
- for(let i=0;i<22;i++){const px=r()*CW,py=r()*CH,q=50+r()*120,g=x.createRadialGradient(px,py,0,px,py,q),a=0.05+r()*0.12;g.addColorStop(0,`rgba(186,166,136,${a})`);g.addColorStop(1,'rgba(186,166,136,0)');x.fillStyle=g;x.fillRect(px-q,py-q,2*q,2*q)}
- for(let i=0;i<95;i++){const px=r()*CW,w=1.5+r()*8,y0=r()*CH*0.75,h=(0.15+r()*0.6)*CH,g=x.createLinearGradient(0,y0,0,y0+h),k=r()<0.7?'196,176,146':'112,94,74',a=0.08+r()*0.2;g.addColorStop(0,`rgba(${k},0)`);g.addColorStop(0.5,`rgba(${k},${a})`);g.addColorStop(1,`rgba(${k},${a*0.5})`);x.fillStyle=g;x.fillRect(px,y0,w,h)}
- const g=x.createLinearGradient(0,CH*0.87,0,CH);g.addColorStop(0,'rgba(140,115,84,0)');g.addColorStop(0.6,'rgba(140,115,84,.55)');g.addColorStop(1,'rgba(128,103,74,.88)');x.fillStyle=g;x.fillRect(0,CH*0.87,CW,CH*0.13);
- for(let i=0;i<1500;i++){x.fillStyle=`rgba(${150+r()*50|0},${130+r()*40|0},${100+r()*36|0},${0.12+r()*0.25})`;x.fillRect(r()*CW,r()*CH,1+r()*2,1+r()*2)}
- for(let i=0,n=2+(r()*3|0);i<n;i++){const px=40+r()*(CW-80),py=60+r()*(CH-200),q=6+r()*6;x.fillStyle='rgba(240,239,230,.95)';x.beginPath();x.ellipse(px,py,q,q*1.25,r(),0,7);x.fill();x.fillRect(px-q*0.35,py,q*0.7,q*(2+r()*3));for(let k=0;k<4;k++){x.beginPath();x.arc(px+(r()-0.5)*q*4,py+(r()-0.5)*q*4,1+r()*2,0,7);x.fill()}x.fillStyle='rgba(84,76,58,.8)';x.beginPath();x.arc(px,py,q*0.35,0,7);x.fill()}
+function dustCanvas(seed){const c=cnv(CW,CH),x=c.getContext('2d'),r=rng(seed);      /* thin grey-beige film, cells stay visible below */
+ x.fillStyle='rgba(210,199,174,.30)';x.fillRect(0,0,CW,CH);
+ for(let i=0;i<20;i++){const px=r()*CW,py=r()*CH,q=50+r()*120,g=x.createRadialGradient(px,py,0,px,py,q),a=0.03+r()*0.08;g.addColorStop(0,`rgba(214,208,192,${a})`);g.addColorStop(1,'rgba(214,208,192,0)');x.fillStyle=g;x.fillRect(px-q,py-q,2*q,2*q)}
+ for(let i=0;i<80;i++){const px=r()*CW,w=1.5+r()*7,y0=r()*CH*0.75,h=(0.15+r()*0.6)*CH,g=x.createLinearGradient(0,y0,0,y0+h),a=0.07+r()*0.17;g.addColorStop(0,'rgba(222,212,188,0)');g.addColorStop(0.5,`rgba(222,212,188,${a})`);g.addColorStop(1,`rgba(222,212,188,${a*0.5})`);x.fillStyle=g;x.fillRect(px,y0,w,h)}
+ const g=x.createLinearGradient(0,CH*0.88,0,CH);g.addColorStop(0,'rgba(190,178,154,0)');g.addColorStop(0.6,'rgba(190,178,154,.38)');g.addColorStop(1,'rgba(182,168,142,.68)');x.fillStyle=g;x.fillRect(0,CH*0.88,CW,CH*0.12);
+ for(let i=0;i<1100;i++){x.fillStyle=`rgba(${205+r()*30|0},${198+r()*28|0},${180+r()*28|0},${0.08+r()*0.18})`;x.fillRect(r()*CW,r()*CH,1+r()*2,1+r()*2)}
  return c}
 const LIP=0.011,glassG=new THREE.PlaneGeometry(MW-2*LIP,ML-2*LIP);glassG.rotateX(-HP);
 const modCtr=(row,c,s)=>[c*(MW+GU)+MW/2,s*(ML+GV)+ML/2];
@@ -313,6 +318,18 @@ for(let c=0;c<2;c++)for(let s=0;s<2;s++){const [u,v]=modCtr(0,c,s),d0=dustCanvas
  const g=new THREE.Mesh(glassG,glassM);g.position.copy(panel(0,u,v,0.0015));g.quaternion.copy(qP);g.receiveShadow=true;scene.add(g);
  const o=new THREE.Mesh(glassG,M(0xffffff,0.95,0,{map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}));o.position.copy(panel(0,u,v,0.003));o.quaternion.copy(qP);o.receiveShadow=true;scene.add(o);
  tgt.push({u0:c*(MW+GU),v0:s*(ML+GV),d0,d,t})}
+
+/* ---- bird droppings: small raised blobs, 20 to 60 mm across ---- */
+const lump=seed=>{const g=new THREE.IcosahedronGeometry(1,2),q=g.attributes.position,a=1+seed*1.7;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i),t=Math.atan2(z,x),k=1+0.17*Math.sin(2*t+a)+0.13*Math.sin(3*t+2*a)+0.08*Math.sin(5*t+3*a);q.setXYZ(i,x*k,y*(1+0.18*Math.sin(4*t+a)),z*k)}g.computeVertexNormals();return g};
+const LUMP=[0,1,2].map(lump),DW=0xcccbc1,DG=0x5d5d55;
+const dropParts=(rad,r)=>{const o=[{x:0,z:0,s:rad,h:0.0055,c:DW,k:r()*3|0},{x:(r()-0.5)*rad*0.5,z:(r()-0.5)*rad*0.5,s:rad*0.42,h:0.0085,c:DG,k:r()*3|0}];for(let i=0,n=2+(r()*3|0);i<n;i++){const a=r()*7,d=rad*(1.35+r()*0.7);o.push({x:Math.cos(a)*d,z:Math.sin(a)*d,s:rad*(0.14+r()*0.16),h:0.003,c:DW,k:r()*3|0})}for(const q of o)q.a=r()*6;return o};
+{const r=rng(733),by={};for(let row=0;row<NR;row++)for(let c=0;c<NM;c++)for(let sl=0;sl<2;sl++){if(row===0&&c<2)continue;const [u,v]=modCtr(row,c,sl);for(let n=r()*2.6|0;n>0;n--){const o=panel(row,u+(r()-0.5)*0.9,v+(r()-0.5)*1.9,0.003);
+  for(const q of dropParts(0.014+r()*0.016,r))(by[q.c+'_'+q.k]=by[q.c+'_'+q.k]||[]).push(new THREE.Matrix4().compose(V(q.x,0,q.z).applyQuaternion(qP).add(o),qPan(q.a),V(q.s,q.h,q.s)))}}
+ for(const k in by){const [c,g]=k.split('_');inst(LUMP[g],M(+c,0.9),by[k],false)}}
+/* on the target block: u along the row, v up the slope, radius, lane that treats it */
+const SPOTS=[{u:0.64,v:3.45,r:0.029,lane:1},{u:0.70,v:1.35,r:0.021,lane:1},{u:1.00,v:2.85,r:0.026,lane:2},{u:1.35,v:3.15,r:0.030,lane:3},{u:1.52,v:1.20,r:0.017,lane:3},{u:2.16,v:1.90,r:0.027,lane:5}];
+SPOTS.forEach((q,i)=>{const g=new THREE.Group();g.position.copy(panel(0,q.u,q.v,0.0035));g.quaternion.copy(qP);scene.add(g);q.g=g;q.mats={};const rr=rng(57+i*13);
+ for(const d of dropParts(q.r,rr)){const m=q.mats[d.c]=q.mats[d.c]||M(d.c,0.9,0,{transparent:true}),o=new THREE.Mesh(LUMP[d.k],m);o.scale.set(d.s,d.h,d.s);o.position.set(d.x,0,d.z);o.rotation.y=d.a;o.castShadow=true;g.add(o)}});
 
 /* ---- mounting: galvanised posts, braces, rafters, rails ---- */
 {const ms=[],pl=[];const X=V(1,0,0);
@@ -351,9 +368,16 @@ const treadN=30,treads=new THREE.InstancedMesh(UB,rub,treadN*2);treads.castShado
 const bg=new THREE.Group();bg.position.set(0.245,0.056,0);bg.rotation.x=HP;cr.add(bg);
 const brush=new THREE.Group();bg.add(brush);cyl(0.04,2*BHW-0.02,M(0x1f4c75,0.9),brush,16);for(let k=0;k<5;k++)box(0.106,2*BHW,0.007,M(0x2f74ad,0.9),0,0,0,brush).rotation.y=k*PI/5;
 const led=new THREE.Mesh(new THREE.SphereGeometry(0.013,12,12),new THREE.MeshBasicMaterial({color:0x2f9d53}));led.position.set(0.09,0.163,0.14);cr.add(led);
-const SENS=[[0.315,0.2],[0.315,-0.2],[-0.305,0.2],[-0.305,-0.2]].map(([x,z])=>{box(0.026,0.022,0.026,drk,x,0.1,z,cr);if(x>0)box(0.06,0.01,0.012,drk,x-0.03,0.114,z,cr);
- const ray=new THREE.Mesh(new THREE.CylinderGeometry(0.0045,0.0045,1,8),new THREE.MeshBasicMaterial({color:0x2fbf66}));cr.add(ray);
- const dot=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.003,16),ray.material);cr.add(dot);return{x,z,ray,dot}});
+const SENS=[[0.315,0.24],[0.315,-0.24],[-0.305,0.24],[-0.305,-0.24]].map(([x,z])=>{box(0.03,0.026,0.03,drk,x,0.165,z,cr);box(0.11,0.01,0.05,drk,x-Math.sign(x)*0.05,0.153,z*0.94,cr);
+ const mat=new THREE.MeshBasicMaterial({color:0x18e06a,transparent:true,opacity:0.95,depthTest:false}),ray=new THREE.Mesh(new THREE.CylinderGeometry(0.0045,0.0045,1,8),mat),dot=new THREE.Mesh(new THREE.CylinderGeometry(0.017,0.017,0.003,16),mat);ray.renderOrder=dot.renderOrder=9;cr.add(ray,dot);return{x,z,ray,dot}});
+/* spot detection cone (planned) and spray mist */
+box(0.035,0.03,0.05,drk,0.285,0.15,0,cr);
+const coneG=new THREE.ConeGeometry(1,1,30,1,true);coneG.translate(0,-0.5,0);{const q=coneG.attributes.position;for(let i=0;i<q.count;i++){const y=q.getY(i);q.setXYZ(i,q.getX(i)*0.075-y*0.135,y*0.145,q.getZ(i)*0.17)}}
+const cone=new THREE.Mesh(coneG,new THREE.MeshBasicMaterial({color:0x35c4e8,transparent:true,opacity:0.26,side:THREE.DoubleSide,depthWrite:false}));cone.position.set(0.3,0.15,0);cr.add(cone);
+const MN=110,mistP=new Float32Array(MN*3),mistR=(()=>{const r=rng(19);return Array.from({length:MN},()=>[r(),r(),r(),r()])})(),mistG=new THREE.BufferGeometry();mistG.setAttribute('position',new THREE.BufferAttribute(mistP,3));
+const mistC=cnv(32,32);{const x=mistC.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32)}
+const mist=new THREE.Points(mistG,new THREE.PointsMaterial({map:ctex(mistC),color:0xdff3ff,size:0.035,transparent:true,opacity:0.75,depthWrite:false}));mist.frustumCulled=false;cr.add(mist);
+function setMist(now){mistR.forEach(([a,b,c,d],i)=>{const f=(now*(1.5+d)+a)%1;mistP[i*3]=0.3+f*(0.05+0.13*b);mistP[i*3+1]=0.115*(1-f*f)+0.012+0.03*c*f;mistP[i*3+2]=(c-0.5)*(0.14+0.26*f)});mistG.attributes.position.needsUpdate=true}
 const HX=-0.02;                                         /* handle x offset */
 const tm4=new THREE.Matrix4(),tq=new THREE.Quaternion(),Zax=V(0,0,1);
 function setTreads(dist){const st=2*TA,arc=PI*TR,P=2*(st+arc);for(let k=0;k<treadN;k++){let s=(((k/treadN)*P-dist)%P+P)%P,x,y,a;const R2=TR+0.002;
@@ -385,33 +409,44 @@ const arms=[-1,1].map(()=>[cyl(0.045,1,vest,scene,8),cyl(0.036,1,skin,scene,8),(
 
 /* ---- cleaning path: lanes up and down the slope, 3 per column ---- */
 const LANES=[];for(let c=0;c<2;c++)for(let k=0;k<3;k++)LANES.push(c*(MW+GU)+BHW+k*(MW-2*BHW)/2);
-const NL=LANES.length;$('#f-lanes').textContent=`${NL} (${Math.round((2*BHW-(LANES[1]-LANES[0]))*1000)} mm overlap)`;
+const NL=LANES.length;const LPC=NL/2;$('#f-lanes').textContent=`${LPC} per column, ${NL} total`;$('#f-ovl').textContent=Math.round((2*BHW-(LANES[1]-LANES[0]))*1000)+' mm';
 const EDGE=0.295,TURN=0.42,VEL=0.85,mv=[];let cu=LANES[0],cv=TURN,ch=-HP,CT=0;
 const add=m=>{m.t0=CT;CT+=m.d;mv.push(m)};
 const go=(v,lane,k='L')=>{add({k,u:cu,a:cv,b:v,h:ch,lane,d:Math.abs(v-cv)/(k==='B'?0.6:VEL)+0.12});cv=v};
 const hold=(d,lane,side)=>add({k:'H',u:cu,v:cv,h:ch,lane,d,side});
 const shift=(u,v,lane)=>{add({k:'S',u0:cu,v0:cv,u1:u,v1:v,h:ch,lane,d:Math.abs(v-cv)/0.65});cu=u;cv=v};
 const spin=(h,lane)=>{add({k:'T',u:cu,v:cv,h0:ch,h1:h,lane,d:0.95});ch=h};
+/* one lane; at each dropping: slow down and spray, soak, scrub on the spot, one short back and forth pass */
+const run=(far,k,s)=>{for(const q of SPOTS.filter(q=>q.lane===k).sort((a,b)=>s*(a.v-b.v))){go(q.v-s*0.52,k);const mk=(ph,o)=>add({u:cu,h:ch,lane:k,sp:q,ph,...o}),mvT=(ph,v,sp)=>{mk(ph,{k:'A',a:cv,b:v,d:Math.abs(v-cv)/sp+0.1});cv=v};
+  q.t0=CT;mvT('near',q.v-s*0.385,0.22);q.t1=CT;mk('soak',{k:'D',v:cv,d:1.3});q.t2=CT;mvT('creep',q.v-s*0.245,0.3);q.t3=CT;mk('scrub',{k:'D',v:cv,d:2});q.t4=CT;mvT('back',cv-s*0.17,0.4);q.t5=CT;mvT('pass',cv+s*0.17,0.4);q.t6=CT;
+  q.st=[[q.t2,0.82],[(q.t3+q.t4)/2,0.62],[q.t4,0.42],[q.t5,0.2],[q.t6,0]]}
+ go(far,k)};
+const fade=(q,tau)=>{let v=1;for(const [t,w] of q.st){if(tau>=t)v=w;else return mix(v,w,E((tau-t+0.3)/0.3))}return 0};
 let TS=0;
 go(0.82,0,'B');go(EDGE,0);hold(0.4,0,'lower');shift(0.42,1.25,0);spin(HP,0);shift(LANES[0],0.36,0);   /* first turn is made away from the left edge */
-for(let k=0;k<NL;k++){const up=k%2===0,far=up?SL-EDGE:EDGE,s=up?1:-1;go(far,k);hold(0.6,k,up?'upper':'lower');
+for(let k=0;k<NL;k++){const up=k%2===0,far=up?SL-EDGE:EDGE,s=up?1:-1;run(far,k,s);hold(0.6,k,up?'upper':'lower');
  if(k===NL-1){go(far-s*(TURN-EDGE),k,'B');break}
  if(k===NL/2-1){go(far-s*0.35,k,'B');TS=CT}                                             /* service stop, half way */
  shift(LANES[k+1],far-s*(k===NL/2-1?1.35:0.95),k+1);go(far,k+1);hold(0.3,k+1,up?'upper':'lower');go(far-s*(TURN-EDGE),k+1,'B');spin(up?ch-PI:ch+PI,k+1)}
 const ramp=f=>{const a=0.12,k=1/(1-a);return f<a?k*f*f/(2*a):f>1-a?1-k*(1-f)*(1-f)/(2*a):k*(f-a/2)};
 function cpose(tau){tau=cl(tau,0,CT);let m=mv[mv.length-1];for(const q of mv)if(tau<q.t0+q.d){m=q;break}const f=cl((tau-m.t0)/m.d);
- if(m.k==='L'||m.k==='B')return{u:m.u,v:mix(m.a,m.b,ramp(f)),h:m.h,m};
- if(m.k==='H')return{u:m.u,v:m.v,h:m.h,m};
+ if(m.k==='L'||m.k==='B'||m.k==='A')return{u:m.u,v:mix(m.a,m.b,ramp(f)),h:m.h,m};
+ if(m.k==='H'||m.k==='D')return{u:m.u,v:m.v,h:m.h,m};
  if(m.k==='T')return{u:m.u,v:m.v,h:mix(m.h0,m.h1,E(f)),m};
  const g=ramp(f),du=(m.u1-m.u0)*6*g*(1-g),dv=m.v1-m.v0;                                 /* reverse along the tangent into the next lane */
  return{u:mix(m.u0,m.u1,E(g)),v:mix(m.v0,m.v1,g),h:m.h-Math.atan(du/dv),m}}
 
-/* coverage measured on a 20 mm grid from the brush footprint */
+/* brush pressure as a share of the scratch limit (illustrative), smoothed over 0.4 s and capped below 1 */
+const LEV={near:0.35,soak:0.45,creep:0.6,scrub:0.92,back:0.85,pass:0.85};
+const pressure=tau=>{let a=0;for(let i=-4;i<=4;i++){const m=cpose(tau+i*0.05).m;a+=m.sp?LEV[m.ph]:0.35}return Math.min(0.95,a/9)};
+/* coverage measured on a 20 mm grid: a cell is clean only when its dust and any dropping on it are gone */
 const DT=0.025,NS=Math.ceil(CT/DT),COV=new Float32Array(NS+1);
 {const g=0.02,nu=Math.ceil(BW/g),nv=Math.ceil(SL/g),a=new Uint8Array(nu*nv);let tot=0,done=0;
  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const u=(i+0.5)*g,v=(j+0.5)*g,ou=u<BW&&(u<MW||u>MW+GU),ov=v<SL&&(v<ML||v>ML+GV);if(ou&&ov)tot++;else a[j*nu+i]=2}
+ const spotOf=new Map();SPOTS.forEach(q=>{q.cells=[];q.w=[];for(let j=0;j<nv;j++)for(let i=0;i<nu;i++)if(Math.hypot((i+0.5)*g-q.u,(j+0.5)*g-q.v)<=q.r+g*0.71){spotOf.set(j*nu+i,q);q.cells.push(j*nu+i)}});
  for(let n=1;n<=NS;n++){const p=cpose(n*DT),c=Math.cos(p.h),s=Math.sin(p.h),q=0.41;
-  for(let j=Math.max(0,(p.v-q)/g|0);j<Math.min(nv,(p.v+q)/g);j++)for(let i=Math.max(0,(p.u-q)/g|0);i<Math.min(nu,(p.u+q)/g);i++){const k=j*nu+i;if(a[k])continue;const x=(i+0.5)*g-p.u,y=(j+0.5)*g-p.v,l=x*c+y*s,w=y*c-x*s;if(l>=BF0&&l<=BF1+0.002&&Math.abs(w)<=BHW){a[k]=1;done++}}
+  for(let j=Math.max(0,(p.v-q)/g|0);j<Math.min(nv,(p.v+q)/g);j++)for(let i=Math.max(0,(p.u-q)/g|0);i<Math.min(nu,(p.u+q)/g);i++){const k=j*nu+i;if(a[k])continue;const x=(i+0.5)*g-p.u,y=(j+0.5)*g-p.v,l=x*c+y*s,w=y*c-x*s;if(l>=BF0&&l<=BF1+0.002&&Math.abs(w)<=BHW){a[k]=1;const q=spotOf.get(k);if(q&&n*DT<q.t6)q.w.push(k);else done++}}
+  for(const q of SPOTS)if(n*DT>=q.t6&&q.w.length){done+=q.w.length;q.w=[]}
   COV[n]=done/tot}}
 let dustN=0;
 function setDust(tau){const n=Math.min(NS,Math.round(tau/DT));if(n===dustN)return;const dirty=new Set();
@@ -426,7 +461,7 @@ const seat=p=>({p:panel(0,p.u,p.v),q:qPan(p.h)});
 const handle=p=>{const s=seat(p);return V(HX,HH,0).applyQuaternion(s.q).add(s.p)};
 const CRZ=3.7,MS=0.225,MX=0.95;                         /* cruise height, mast stowed and extended */
 const track=()=>{const K=[];return{K,put(t,o){K.push({t,...o})},to(d,st,o){const a=K[K.length-1];a.st=st;K.push({...a,...o,t:a.t+d})},wait(t,st){const a=K[K.length-1];a.st=st;if(t>a.t)K.push({...a,t})},get t(){return K[K.length-1].t}}};
-const LNAME=k=>`Lane ${k+1}`;
+const LNAME=k=>`Lane ${k+1} of ${NL}`;
 function build(mode){MI=mode;EVN=[];STEPS=[];BAR=[];U=[];P=[];
  const ev=(t,c,m)=>EVN.push({t,c,m}),step=(t,n,d)=>STEPS.push({t,n,d});
  if(mode===2){
@@ -466,9 +501,10 @@ function build(mode){MI=mode;EVN=[];STEPS=[];BAR=[];U=[];P=[];
  }
  STEPS.sort((a,b)=>a.t-b.t);
  const wall=x=>tC+x+(x>TS+1e-6&&tE<Infinity?tE-tS:0);
- ev(tC,'ok','Cleaning started, lane 1 of '+NL);let seenV=false;
- for(const m of mv){const a=wall(m.t0+1e-3),b=wall(m.t0+m.d-1e-3);BAR.push({r:1,a,b,c:m.k==='L'?'#2f9d53':'#f2b300'});
+ ev(tC,'ok',`Cleaning started, lane 1 of ${NL} (${LPC} per column)`);let seenV=false;
+ for(const m of mv){const a=wall(m.t0+1e-3),b=wall(m.t0+m.d-1e-3);BAR.push({r:1,a,b,c:m.sp?'#7a5195':m.k==='L'?'#2f9d53':'#f2b300'});
   if(m.k==='H'&&m.d>0.35)ev(a,'edge',`${LNAME(m.lane)}, ${m.side} edge: edge detected, ${m.lane===NL-1&&m.side==='lower'?'stopped':'turning'}`);
+  if(m.ph==='near')ev(a,'spot','Stubborn spot (bird dropping) detected');if(m.ph==='soak')ev(a,'spot','Soaking and scrubbing, pressure capped');if(m.ph==='pass')ev(b,'ok','Spot cleared');
   if(m.k==='L'&&!seenV&&m.b>ML&&m.a<ML){seenV=true;ev(a+m.d*0.5,'','Crossing the 20 mm gap to the upper module')}
   if(m.k==='S'&&m.lane===NL/2)ev(a+m.d*0.5,'','Crossing the 50 mm row gap to the right column')}
  for(const q of [0.25,0.5,0.75])ev(wall(COV.findIndex(c=>c>=q)*DT),'ok',`Coverage ${q*100}%`);ev(tF,'ok','Coverage 100%, block clean');
@@ -489,11 +525,13 @@ function pose(t){const tau=tauAt(t),cp=cpose(tau),on=t>=tR&&t<tL;let p,q;S.tau=t
  else{const m=key(P,t);S.m=m;if(!on){const f=qY(m.a),hq=qY(m.a+PI),hp=V(0.46,0.9,0).applyQuaternion(f).add(V(m.x,0,m.z)),e=t<tR?E((t-P.pl)/(tR-P.pl)):1-E((t-tL)/(P.lf-tL)),s=seat(t<tR?START:FIN);
    p=hp.lerp(s.p,e);p.y+=0.14*Math.sin(PI*e);q=hq.slerp(s.q,e)}}
  S.p=p;S.q=q;return S}
-function render3D(t,now){pose(t);const {tau,cp,on}=S,working=on&&t>=tC&&t<tF&&!(t>=tS&&t<tE);S.working=working;
+function render3D(t,now){pose(t);const {tau,cp,on}=S,working=on&&t>=tC&&t<tF&&!(t>=tS&&t<tE);S.working=working;S.sp=working&&cp.m.sp?cp.m.sp:null;S.spray=!!S.sp&&(cp.m.ph==='near'||cp.m.ph==='soak'||cp.m.ph==='creep');
  cr.position.copy(S.p);cr.quaternion.copy(S.q);setDust(tau);
  brush.rotation.y=working?-now*16:0;setTreads(on?(cp.m.k==='T'?0:cp.v*(Math.sin(cp.h)>0?1:-1)):0);
- S.edge=0;for(const s of SENS){const c=Math.cos(cp.h),n=Math.sin(cp.h),d=nearEdge(cp.u+s.x*c+s.z*n,cp.v+s.x*n-s.z*c),show=on&&t>=tC&&t<tF&&d<0.2,am=d<0;if(on&&am&&t>=tC&&t<tF)S.edge++;
-  s.ray.visible=show;s.dot.visible=show&&!am;const L=am?0.3:0.088;s.ray.scale.y=L;s.ray.position.set(s.x,0.09-L/2,s.z);s.dot.position.set(s.x,0.005,s.z);s.ray.material.color.setHex(am?0xffa000:0x2fbf66)}
+ S.edge=0;for(const s of SENS){const c=Math.cos(cp.h),n=Math.sin(cp.h),d=nearEdge(cp.u+s.x*c+s.z*n,cp.v+s.x*n-s.z*c),show=on&&t>=tC&&t<tF&&near(),am=d<0,wd=view==='follow'?1:2;if(on&&am&&t>=tC&&t<tF)S.edge++;
+  s.ray.visible=show;s.dot.visible=show&&!am;const L=am?0.42:0.15;s.ray.scale.set(am?wd*1.5:wd,L,am?wd*1.5:wd);s.dot.scale.set(wd,1,wd);s.ray.position.set(s.x,0.155-L/2,s.z);s.dot.position.set(s.x,0.005,s.z);s.ray.material.color.setHex(am?0xffa000:0x18e06a)}
+ cone.visible=working;cone.material.color.setHex(S.sp?0xffa000:0x35c4e8);mist.visible=S.spray;if(S.spray)setMist(now);
+ for(const q of SPOTS){const f=fade(q,tau);q.g.visible=f>0;q.g.scale.set(0.75+0.25*f,0.35+0.65*f,0.75+0.25*f);for(const k in q.mats)q.mats[k].opacity=f}
  led.material.color.setHex(S.edge?0xffa000:t>=tS&&t<tE?0xe0402a:working?0x2fd06a:0x3b82bd);
  uav.visible=station.visible=MI===2;man.visible=MI===1;for(const a of arms)for(const o of a)o.visible=MI===1;
  if(MI===2){const u=S.u,fly=u.y>ST.y+LEG+0.002||(u.st!=='DOCKED');S.fly=fly;const b=fly?Math.sin(now*2.1)*0.006:0;uav.position.set(u.x,u.y,u.z);uav.rotation.y=u.yaw;
@@ -519,12 +557,14 @@ lab('Person (Phase 1)',()=>V(S.m.x,1.75,S.m.z),()=>MI===1);
 lab('Phase 1 target: 2 x 2 block, 10.33 m²',()=>panel(0,BW*0.62,SL,0),()=>true);
 lab('Tilt 22.5 deg',()=>arcMid.clone(),()=>view!=='top'&&view!=='follow');
 lab('Docking and charging station',()=>V(ST.x-0.5,0.1,ST.z+0.74),()=>MI===2&&view!=='follow'&&view!=='close');
+lab('Edge detected, turning',()=>cr.localToWorld(V(0.32,0.16,0)),()=>S.edge>0&&near()&&S.cp.m.k==='H');
+lab('Spot detection (planned)',()=>cr.localToWorld(V(0.43,0.02,0)),()=>S.working&&!S.edge&&(view==='follow'||view==='close'),'d');
 lab('Lower edge about 0.5 m (approximate)',()=>panel(0,BW*0.8,0,-0.01),()=>view==='close','d');
 lab('50 mm row gap',()=>panel(0,MW+GU/2,ML*1.62,0),()=>view==='close','d');
 lab('20 mm gap, to be measured',()=>panel(0,BW,ML+GV/2,0),()=>view==='close','d');
 function drawLabels(){const w=stage.clientWidth,h=stage.clientHeight,used=[...document.querySelectorAll('.card,.views,.note,#lbt')].map(e=>[e.offsetLeft,e.offsetTop,e.offsetLeft+e.offsetWidth,e.offsetTop+e.offsetHeight]);
  const keep=(c,m)=>{const d=c.distanceTo(cam.position),p=c.clone().project(cam),q=m*h/(2*d*Math.tan(cam.fov*PI/360)),x=(p.x+1)/2*w,y=(1-p.y)/2*h;if(p.z<1)used.push([x-q,y-q*0.7,x+q,y+q*0.7])};
- keep(S.p.clone().add(V(0,0.1,0)),0.34);if(MI===2)keep(uav.position,0.72);else keep(V(S.m.x,1,S.m.z),0.6);
+ keep(S.p.clone().add(V(0,0.1,0)),0.34);if(cone.visible&&near())keep(cr.localToWorld(V(0.42,0,0)),0.2);if(MI===2)keep(uav.position,0.72);else keep(V(S.m.x,1,S.m.z),0.6);
  for(const q of labs){let on=showL&&q.vis(),p;if(on){p=q.pos().project(cam);on=p.z<1&&Math.abs(p.x)<0.99&&Math.abs(p.y)<0.98}
   q.e.style.display=on?'':'none';q.l.style.display=on?'':'none';if(!on)continue;if(!q.w){q.w=q.e.offsetWidth;q.h=q.e.offsetHeight}
   const ax=(p.x+1)/2*w,ay=(1-p.y)/2*h,X=cl(ax-14,4,w-q.w-4);let best=null;
@@ -540,12 +580,13 @@ function panes(t){let k=0;STEPS.forEach((s,i)=>{if(t>=s.t-1e-6)k=i});
  if(k!==stepK){stepK=k;for(const li of $('#prog').children){const j=+li.dataset.k,last=k===STEPS.length-1;li.className=j<k||(last&&j===k)?(j===k?'act done':'done'):j===k?'act':'';li.firstChild.textContent=j<k||(last&&j===k)?'✓':j===k?'▶':j+1;if(j===k)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')}
   setT('#ck',`STEP ${k+1} OF ${STEPS.length}`);setT('#ct',STEPS[k].n);setT('#cd',STEPS[k].d)}
  const {cp,tau}=S,m=cp.m,serv=t>=tS&&t<tE;let st,c='';
- if(!S.on){const dk=MI===2&&S.u.st==='DOCKED';st=dk?'DOCKED':'CARRIED';c=dk?'':'on'}else if(t<tC)st='PLACED';else if(t>=tF){st='DONE';c='ok'}else if(serv){st='PAUSED, SERVICE';c='on'}else if(S.edge){st='EDGE, STOPPED';c='on'}else if(m.k==='T'){st='TURNING';c='on'}else if(m.k==='S'||m.k==='B'){st='CHANGING LANE';c='on'}else{st='CLEANING';c='ok'}
- setSt('#c-st',st,c);S.cst=st;setT('#c-lane',t<tC?`Lane 0 of ${NL}`:`Lane ${m.lane+1} of ${NL}`);
+ if(!S.on){const dk=MI===2&&S.u.st==='DOCKED';st=dk?'DOCKED':'CARRIED';c=dk?'':'on'}else if(t<tC)st='PLACED';else if(t>=tF){st='DONE';c='ok'}else if(serv){st='PAUSED, SERVICE';c='on'}else if(S.sp){st={near:'SPOT DETECTED',soak:'SOAKING SPOT',creep:'SOAKING SPOT'}[m.ph]||'SCRUBBING SPOT';c='on'}else if(S.edge&&m.k==='H'){st='EDGE, STOPPED';c='on'}else if(m.k==='T'){st='TURNING';c='on'}else if(m.k==='S'||m.k==='B'){st='CHANGING LANE';c='on'}else{st='CLEANING';c='ok'}
+ setSt('#c-st',st,c);S.cst=st;setT('#c-lane',t<tC?`Lane 0 of ${NL}, not started`:`Lane ${m.lane+1} of ${NL}, ${m.lane<LPC?'left':'right'} column`);
  const cov=t>=tF?S.cov:Math.min(S.cov,0.999);setT('#c-cov',Math.floor(cov*100+1e-4)+'%');$('#b-cov').style.width=cov*100+'%';
  /* illustrative drain; in Phase 2 the cleaner arrives partly used and is topped up half way */
  let ba=100-42*tau/CT,wa=100-60*tau/CT;if(MI===2){const x=tau/CT,s=TS/CT,r=S.svc>=0?E(S.svc):t>=U.sw?1:0;ba=mix(45-42*Math.min(x,s),100,r)-(t>=tE?42*(x-s):0);wa=mix(50-60*Math.min(x,s),100,r)-(t>=tE?60*(x-s):0)}
  for(const [i,v,cc] of [['bat',ba,'#2f9d53'],['wat',wa,'#3b82bd']]){setT('#c-'+i,Math.round(v)+'%');const b=$('#b-'+i);b.style.width=v+'%';b.style.background=v<30?'#c4452f':cc}S.bat=ba;
+ const pr=S.working?pressure(tau):0;S.prs=pr;setT('#c-prs',Math.round(pr*100)+'%');$('#b-prs').style.width=pr*87+'%';
  const e=0.05,a=cpose(tau-e),b=cpose(tau+e),v=S.working?Math.hypot(a.u-b.u,a.v-b.v)/(2*e):0;setT('#c-v',v.toFixed(2)+' m/s');
  const ed=$('#c-e');setT('#c-e',!S.on||t<tC||t>=tF?'standby':S.edge?'EDGE DETECTED':'glass below, OK');ed.style.color=S.edge?'var(--ambt)':'';ed.style.fontWeight=S.edge?700:400;
  if(MI===2){setSt('#u-st',S.u.st,S.u.st==='DOCKED'?'':'on');setT('#u-alt',S.u.st==='DOCKED'?'0.0 m (on station)':(S.u.y-LEG).toFixed(1)+' m');setT('#u-car',S.on?'no':'yes')}else{setSt('#u-st','NOT USED');setT('#u-alt','none in Phase 1');setT('#u-car','no, placed by hand')}
@@ -559,6 +600,7 @@ const size=(c)=>{const w=c.clientWidth,h=c.clientHeight,r=dpr();if(c.width!==Mat
 function drawMap(){const c=$('#map');if(!c.clientHeight)return;const [x,w,h]=size(c),s=Math.min((w-30)/(BW+1.5),(h-40)/SL),ox=w/2-BW*s/2,oy=20;const X=u=>ox+u*s,Y=v=>oy+(SL-v)*s;
  x.font='500 10.5px "JetBrains Mono",monospace';x.fillStyle='#59646a';x.textAlign='center';x.fillText('upper edge',w/2,13);x.fillText('lower edge (start at left)',w/2,oy+SL*s+14);
  for(const m of tgt){x.drawImage(glassC,X(m.u0),Y(m.v0+ML),MW*s,ML*s);x.drawImage(m.d,X(m.u0),Y(m.v0+ML),MW*s,ML*s)}
+ for(const q of SPOTS){const f=fade(q,S.tau);if(f>0){x.fillStyle=`rgba(255,255,255,${f})`;x.beginPath();x.arc(X(q.u),Y(q.v),2.6,0,7);x.fill()}}
  x.setLineDash([4,4]);x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=1;for(const u of LANES){x.beginPath();x.moveTo(X(u),Y(0.2));x.lineTo(X(u),Y(SL-0.2));x.stroke()}x.setLineDash([]);
  x.strokeStyle='#f2b300';x.lineWidth=2;x.strokeRect(X(0)-2,Y(SL)-2,BW*s+4,SL*s+4);
  if(S.on){x.save();x.translate(X(S.cp.u),Y(S.cp.v));x.rotate(-S.cp.h);x.fillStyle='#f4f4f0';x.strokeStyle='#1d2326';x.lineWidth=1;x.fillRect(-0.3*s,-0.225*s,0.49*s,0.45*s);x.strokeRect(-0.3*s,-0.225*s,0.49*s,0.45*s);x.fillStyle=S.edge?'#f2b300':'#4f94cb';x.fillRect(0.19*s,-0.26*s,0.11*s,0.52*s);x.restore()}}
@@ -569,7 +611,7 @@ function drawTL(t){const w=TC.clientWidth,h=TC.clientHeight,r=dpr();if(!w)return
  if(!TLc||TLc.w!==w||TLc.r!==r){const c=cnv(Math.round(w*r),Math.round(h*r)),x=c.getContext('2d');x.scale(r,r);x.font='500 11px "JetBrains Mono",monospace';x.textBaseline='middle';
   [MI===2?'UAV':'PERSON','CLEANER','EVENTS'].forEach((n,i)=>{x.fillStyle='#3c464b';x.fillText(n,10,RY[i]+RH/2+0.5);x.fillStyle='#e4e6e2';x.fillRect(X1,RY[i],w-X1-X2,RH)});
   for(const b of BAR){x.fillStyle=b.c;x.fillRect(X(b.a),RY[b.r],Math.max(1,X(b.b)-X(b.a)),RH)}
-  const C={ok:'#2f9d53',edge:'#f2b300',uav:'#3b82bd',svc:'#c4452f','':'#7a858a'};for(const e of EVN){const a=X(e.t),y=RY[2]+RH/2;x.fillStyle=C[e.c];x.beginPath();x.moveTo(a,y-6);x.lineTo(a+5,y);x.lineTo(a,y+6);x.lineTo(a-5,y);x.fill()}
+  const C={ok:'#2f9d53',edge:'#f2b300',uav:'#3b82bd',svc:'#c4452f',spot:'#7a5195','':'#7a858a'};for(const e of EVN){const a=X(e.t),y=RY[2]+RH/2;x.fillStyle=C[e.c];x.beginPath();x.moveTo(a,y-6);x.lineTo(a+5,y);x.lineTo(a,y+6);x.lineTo(a-5,y);x.fill()}
   x.fillStyle='#59646a';x.textAlign='center';for(let q=0;q<=T;q+=10){x.fillRect(X(q),66,1,q%20?3:5);if(q%20===0)x.fillText(fmt(q),X(q),77)}
   TLc={c,w,r}}
  const [x]=size(TC);x.drawImage(TLc.c,0,0,w,h);const p=X(t);x.fillStyle='rgba(242,179,0,.13)';x.fillRect(X1,4,p-X1,62);x.fillStyle='#1d2326';x.fillRect(p-1,3,2,64);x.beginPath();x.moveTo(p-6,0);x.lineTo(p+6,0);x.lineTo(p,8);x.fill()}
@@ -605,7 +647,8 @@ const BC=panel(0,BW/2,SL/2);
 function moveCam(dt,snap){if(view==='orbit'){cam.position.set(look.x+orb.r*Math.sin(orb.ph)*Math.sin(orb.th),Math.max(0.25,look.y+orb.r*Math.cos(orb.ph)),look.z+orb.r*Math.sin(orb.ph)*Math.cos(orb.th));cam.lookAt(look);return}
  const nar=Math.max(1,1.45/cam.aspect);                 /* step back when the viewport is narrow */
  if(view==='over'){wl.set(-3.5,1.0,-1.5);want.set(-7.7,6.0,8.7)}
- else if(view==='follow'){const z=MI===1?(S.on?0:1):cl((3.2-uav.position.distanceTo(S.p))/1.6);wl.copy(S.p).add(V(0,0.08+0.42*z,0));want.copy(S.p).add(V(-1.35-1.25*z,1.45+0.55*z,1.85+1.7*z))}
+ else if(view==='follow'){const z=MI===1?(S.on?0:1):cl((3.2-uav.position.distanceTo(S.p))/1.6);wl.copy(S.p).add(V(0,0.08+0.42*z,0));want.copy(S.p).add(V(-1.35-1.25*z,1.45+0.55*z,1.85+1.7*z));
+  if(MI===2&&S.sp===SPOTS[0]){wl.copy(cr.localToWorld(V(0.22,0.03,0)));want.copy(S.p).add(V(-0.8,0.85,1.45))}}   /* clean dropping moment: a little closer */
  else if(view==='close'){wl.copy(BC).add(V(-0.45,0.3,0.1));want.copy(BC).add(V(-1.9,4.4,5.5))}
  else{wl.set(-3.4,0,-1.2);want.set(-3.4,12.8,-0.9)}
  want.sub(wl).multiplyScalar(nar).add(wl);const k=snap?1:1-Math.exp(-dt*(view==='follow'?5:3.5));cam.position.lerp(want,k);look.lerp(wl,k);cam.lookAt(look)}
@@ -621,7 +664,7 @@ function frame(now){const dt=Math.min(0.1,Math.max(0,(now-last)/1000));last=now;
  drawLabels();drawTL(t);if(now-pl>90){panes(t);drawMap();pl=now}
  requestAnimationFrame(frame)}
 let loops=0;
-window.demo={seek:x=>{t=cl(x,0,T);render3D(t,0);panes(t)},info:()=>({t,T,loops,mode:MI,cov:S.cov,step:STEPS[stepK]&&STEPS[stepK].n,state:S.cst,uav:MI===2?S.u.st:S.m.st,times:{tR,tC,tS,tE,tF,tL},calls:R.info.render.calls,tris:R.info.render.triangles}),cpose,CT,mv,scene};
+window.demo={seek:x=>{t=cl(x,0,T);render3D(t,0);panes(t)},info:()=>({t,T,loops,mode:MI,cov:S.cov,prs:S.prs,spots:SPOTS.map(q=>+fade(q,S.tau).toFixed(3)),edge:S.edge,step:STEPS[stepK]&&STEPS[stepK].n,state:S.cst,uav:MI===2?S.u.st:S.m.st,times:{tR,tC,tS,tE,tF,tL},calls:R.info.render.calls,tris:R.info.render.triangles}),cpose,pressure,SPOTS,CT,mv,scene};
 panes(0);requestAnimationFrame(frame);
 }
 </script>

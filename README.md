@@ -16,6 +16,8 @@ Astronergy ASTRO N5, 590 W, model CHSM72N(DG)/F-BH: 2278 x 1134 x 30 mm, 2.0 mm 
 
 Live demo: https://ashfak-kausik.github.io/solar-cleaning-robot/ (source: `index.html`, screenshots in `docs/demo_screenshots/`). It is a kinematic illustration of our Phase 1 and Phase 2 plan, not a physics simulation. Our old arm demo is in `archive/arm-concept/demo/`.
 
+For sharing: [video of our Phase 2 mission at 4x speed](docs/demo_phase2.mp4) and a [15 s GIF of the cleaning](docs/demo_cleaning.gif), shown at 2x speed.
+
 ## Folders
 
 | Folder | What we keep there |
