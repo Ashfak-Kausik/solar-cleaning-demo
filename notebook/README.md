@@ -40,7 +40,8 @@ What the status means:
 5. We use SI units (mm for drawings and deg for angles are fine). We do not use em dashes or en dashes.
 6. Every number has a source (datasheet, paper with DOI, our measurement) or is marked "assumed, to be measured". We never invent a value. An unknown value stays NULL.
 7. Every entry ends with "What this entry commits us to, and what is still open".
-8. Every entry has a matching `checks/check_NN_*.py` that verifies its arithmetic and claims.
+8. Every entry has a matching `checks/check_NN_*.py` that verifies its arithmetic and claims, and a planted error in `checks/mutation_test.py` that this check must catch.
+9. One symbol has one meaning in the whole notebook. If a letter is taken, we add an index, for example $\delta_m$ for the height mismatch and $\delta_b$ for the brush interference.
 
 File names follow `entry_NN_snake_case_title.md`.
 
@@ -52,7 +53,7 @@ From the root of the repository, after `pip install -r requirements.txt` (the ch
 python notebook/checks/run_all.py
 ```
 
-It prints PASS or FAIL for every claim, and ends with an error code if anything fails.
+It prints PASS or FAIL for every claim, and ends with an error code if anything fails. At the end it runs `mutation_test.py`, which copies the repository to a temporary folder, plants one known error per entry, and confirms that the matching check fails. This shows that the checks can really find errors.
 
 ## Files
 
@@ -61,4 +62,4 @@ It prints PASS or FAIL for every claim, and ends with an error code if anything 
 | `entry_NN_*.md` | the entries |
 | `decisions.md` | dated decisions, with the alternatives we rejected and why |
 | `figures/` | figures of the entries, and the scripts that draw them |
-| `checks/` | one check script per entry, and `run_all.py` |
+| `checks/` | one check script per entry, `mutation_test.py` with the planted errors, and `run_all.py` |

@@ -118,13 +118,13 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
 .doc ul{margin:0;padding-left:18px}
 
 @media (min-width:1181px) and (min-height:900px){
- .prog li{height:28px;font-size:13.5px}.kv{font-size:13px;gap:3px 10px}.kv span:nth-child(even){font-size:12px}
+ .prog li{height:25px;font-size:13.5px}.kv{font-size:13px;gap:3px 10px}.kv span:nth-child(even){font-size:12px}
  .bd{padding:9px 12px 10px}.br{font-size:13px;gap:6px 8px;grid-template-columns:94px 1fr 46px}.sh{font-size:13px}#log{font-size:13px}.hint{font-size:12px}
  .pane.tgt{flex:1 0 auto}#mapbox{display:block}
  .card{width:350px}.card b{font-size:21px}.card p{font-size:14px}.lab{font-size:12px}
 }
-@media (min-width:1181px) and (min-height:760px) and (max-height:899px){.p1 .prog li{height:30px}.p1 .kv{row-gap:4px}}
-@media (min-width:1181px) and (max-height:759px){.prog li{height:20px}.kv{line-height:1.36}}
+@media (min-width:1181px) and (min-height:760px) and (max-height:899px){.prog li{height:19px}.p1 .prog li{height:22px}}
+@media (min-width:1181px) and (max-height:759px){.prog li{height:17px}.kv{line-height:1.36}}
 @media (min-width:1700px){.main{grid-template-columns:320px minmax(0,1fr) 350px}}
 @media (max-width:1330px){.stat{display:none}.clk{margin-left:auto}}
 @media (max-width:1180px){
@@ -175,7 +175,7 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
    <div class="bd"><div class="sh"><span id="c-lane"></span><span class="st" id="c-st"></span></div>
     <div class="br"><span>Coverage</span><div class="tk big2"><i id="b-cov"></i></div><b class="big" id="c-cov"></b><span>Battery</span><div class="tk"><i id="b-bat"></i></div><b id="c-bat"></b><span>Water</span><div class="tk"><i id="b-wat" style="background:#3b82bd"></i></div><b id="c-wat"></b><span title="Brush pressure">Brush pressure</span><div class="tk lim" id="prs"><i id="b-prs"></i><em></em></div><b id="c-prs"></b></div>
     <div class="limt">scratch limit (to be set by tests)</div>
-    <div class="kv" style="margin-top:5px"><span>Speed (demo time)</span><span id="c-v"></span><span>Edge sensors</span><span id="c-e"></span></div>
+    <div class="kv" style="margin-top:5px"><span>Speed (demo time)</span><span id="c-v"></span><span>Brush</span><span id="c-b"></span><span>Edge sensors</span><span id="c-e"></span></div>
     <div class="hint">Battery, water and pressure values are illustrative. We have not yet chosen dry or wet cleaning.</div></div></section>
   <section class="pane"><div class="ph"><span class="n">05</span><h2>UAV status</h2></div>
    <div class="bd"><div class="sh"><span>State</span><span class="st" id="u-st"></span></div><div class="kv"><span>Altitude above roof</span><span id="u-alt"></span><span>Carrying cleaner</span><span id="u-car"></span></div></div></section>
@@ -183,7 +183,7 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
  </div>
 </main>
 
-<section class="tl"><div class="ph"><span class="n">07</span><h2>Timeline</h2><span class="lg"><span><i style="background:#3b82bd"></i><span id="lg1">UAV</span></span><span><i style="background:#2f9d53"></i>cleaning</span><span><i style="background:#f2b300"></i>edge, turn or placing</span><span><i style="background:#7a5195"></i>bird dropping</span><span id="lg4"><i style="background:#c4452f"></i>service</span><span>drag to scrub, or use the arrow keys</span></span></div>
+<section class="tl"><div class="ph"><span class="n">07</span><h2>Timeline</h2><span class="lg"><span><i style="background:#3b82bd"></i><span id="lg1">UAV</span></span><span><i style="background:#2f9d53"></i>cleaning</span><span><i style="background:#93a3aa"></i>brush lifted</span><span><i style="background:#f2b300"></i>edge, sideways or placing</span><span><i style="background:#7a5195"></i>bird dropping</span><span id="lg4"><i style="background:#c4452f"></i>service</span><span>drag to scrub, or use the arrow keys</span></span></div>
  <canvas id="tl" tabindex="0" role="slider" aria-label="Mission timeline, drag to scrub" aria-valuemin="0"></canvas></section>
 </div>
 
@@ -192,14 +192,16 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
 <section><h3>Phase 1 (now): the cleaner</h3>
 <p>We are building an autonomous cleaner for the rooftop PV arrays at MIST. A person places it on a 2 x 2 block of modules and takes it away afterwards. We call Phase 1 done when it achieves:</p>
 <ul><li><b>Full coverage:</b> no spot on the four modules is left uncleaned.</li><li><b>No scratches:</b> no damage to the glass or its coating.</li><li><b>No falling:</b> it never slides or drops off the panels.</li><li><b>One run:</b> it finishes the whole block in one go.</li></ul></section>
-<section><h3>Phase 2 (later): the UAV</h3>
-<p>A UAV carries the cleaner from a rooftop station to the panels, places it, and brings it back after cleaning.</p>
+<section><h3>How it cleans, and the UAV</h3>
+<p>The brush sits at the downhill end and sweeps down the slope. Each lane is cleaned from the top down, and the cleaner reverses up with its brush lifted. <b>It never turns on the glass,</b> because turning tracks slide and could wear the coating. The last pass runs along the lower edge, where the dirt collects.</p>
+<p><b>Phase 2 (later):</b> a UAV carries the cleaner from a rooftop station to the upper corner of the block, and brings it back after cleaning. In Phase 1 a person places it at the lower corner, because the upper edge may be too high to reach. It then climbs one lane first.</p>
 <p>The mid-mission refill and battery swap shown here is a planned capability. In this scene the cleaner arrives partly used, as if it had already cleaned other blocks. In Phase 1 it starts full and needs no service.</p></section>
 <section><h3>What is real and what is not</h3>
 <p><b>This is a kinematic illustration of our plan (scripted motion), not a physics simulation. Robot shapes and sizes are not final.</b></p>
 <p>Module size, tilt and the 50 mm row gap are our site values. The 0.5 m lower edge is approximate, the 20 mm slope gap is still to be measured, and the surrounding roof is simplified.</p>
-<p><b>Bird droppings need more effort than dust.</b> We plan to soften them and scrub them longer with capped pressure rather than press harder, because pressing harder on gritty glass is what scratches it. Our slide and scratch tests will set the limits.</p>
-<p>Coverage is computed from the area the brush actually passes over, and a spot counts only when its dropping is gone too. Time is compressed, so speeds are not our design speeds.</p></section>
+<p><b>Bird droppings need soaking, not force.</b> We plan to wet them, let them soak while the cleaner does other lanes, and then brush them briefly at normal pressure. Pressing harder or scrubbing longer on gritty glass wears its coating. Soak times here are far shorter than real ones, which our tests must find.</p>
+<p><b>Not decided yet:</b> how the cleaner moves sideways (shown as a yellow block), and how it reaches the last strip at the upper edge. The main brush alone covers about 89% of the glass here. The orange top-edge brush is one option, and it is what brings this demo to 100%.</p>
+<p>Coverage is computed from the glass that the brushes actually pass over, frames not included, and a spot counts only when its dropping is gone too. Time is compressed, so speeds are not our design speeds.</p></section>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -327,7 +329,7 @@ const dropParts=(rad,r)=>{const o=[{x:0,z:0,s:rad,h:0.0055,c:DW,k:r()*3|0},{x:(r
   for(const q of dropParts(0.014+r()*0.016,r))(by[q.c+'_'+q.k]=by[q.c+'_'+q.k]||[]).push(new THREE.Matrix4().compose(V(q.x,0,q.z).applyQuaternion(qP).add(o),qPan(q.a),V(q.s,q.h,q.s)))}}
  for(const k in by){const [c,g]=k.split('_');inst(LUMP[g],M(+c,0.9),by[k],false)}}
 /* on the target block: u along the row, v up the slope, radius, lane that treats it */
-const SPOTS=[{u:0.64,v:3.45,r:0.029,lane:1},{u:0.70,v:1.35,r:0.021,lane:1},{u:1.00,v:2.85,r:0.026,lane:2},{u:1.35,v:3.15,r:0.030,lane:3},{u:1.52,v:1.20,r:0.017,lane:3},{u:2.16,v:1.90,r:0.027,lane:5}];
+const SPOTS=[{u:0.22,v:3.25,r:0.029,lane:0},{u:0.33,v:1.45,r:0.021,lane:0},{u:1.03,v:2.75,r:0.026,lane:2},{u:1.55,v:3.15,r:0.030,lane:3},{u:1.70,v:1.20,r:0.019,lane:3}];
 SPOTS.forEach((q,i)=>{const g=new THREE.Group();g.position.copy(panel(0,q.u,q.v,0.0035));g.quaternion.copy(qP);scene.add(g);q.g=g;q.mats={};const rr=rng(57+i*13);
  for(const d of dropParts(q.r,rr)){const m=q.mats[d.c]=q.mats[d.c]||M(d.c,0.9,0,{transparent:true}),o=new THREE.Mesh(LUMP[d.k],m);o.scale.set(d.s,d.h,d.s);o.position.set(d.x,0,d.z);o.rotation.y=d.a;o.castShadow=true;g.add(o)}});
 
@@ -353,7 +355,7 @@ const arcMid=V(0,0,0),tiltG=new THREE.Group();scene.add(tiltG);{const x=X0-0.14,
  const lm=new THREE.MeshBasicMaterial({color:0xffffff}),ln=(a,b)=>{const o=cyl(0.009,1,lm,tiltG,6);o.castShadow=o.receiveShadow=false;between(o,a,b)};for(let i=0;i<n;i++)ln(p[i],p[i+1]);ln(V(x,Y0,0),V(x,Y0+2.2*SN,-2.2*CS));ln(V(x,Y0,0),V(x,Y0,-2.2))}
 
 /* ---- cleaner, about 0.60 x 0.45 x 0.15 m plus handle. Forward is +x ---- */
-const HH=0.235,BHW=0.26,BF0=0.19,BF1=0.30;            /* handle height, brush half width, brush footprint front to back */
+const TBW=0.245,HH=0.235,BHW=0.26,BF0=0.19,BF1=0.30;            /* handle height, brush half width, brush footprint front to back */
 const cr=new THREE.Group();scene.add(cr);
 const shell=M(0xd3d6d3,0.5),yel=M(0xf2b300,0.5),rub=M(0x1b1c1d,0.95),drk=M(0x33393d,0.6,0.2),met=M(0xb9bec1,0.35,0.7,{envMap:ENV});
 const TR=0.052,TA=0.185,TKC=-0.0635;                     /* track radius, half wheelbase, track centre */
@@ -367,6 +369,11 @@ const treadN=30,treads=new THREE.InstancedMesh(UB,rub,treadN*2);treads.castShado
  for(const z of [-0.235,0.235])box(0.13,0.045,0.014,drk,0.2,0.08,z,cr);box(0.09,0.012,0.47,shell,0.225,0.121,0,cr)}
 const bg=new THREE.Group();bg.position.set(0.245,0.056,0);bg.rotation.x=HP;cr.add(bg);
 const brush=new THREE.Group();bg.add(brush);cyl(0.04,2*BHW-0.02,M(0x1f4c75,0.9),brush,16);for(let k=0;k<5;k++)box(0.106,2*BHW,0.007,M(0x2f74ad,0.9),0,0,0,brush).rotation.y=k*PI/5;
+/* liftable brush for the upper strip: one option, not decided */
+const tb=new THREE.Group(),tbr=new THREE.Group(),tbM=M(0xb06a2c,0.9);tb.rotation.x=HP;cr.add(tb);tb.add(tbr);cyl(0.03,2*TBW-0.02,M(0x7a4a22,0.9),tbr,14);for(let k=0;k<4;k++)box(0.096,2*TBW,0.007,tbM,0,0,0,tbr).rotation.y=k*PI/4;
+for(const z of [-0.12,0.12])box(0.1,0.012,0.03,shell,-0.32,0.125,z,cr);
+/* placeholder for the sideways mechanism, which we have not chosen */
+const mech=box(0.22,0.035,0.54,new THREE.MeshBasicMaterial({color:0xf2b300,transparent:true,opacity:0.75}),TKC,0.02,0,cr);mech.castShadow=false;
 const led=new THREE.Mesh(new THREE.SphereGeometry(0.013,12,12),new THREE.MeshBasicMaterial({color:0x2f9d53}));led.position.set(0.09,0.163,0.14);cr.add(led);
 const SENS=[[0.315,0.24],[0.315,-0.24],[-0.305,0.24],[-0.305,-0.24]].map(([x,z])=>{box(0.03,0.026,0.03,drk,x,0.165,z,cr);box(0.11,0.01,0.05,drk,x-Math.sign(x)*0.05,0.153,z*0.94,cr);
  const mat=new THREE.MeshBasicMaterial({color:0x18e06a,transparent:true,opacity:0.95,depthTest:false}),ray=new THREE.Mesh(new THREE.CylinderGeometry(0.0045,0.0045,1,8),mat),dot=new THREE.Mesh(new THREE.CylinderGeometry(0.017,0.017,0.003,16),mat);ray.renderOrder=dot.renderOrder=9;cr.add(ray,dot);return{x,z,ray,dot}});
@@ -407,62 +414,71 @@ const legs=[-0.09,0.09].map(z=>{const g=new THREE.Group();g.position.set(0,0.88,
 const torso=new THREE.Group();torso.position.y=0.86;man.add(torso);{const t=cyl(0.15,0.56,vest,torso,8,0.19);t.scale.x=0.72;t.position.y=0.3;const n=cyl(0.05,0.1,skin,torso,8);n.position.y=0.6;const h=new THREE.Mesh(new THREE.IcosahedronGeometry(0.115,1),skin);h.position.y=0.73;h.castShadow=true;torso.add(h);const k=new THREE.Mesh(new THREE.SphereGeometry(0.132,12,6,0,PI*2,0,HP),shell);k.position.y=0.755;k.castShadow=true;torso.add(k);box(0.09,0.012,0.17,shell,0.14,0.76,0,torso)}
 const arms=[-1,1].map(()=>[cyl(0.045,1,vest,scene,8),cyl(0.036,1,skin,scene,8),(()=>{const h=new THREE.Mesh(new THREE.IcosahedronGeometry(0.05,1),skin);h.castShadow=true;scene.add(h);return h})()]);
 
-/* ---- cleaning path: lanes up and down the slope, 3 per column ---- */
-const LANES=[];for(let c=0;c<2;c++)for(let k=0;k<3;k++)LANES.push(c*(MW+GU)+BHW+k*(MW-2*BHW)/2);
-const NL=LANES.length;const LPC=NL/2;$('#f-lanes').textContent=`${LPC} per column, ${NL} total`;$('#f-ovl').textContent=Math.round((2*BHW-(LANES[1]-LANES[0]))*1000)+' mm';
-const EDGE=0.295,TURN=0.42,VEL=0.85,mv=[];let cu=LANES[0],cv=TURN,ch=-HP,CT=0;
-const add=m=>{m.t0=CT;CT+=m.d;mv.push(m)};
-const go=(v,lane,k='L')=>{add({k,u:cu,a:cv,b:v,h:ch,lane,d:Math.abs(v-cv)/(k==='B'?0.6:VEL)+0.12});cv=v};
-const hold=(d,lane,side)=>add({k:'H',u:cu,v:cv,h:ch,lane,d,side});
-const shift=(u,v,lane)=>{add({k:'S',u0:cu,v0:cv,u1:u,v1:v,h:ch,lane,d:Math.abs(v-cv)/0.65});cu=u;cv=v};
-const spin=(h,lane)=>{add({k:'T',u:cu,v:cv,h0:ch,h1:h,lane,d:0.95});ch=h};
-/* one lane; at each dropping: slow down and spray, soak, scrub on the spot, one short back and forth pass */
-const run=(far,k,s)=>{for(const q of SPOTS.filter(q=>q.lane===k).sort((a,b)=>s*(a.v-b.v))){go(q.v-s*0.52,k);const mk=(ph,o)=>add({u:cu,h:ch,lane:k,sp:q,ph,...o}),mvT=(ph,v,sp)=>{mk(ph,{k:'A',a:cv,b:v,d:Math.abs(v-cv)/sp+0.1});cv=v};
-  q.t0=CT;mvT('near',q.v-s*0.385,0.22);q.t1=CT;mk('soak',{k:'D',v:cv,d:1.3});q.t2=CT;mvT('creep',q.v-s*0.245,0.3);q.t3=CT;mk('scrub',{k:'D',v:cv,d:2});q.t4=CT;mvT('back',cv-s*0.17,0.4);q.t5=CT;mvT('pass',cv+s*0.17,0.4);q.t6=CT;
-  q.st=[[q.t2,0.82],[(q.t3+q.t4)/2,0.62],[q.t4,0.42],[q.t5,0.2],[q.t6,0]]}
- go(far,k)};
+/* ---- cleaning path (Q9 to Q14, entries 04 and 05): 5 lanes, each brushed from the top down. The brush stays at the
+   downhill end, the cleaner reverses up with the brush lifted, and it never turns on the glass ---- */
+const NL=5,LANES=Array.from({length:NL},(_,k)=>BHW+k*(BW-2*BHW)/(NL-1));
+$('#f-lanes').textContent=`${NL}, up and down`;$('#f-ovl').textContent=Math.round((2*BHW-(LANES[1]-LANES[0]))*1000)+' mm';
+const H0=-HP,VLO=0.295,VHI=SL-0.298,VEL=0.85,VUP=1.25;     /* heading, lowest and highest position, speeds in demo time */
+const TB0=-0.415,TB1=-0.305,TBO=0.035;            /* top-edge brush: footprint, half width, slide-out at the corners */
+const tbOff=lane=>lane===0?-TBO:lane===NL-1?TBO:0;
+let mv=[],CT=0,TS=0,TD=0,TL=0,NS=0,COV=null,covMain=0,START,FIN;
+const DT=0.025;
+function plan(mode){mv=[];CT=0;let u=LANES[0],v=mode===1?VLO:VHI;
+ const add=(ph,d,o={})=>{const m={ph,d,t0:CT,u0:u,u1:u,a:v,b:v,br:0,tb:0,lane:0,...o};CT+=d;mv.push(m);u=m.u1;v=m.b;return m};
+ const go=(b,sp,ph,o)=>{const l=Math.abs(b-v);if(l>1e-6)add(ph,l/sp+(ph==='lane'||ph==='skip'?0:0.12),{b,...o})};
+ if(mode===1){add('hold',0.4);go(VHI,VUP,'climb');add('edge',0.4,{side:'upper'})}   /* a person places it low, so it climbs one lane first */
+ for(let k=0;k<NL;k++){const o={lane:k};
+  go(VHI-0.56,VEL,'lane',{...o,br:1,tb:1});                                          /* the top-edge brush works on the upper strip only */
+  for(const q of SPOTS.filter(q=>q.lane===k).sort((a,b)=>b.v-a.v)){go(q.v+0.42,VEL,'lane',{...o,br:1});
+   const w=add('wet',1.1,{...o,b:q.v+0.34,sp:q});q.tw=w.t0;q.te=CT;go(q.v+0.13,VEL,'skip',o)}
+  go(VLO,VEL,'lane',{...o,br:1});add('edge',0.45,{...o,side:'lower'});
+  if(k<NL-1){go(VHI,VUP,'climb',o);add('edge',0.3,{...o,side:'upper'});if(k===2)TS=CT;add('shift',1.2,{lane:k+1,u1:LANES[k+1]})}}
+ TD=CT;                                                                               /* back to the soaked droppings */
+ for(const k of [...new Set(SPOTS.map(q=>q.lane))].sort((a,b)=>b-a)){const o={lane:k,ret:1};add('shift',0.5+Math.abs(LANES[k]-u)/0.8,{...o,u1:LANES[k]});
+  for(const q of SPOTS.filter(q=>q.lane===k).sort((a,b)=>b.v-a.v)){go(q.v+0.36,VUP,'ret',o);q.ts=CT;const s={...o,br:1,sp:q};
+   add('scrub',0.5,{...s,b:q.v+0.245});add('scrub',1.1,s);add('scrub',0.5,{...s,b:q.v+0.09});q.t6=CT;
+   q.st=[[q.te,0.88],[q.ts+0.6,0.7],[q.ts+1.0,0.45],[q.ts+1.5,0.22],[q.t6,0]]}
+  go(VLO,VUP,'ret',o)}
+ add('edge',0.3,{side:'lower'});TL=CT;add('low',3,{u1:LANES[NL-1],lane:NL-1,br:1});add('hold',0.4,{lane:NL-1});
+ START=cpose(0);FIN=cpose(CT);cover()}
 const fade=(q,tau)=>{let v=1;for(const [t,w] of q.st){if(tau>=t)v=w;else return mix(v,w,E((tau-t+0.3)/0.3))}return 0};
-let TS=0;
-go(0.82,0,'B');go(EDGE,0);hold(0.4,0,'lower');shift(0.42,1.25,0);spin(HP,0);shift(LANES[0],0.36,0);   /* first turn is made away from the left edge */
-for(let k=0;k<NL;k++){const up=k%2===0,far=up?SL-EDGE:EDGE,s=up?1:-1;run(far,k,s);hold(0.6,k,up?'upper':'lower');
- if(k===NL-1){go(far-s*(TURN-EDGE),k,'B');break}
- if(k===NL/2-1){go(far-s*0.35,k,'B');TS=CT}                                             /* service stop, half way */
- shift(LANES[k+1],far-s*(k===NL/2-1?1.35:0.95),k+1);go(far,k+1);hold(0.3,k+1,up?'upper':'lower');go(far-s*(TURN-EDGE),k+1,'B');spin(up?ch-PI:ch+PI,k+1)}
 const ramp=f=>{const a=0.12,k=1/(1-a);return f<a?k*f*f/(2*a):f>1-a?1-k*(1-f)*(1-f)/(2*a):k*(f-a/2)};
-function cpose(tau){tau=cl(tau,0,CT);let m=mv[mv.length-1];for(const q of mv)if(tau<q.t0+q.d){m=q;break}const f=cl((tau-m.t0)/m.d);
- if(m.k==='L'||m.k==='B'||m.k==='A')return{u:m.u,v:mix(m.a,m.b,ramp(f)),h:m.h,m};
- if(m.k==='H'||m.k==='D')return{u:m.u,v:m.v,h:m.h,m};
- if(m.k==='T')return{u:m.u,v:m.v,h:mix(m.h0,m.h1,E(f)),m};
- const g=ramp(f),du=(m.u1-m.u0)*6*g*(1-g),dv=m.v1-m.v0;                                 /* reverse along the tangent into the next lane */
- return{u:mix(m.u0,m.u1,E(g)),v:mix(m.v0,m.v1,g),h:m.h-Math.atan(du/dv),m}}
-
-/* brush pressure as a share of the scratch limit (illustrative), smoothed over 0.4 s and capped below 1 */
-const LEV={near:0.35,soak:0.45,creep:0.6,scrub:0.92,back:0.85,pass:0.85};
-const pressure=tau=>{let a=0;for(let i=-4;i<=4;i++){const m=cpose(tau+i*0.05).m;a+=m.sp?LEV[m.ph]:0.35}return Math.min(0.95,a/9)};
-/* coverage measured on a 20 mm grid: a cell is clean only when its dust and any dropping on it are gone */
-const DT=0.025,NS=Math.ceil(CT/DT),COV=new Float32Array(NS+1);
-{const g=0.02,nu=Math.ceil(BW/g),nv=Math.ceil(SL/g),a=new Uint8Array(nu*nv);let tot=0,done=0;
- for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const u=(i+0.5)*g,v=(j+0.5)*g,ou=u<BW&&(u<MW||u>MW+GU),ov=v<SL&&(v<ML||v>ML+GV);if(ou&&ov)tot++;else a[j*nu+i]=2}
- const spotOf=new Map();SPOTS.forEach(q=>{q.cells=[];q.w=[];for(let j=0;j<nv;j++)for(let i=0;i<nu;i++)if(Math.hypot((i+0.5)*g-q.u,(j+0.5)*g-q.v)<=q.r+g*0.71){spotOf.set(j*nu+i,q);q.cells.push(j*nu+i)}});
- for(let n=1;n<=NS;n++){const p=cpose(n*DT),c=Math.cos(p.h),s=Math.sin(p.h),q=0.41;
-  for(let j=Math.max(0,(p.v-q)/g|0);j<Math.min(nv,(p.v+q)/g);j++)for(let i=Math.max(0,(p.u-q)/g|0);i<Math.min(nu,(p.u+q)/g);i++){const k=j*nu+i;if(a[k])continue;const x=(i+0.5)*g-p.u,y=(j+0.5)*g-p.v,l=x*c+y*s,w=y*c-x*s;if(l>=BF0&&l<=BF1+0.002&&Math.abs(w)<=BHW){a[k]=1;const q=spotOf.get(k);if(q&&n*DT<q.t6)q.w.push(k);else done++}}
+function cpose(tau){tau=cl(tau,0,CT);let m=mv[mv.length-1];for(const q of mv)if(tau<q.t0+q.d){m=q;break}const f=cl((tau-m.t0)/m.d),g=m.ph==='lane'||m.ph==='skip'?f:ramp(f),side=m.u0!==m.u1;
+ return{u:mix(m.u0,m.u1,g),v:mix(m.a,m.b,g),h:H0,n:side?0.022*E(6*Math.min(f,1-f)):0,side,m}}
+const smooth=(tau,k)=>{let a=0;for(let i=-4;i<=4;i++)a+=cpose(tau+i*0.05).m[k];return a/9};
+/* brush pressure as a share of the scratch limit (illustrative): the same for dust and droppings, zero when lifted */
+const pressure=tau=>0.35*smooth(tau,'br');
+/* rectangles that are brushed at this moment: [left, right, low, high] on the block */
+const prints=p=>{const o=[];if(p.m.br)o.push([p.u-BHW,p.u+BHW,p.v-BF1,p.v-BF0]);if(p.m.tb){const c=p.u+tbOff(p.m.lane);o.push([c-TBW,c+TBW,p.v-TB1,p.v-TB0])}return o};
+/* coverage of the glass (not the frame) on a 20 mm grid: a cell is clean only when its dust and any dropping on it are gone */
+function cover(){NS=Math.ceil(CT/DT);COV=new Float32Array(NS+1);const g=0.02,nu=Math.ceil(BW/g),nv=Math.ceil(SL/g),a=new Uint8Array(nu*nv),main=new Uint8Array(nu*nv);let tot=0,done=0,nm=0;
+ const pane=(x,s,gap)=>(x>LIP&&x<s-LIP)||(x>s+gap+LIP&&x<2*s+gap-LIP);
+ for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){if(pane((i+0.5)*g,MW,GU)&&pane((j+0.5)*g,ML,GV))tot++;else a[j*nu+i]=2}
+ const spotOf=new Map();SPOTS.forEach(q=>{q.w=[];for(let j=0;j<nv;j++)for(let i=0;i<nu;i++)if(Math.hypot((i+0.5)*g-q.u,(j+0.5)*g-q.v)<=q.r+g*0.71)spotOf.set(j*nu+i,q)});
+ for(let n=1;n<=NS;n++){const p=cpose(n*DT);prints(p).forEach(([x0,x1,y0,y1],b)=>{
+   for(let j=Math.max(0,Math.ceil(y0/g-0.5));j<nv&&(j+0.5)*g<=y1+0.002;j++)for(let i=Math.max(0,Math.ceil(x0/g-0.5));i<nu&&(i+0.5)*g<=x1;i++){const k=j*nu+i;if(b===0&&a[k]!==2&&!main[k]){main[k]=1;nm++}
+    if(a[k])continue;a[k]=1;const q=spotOf.get(k);if(q&&n*DT<q.t6)q.w.push(k);else done++}});
   for(const q of SPOTS)if(n*DT>=q.t6&&q.w.length){done+=q.w.length;q.w=[]}
-  COV[n]=done/tot}}
+  COV[n]=done/tot}
+ covMain=nm/tot}
 let dustN=0;
 function setDust(tau){const n=Math.min(NS,Math.round(tau/DT));if(n===dustN)return;const dirty=new Set();
- if(n<dustN){for(const m of tgt){const x=m.d.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,CW,CH);x.drawImage(m.d0,0,0);dirty.add(m)}dustN=0}
- for(let i=dustN+1;i<=n;i++){const p=cpose(i*DT);for(const m of tgt){const a=p.u-m.u0,b=p.v-m.v0;if(a<-0.45||a>MW+0.45||b<-0.45||b>ML+0.45)continue;const x=m.d.getContext('2d');x.globalCompositeOperation='destination-out';x.setTransform(1,0,0,1,a*PX,(ML-b)*PX);x.rotate(-p.h);x.fillStyle='#000';x.fillRect(BF0*PX,-BHW*PX-1,(BF1-BF0)*PX+3,2*BHW*PX+2);x.globalCompositeOperation='source-over';dirty.add(m)}}
+ if(n<dustN){for(const m of tgt){const x=m.d.getContext('2d');x.clearRect(0,0,CW,CH);x.drawImage(m.d0,0,0);dirty.add(m)}dustN=0}
+ for(let i=dustN+1;i<=n;i++)for(const [x0,x1,y0,y1] of prints(cpose(i*DT)))for(const m of tgt){const a=x0-m.u0,b=x1-m.u0,c=y0-m.v0,d=y1-m.v0;if(b<0||a>MW||d<0||c>ML)continue;
+   const x=m.d.getContext('2d');x.globalCompositeOperation='destination-out';x.fillStyle='#000';x.fillRect(a*PX,(ML-d)*PX-2,(b-a)*PX,(d-c)*PX+4);x.globalCompositeOperation='source-over';dirty.add(m)}
  dustN=n;for(const m of dirty)m.t.needsUpdate=true}
 
 /* ---- mission scripts ---- */
 let MI=2,T=1,U=[],P=[],STEPS=[],EVN=[],BAR=[],tR,tC,tS,tE,tF,tL;
-const START=cpose(0),FIN=cpose(CT);
-const seat=p=>({p:panel(0,p.u,p.v),q:qPan(p.h)});
+const seat=p=>({p:panel(0,p.u,p.v,p.n),q:qPan(p.h)});
 const handle=p=>{const s=seat(p);return V(HX,HH,0).applyQuaternion(s.q).add(s.p)};
 const CRZ=3.7,MS=0.225,MX=0.95;                         /* cruise height, mast stowed and extended */
 const track=()=>{const K=[];return{K,put(t,o){K.push({t,...o})},to(d,st,o){const a=K[K.length-1];a.st=st;K.push({...a,...o,t:a.t+d})},wait(t,st){const a=K[K.length-1];a.st=st;if(t>a.t)K.push({...a,t})},get t(){return K[K.length-1].t}}};
 const LNAME=k=>`Lane ${k+1} of ${NL}`;
-function build(mode){MI=mode;EVN=[];STEPS=[];BAR=[];U=[];P=[];
+const LTXT='Each lane is brushed from the top down. The cleaner then reverses up with its brush lifted. It never turns on the glass.';
+const DTXT='The droppings have soaked while other lanes were cleaned. A short brush at normal pressure takes them off.';
+const ETXT='Dirt was swept down the slope, so the last pass runs along the lower edge.';
+function build(mode){MI=mode;plan(mode);setDust(0);EVN=[];STEPS=[];BAR=[];U=[];P=[];
  const ev=(t,c,m)=>EVN.push({t,c,m}),step=(t,n,d)=>STEPS.push({t,n,d});
  if(mode===2){
   const u=track(),home={x:ST.x,y:ST.y+LEG,z:ST.z,yaw:0,mast:MS,al:0},A=handle(START),B=handle(cpose(TS)),C=handle(FIN);
@@ -470,8 +486,8 @@ function build(mode){MI=mode;EVN=[];STEPS=[];BAR=[];U=[];P=[];
   u.put(0,{...home,st:'DOCKED'});
   step(0,'At the station','The cleaner is docked under the UAV at our rooftop station.');ev(0,'','Mission start: UAV and cleaner at station');
   u.to(2.5,'DOCKED',{});step(u.t,'UAV carries cleaner out','The UAV lifts the cleaner by its handle and flies to the 2 x 2 block.');ev(u.t,'uav','UAV lift-off with cleaner');
-  u.to(2.4,'FLYING',{y:CRZ});u.to(4,'FLYING',over(A,CRZ));ev(u.t,'uav','UAV above the lower-left corner of the block');u.to(0.8,'HOVERING',{});
-  step(u.t,'UAV places cleaner','The UAV descends, matches the 22.5 deg tilt and sets the cleaner on the lower-left corner.');
+  u.to(2.4,'FLYING',{y:CRZ});u.to(4,'FLYING',over(A,CRZ));ev(u.t,'uav','UAV above the upper-left corner of the block');u.to(0.8,'HOVERING',{});
+  step(u.t,'UAV places cleaner','The UAV descends, matches the 22.5 deg tilt and sets the cleaner on the upper-left corner, with its brush pointing down the slope.');
   u.to(2,'PLACING',{y:A.y+MX,al:1});u.to(2,'PLACING',{mast:MX});tR=u.t+0.4;ev(tR,'uav','Cleaner placed, gripper released');u.to(0.8,'PLACING',{});u.to(1,'PLACING',{mast:MS});
   tC=u.t;u.to(1.4,'RETURNING',{y:CRZ});u.to(3.6,'RETURNING',{...home,y:CRZ});u.to(2.2,'RETURNING',home);ev(u.t,'uav','UAV back at station, on standby');
   tS=tC+TS;const call=tS-5.2;u.wait(call,'DOCKED');
@@ -485,29 +501,33 @@ function build(mode){MI=mode;EVN=[];STEPS=[];BAR=[];U=[];P=[];
   step(u.t,'Mission complete','The block is clean and the cleaner is back at its station.');ev(u.t,'ok','Mission complete');u.to(4,'DOCKED',{});
   T=u.t;U=Object.assign([...u.K],{sv:u.sv,sw:u.sw});
   for(let i=0;i<U.length-1;i++)BAR.push({r:0,a:U[i].t,b:U[i+1].t,c:U[i].st==='DOCKED'?'#c5cccd':U[i].st==='SERVICING'?'#c4452f':U[i].st==='PLACING'?'#f2b300':'#3b82bd'});
-  STEPS.push({t:tC,n:'Clean left column',d:'Lanes run up and down the slope. The dust disappears where the brush has passed.'},{t:call,n:'UAV services cleaner',d:'Water/battery low: UAV services cleaner. This is a planned capability.'},{t:tE,n:'Clean right column',d:'The cleaner crosses the 50 mm row gap once, then repeats the same pattern.'},{t:tF,n:'UAV picks cleaner up',d:'Coverage is 100%. The UAV comes back and latches the handle.'});
+  STEPS.push({t:tC,n:'Clean lanes 1 to 3',d:LTXT},{t:call,n:'UAV services cleaner',d:'Water/battery low: UAV services cleaner. This is a planned capability.'},{t:tE,n:'Clean lanes 4 and 5',d:'Same pattern. Meanwhile the wetted droppings soak.'},{t:tC+TD+tE-tS,n:'Brush soaked droppings',d:DTXT},{t:tC+TL+tE-tS,n:'Lower-edge pass',d:ETXT},{t:tF,n:'UAV picks cleaner up',d:'The block is clean. The UAV comes back and latches the handle.'});
  }else{
   const p=track(),xa=X0+START.u,xb=X0+FIN.u,zs=0.36;
   p.put(0,{x:-8.2,z:1.7,a:0,ln:0,g:1,w:0,st:'CARRYING'});
   step(0,'Person brings cleaner','In Phase 1 a person carries the cleaner to the 2 x 2 block. No UAV is used.');ev(0,'','Mission start: person carries the cleaner');
   p.to(1.2,'CARRYING',{});p.to(4.4,'CARRYING',{x:xa,w:1});p.to(0.8,'CARRYING',{a:HP,w:0});p.to(1.2,'CARRYING',{z:zs,w:1});
-  step(p.t,'Person places cleaner','The person sets the cleaner on the lower-left corner of the block.');P.pl=p.t;p.to(2,'PLACING',{ln:0.95,w:0});tR=p.t;ev(tR,'uav','Cleaner placed by hand, released');p.to(1,'STEPPING BACK',{ln:0,g:0});p.to(1.5,'STEPPING BACK',{z:1.7,w:1});
+  step(p.t,'Person places cleaner','The upper edge may be too high to reach, so the person sets the cleaner on the lower-left corner.');P.pl=p.t;p.to(2,'PLACING',{ln:0.95,w:0});tR=p.t;ev(tR,'uav','Cleaner placed by hand, released');p.to(1,'STEPPING BACK',{ln:0,g:0});p.to(1.5,'STEPPING BACK',{z:1.7,w:1});
   tC=p.t-0.6;tS=tE=Infinity;p.to(1.6,'WAITING',{x:xa-1.1,w:1});
-  step(tC,'Clean left column','Lanes run up and down the slope. The dust disappears where the brush has passed.');step(tC+TS,'Clean right column','The cleaner crosses the 50 mm row gap once, then repeats the same pattern.');
-  tF=tC+CT;p.wait(tF+0.5,'WAITING');step(tF,'Person lifts cleaner off','Coverage is 100%. The person takes the cleaner away.');
+  step(tC,'Climb to upper corner','With the brush lifted, the cleaner climbs one lane. Cleaning starts at the upper corner.');step(tC+mv.find(m=>m.ph==='lane').t0,'Clean 5 lanes',LTXT);step(tC+TD,'Brush soaked droppings',DTXT);step(tC+TL,'Lower-edge pass',ETXT);
+  tF=tC+CT;p.wait(tF+0.5,'WAITING');step(tF,'Person lifts cleaner off','The block is clean. The person takes the cleaner away.');
   p.to(2.8,'WALKING',{x:xb,w:1});p.to(1.1,'WALKING',{z:zs,w:1});p.to(1.1,'LIFTING',{ln:0.95,g:1,w:0});tL=p.t;ev(tL,'uav','Person lifts the cleaner off');P.lf=p.t+2;p.to(2,'LIFTING',{ln:0});p.to(1.3,'CARRYING',{z:1.7,w:1});p.to(0.8,'CARRYING',{a:PI,w:0});
   p.to(5,'CARRYING',{x:-8.2,w:1});step(p.t,'Mission complete','The block is clean, in one run and on one charge.');ev(p.t,'ok','Mission complete');p.to(4,'WAITING',{w:0});
   T=p.t;P=Object.assign([...p.K],{pl:P.pl,lf:P.lf});for(let i=0;i<P.length-1;i++)BAR.push({r:0,a:P[i].t,b:P[i+1].t,c:P[i].st==='WAITING'?'#c5cccd':/PLAC|LIFT/.test(P[i].st)?'#f2b300':'#3b82bd'});
  }
  STEPS.sort((a,b)=>a.t-b.t);
  const wall=x=>tC+x+(x>TS+1e-6&&tE<Infinity?tE-tS:0);
- ev(tC,'ok',`Cleaning started, lane 1 of ${NL} (${LPC} per column)`);let seenV=false;
- for(const m of mv){const a=wall(m.t0+1e-3),b=wall(m.t0+m.d-1e-3);BAR.push({r:1,a,b,c:m.sp?'#7a5195':m.k==='L'?'#2f9d53':'#f2b300'});
-  if(m.k==='H'&&m.d>0.35)ev(a,'edge',`${LNAME(m.lane)}, ${m.side} edge: edge detected, ${m.lane===NL-1&&m.side==='lower'?'stopped':'turning'}`);
-  if(m.ph==='near')ev(a,'spot','Stubborn spot (bird dropping) detected');if(m.ph==='soak')ev(a,'spot','Soaking and scrubbing, pressure capped');if(m.ph==='pass')ev(b,'ok','Spot cleared');
-  if(m.k==='L'&&!seenV&&m.b>ML&&m.a<ML){seenV=true;ev(a+m.d*0.5,'','Crossing the 20 mm gap to the upper module')}
-  if(m.k==='S'&&m.lane===NL/2)ev(a+m.d*0.5,'','Crossing the 50 mm row gap to the right column')}
- for(const q of [0.25,0.5,0.75])ev(wall(COV.findIndex(c=>c>=q)*DT),'ok',`Coverage ${q*100}%`);ev(tF,'ok','Coverage 100%, block clean');
+ ev(tC+mv.find(m=>m.ph==='lane').t0,'ok',`Cleaning starts at the upper corner, lane 1 of ${NL}, from the top down`);let seenV=false,seenR=false;
+ if(mode===1)ev(tC,'','Climbing one lane with the brush lifted');
+ for(const m of mv){const a=wall(m.t0+1e-3),b=wall(m.t0+m.d-1e-3);BAR.push({r:1,a,b,c:m.sp?'#7a5195':m.ph==='lane'||m.ph==='low'?'#2f9d53':m.ph==='climb'||m.ph==='ret'||m.ph==='skip'?'#93a3aa':'#f2b300'});
+  if(m.ph==='edge'&&m.side==='lower'&&m.t0<TD)ev(a,'edge',`${LNAME(m.lane)}: lower edge detected, stopped, ${m.lane<NL-1?'brush lifted, reversing up':'brush lifted'}`);
+  if(m.ph==='shift'&&!m.ret)ev(a,'edge',`Sideways move to lane ${m.lane+1} (mechanism to be chosen)${m.lane===2||m.lane===3?', one track crosses the 50 mm row gap':''}`);
+  if(m.ph==='wet')ev(a,'spot','Bird dropping found: wetted, brush lifted over it, left to soak');
+  if(m.ret&&!seenR){seenR=true;ev(a,'spot','Going back to the soaked droppings')}
+  if(m.ph==='low')ev(a,'ok','Last pass along the lower edge, brush on the glass');
+  if(m.ph==='lane'&&!seenV&&m.b<ML&&m.a>ML){seenV=true;ev(a+m.d*0.5,'','Crossing the 20 mm gap to the lower module')}}
+ for(const q of SPOTS){ev(wall(q.ts),'spot','Short brush on the soaked spot, normal pressure');ev(wall(q.t6),'ok','Spot cleared')}
+ for(const q of [0.25,0.5,0.75])ev(wall(COV.findIndex(c=>c>=q)*DT),'ok',`Coverage ${q*100}%`);ev(tF,'ok',`Coverage ${Math.floor(COV[NS]*100+1e-4)}% of the glass (main brush alone: ${Math.round(covMain*100)}%)`);
  if(tE<Infinity)BAR.push({r:1,a:tS,b:tE,c:'#c4452f'});
  EVN.sort((a,b)=>a.t-b.t);
  $('#prog').innerHTML=STEPS.map((s,k)=>`<li data-k="${k}" tabindex="0"><span class="g">${k+1}</span><span class="nm">${s.n}</span><span class="tm">${fmt(s.t)}</span></li>`).join('');
@@ -525,13 +545,14 @@ function pose(t){const tau=tauAt(t),cp=cpose(tau),on=t>=tR&&t<tL;let p,q;S.tau=t
  else{const m=key(P,t);S.m=m;if(!on){const f=qY(m.a),hq=qY(m.a+PI),hp=V(0.46,0.9,0).applyQuaternion(f).add(V(m.x,0,m.z)),e=t<tR?E((t-P.pl)/(tR-P.pl)):1-E((t-tL)/(P.lf-tL)),s=seat(t<tR?START:FIN);
    p=hp.lerp(s.p,e);p.y+=0.14*Math.sin(PI*e);q=hq.slerp(s.q,e)}}
  S.p=p;S.q=q;return S}
-function render3D(t,now){pose(t);const {tau,cp,on}=S,working=on&&t>=tC&&t<tF&&!(t>=tS&&t<tE);S.working=working;S.sp=working&&cp.m.sp?cp.m.sp:null;S.spray=!!S.sp&&(cp.m.ph==='near'||cp.m.ph==='soak'||cp.m.ph==='creep');
+function render3D(t,now){pose(t);const {tau,cp,on}=S,working=on&&t>=tC&&t<tF&&!(t>=tS&&t<tE);S.working=working;S.sp=working&&cp.m.sp?cp.m.sp:null;S.spray=!!S.sp&&cp.m.ph==='wet';S.br=working?smooth(tau,'br'):0;S.tb=working?smooth(tau,'tb'):0;
  cr.position.copy(S.p);cr.quaternion.copy(S.q);setDust(tau);
- brush.rotation.y=working?-now*16:0;setTreads(on?(cp.m.k==='T'?0:cp.v*(Math.sin(cp.h)>0?1:-1)):0);
+ bg.position.y=0.056+0.05*(1-S.br)-(working?cp.n*S.br:0);brush.rotation.y=S.br>0.5?now*16:0;setTreads(on?-cp.v:0);   /* bristles sweep down the slope */
+ tb.position.set(-0.36,0.052+0.055*(1-S.tb),-tbOff(cp.m.lane)*S.tb);tbr.rotation.y=S.tb>0.5?now*18:0;mech.visible=on&&cp.n>0.002;mech.position.y=0.02-cp.n;
  S.edge=0;for(const s of SENS){const c=Math.cos(cp.h),n=Math.sin(cp.h),d=nearEdge(cp.u+s.x*c+s.z*n,cp.v+s.x*n-s.z*c),show=on&&t>=tC&&t<tF&&near(),am=d<0,wd=view==='follow'?1:2;if(on&&am&&t>=tC&&t<tF)S.edge++;
   s.ray.visible=show;s.dot.visible=show&&!am;const L=am?0.42:0.15;s.ray.scale.set(am?wd*1.5:wd,L,am?wd*1.5:wd);s.dot.scale.set(wd,1,wd);s.ray.position.set(s.x,0.155-L/2,s.z);s.dot.position.set(s.x,0.005,s.z);s.ray.material.color.setHex(am?0xffa000:0x18e06a)}
- cone.visible=working;cone.material.color.setHex(S.sp?0xffa000:0x35c4e8);mist.visible=S.spray;if(S.spray)setMist(now);
- for(const q of SPOTS){const f=fade(q,tau);q.g.visible=f>0;q.g.scale.set(0.75+0.25*f,0.35+0.65*f,0.75+0.25*f);for(const k in q.mats)q.mats[k].opacity=f}
+ cone.visible=working&&(cp.m.ph==='lane'||cp.m.ph==='wet');cone.material.color.setHex(S.sp?0xffa000:0x35c4e8);mist.visible=S.spray;if(S.spray)setMist(now);
+ for(const q of SPOTS){const f=fade(q,tau);q.g.visible=f>0;q.g.scale.set(0.75+0.25*f,0.35+0.65*f,0.75+0.25*f);for(const k in q.mats)q.mats[k].opacity=f;const wet=tau>=q.tw+0.5&&f>0;if(q.wet!==wet){q.wet=wet;for(const k in q.mats){q.mats[k].color.setHex(+k).multiplyScalar(wet?0.72:1);q.mats[k].roughness=wet?0.25:0.9}}}
  led.material.color.setHex(S.edge?0xffa000:t>=tS&&t<tE?0xe0402a:working?0x2fd06a:0x3b82bd);
  uav.visible=station.visible=MI===2;man.visible=MI===1;for(const a of arms)for(const o of a)o.visible=MI===1;
  if(MI===2){const u=S.u,fly=u.y>ST.y+LEG+0.002||(u.st!=='DOCKED');S.fly=fly;const b=fly?Math.sin(now*2.1)*0.006:0;uav.position.set(u.x,u.y,u.z);uav.rotation.y=u.yaw;
@@ -557,8 +578,11 @@ lab('Person (Phase 1)',()=>V(S.m.x,1.75,S.m.z),()=>MI===1);
 lab('Phase 1 target: 2 x 2 block, 10.33 m²',()=>panel(0,BW*0.62,SL,0),()=>true);
 lab('Tilt 22.5 deg',()=>arcMid.clone(),()=>view!=='top'&&view!=='follow');
 lab('Docking and charging station',()=>V(ST.x-0.5,0.1,ST.z+0.74),()=>MI===2&&view!=='follow'&&view!=='close');
-lab('Edge detected, turning',()=>cr.localToWorld(V(0.32,0.16,0)),()=>S.edge>0&&near()&&S.cp.m.k==='H');
-lab('Spot detection (planned)',()=>cr.localToWorld(V(0.43,0.02,0)),()=>S.working&&!S.edge&&(view==='follow'||view==='close'),'d');
+lab('Edge detected, stopping',()=>cr.localToWorld(V(S.cp.v<1?0.32:-0.3,0.16,0)),()=>S.edge>0&&near()&&S.cp.m.ph==='edge');
+lab('Sideways move: mechanism to be chosen',()=>cr.localToWorld(V(TKC,0.03,0.2)),()=>S.on&&S.cp.side&&near());
+lab('Top-edge brush: one option, to be chosen',()=>cr.localToWorld(V(-0.36,0.08,0)),()=>S.tb>0.5&&near());
+lab('Brush lifted',()=>cr.localToWorld(V(0.25,0.13,0)),()=>S.working&&S.br<0.3&&!S.spray&&(view==='follow'||view==='close'),'d');
+lab('Spot detection (planned)',()=>cr.localToWorld(V(0.43,0.02,0)),()=>cone.visible&&!S.edge&&(view==='follow'||view==='close'),'d');
 lab('Lower edge about 0.5 m (approximate)',()=>panel(0,BW*0.8,0,-0.01),()=>view==='close','d');
 lab('50 mm row gap',()=>panel(0,MW+GU/2,ML*1.62,0),()=>view==='close','d');
 lab('20 mm gap, to be measured',()=>panel(0,BW,ML+GV/2,0),()=>view==='close','d');
@@ -580,14 +604,14 @@ function panes(t){let k=0;STEPS.forEach((s,i)=>{if(t>=s.t-1e-6)k=i});
  if(k!==stepK){stepK=k;for(const li of $('#prog').children){const j=+li.dataset.k,last=k===STEPS.length-1;li.className=j<k||(last&&j===k)?(j===k?'act done':'done'):j===k?'act':'';li.firstChild.textContent=j<k||(last&&j===k)?'✓':j===k?'▶':j+1;if(j===k)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')}
   setT('#ck',`STEP ${k+1} OF ${STEPS.length}`);setT('#ct',STEPS[k].n);setT('#cd',STEPS[k].d)}
  const {cp,tau}=S,m=cp.m,serv=t>=tS&&t<tE;let st,c='';
- if(!S.on){const dk=MI===2&&S.u.st==='DOCKED';st=dk?'DOCKED':'CARRIED';c=dk?'':'on'}else if(t<tC)st='PLACED';else if(t>=tF){st='DONE';c='ok'}else if(serv){st='PAUSED, SERVICE';c='on'}else if(S.sp){st={near:'SPOT DETECTED',soak:'SOAKING SPOT',creep:'SOAKING SPOT'}[m.ph]||'SCRUBBING SPOT';c='on'}else if(S.edge&&m.k==='H'){st='EDGE, STOPPED';c='on'}else if(m.k==='T'){st='TURNING';c='on'}else if(m.k==='S'||m.k==='B'){st='CHANGING LANE';c='on'}else{st='CLEANING';c='ok'}
- setSt('#c-st',st,c);S.cst=st;setT('#c-lane',t<tC?`Lane 0 of ${NL}, not started`:`Lane ${m.lane+1} of ${NL}, ${m.lane<LPC?'left':'right'} column`);
+ if(!S.on){const dk=MI===2&&S.u.st==='DOCKED';st=dk?'DOCKED':'CARRIED';c=dk?'':'on'}else if(t<tC)st='PLACED';else if(t>=tF){st='DONE';c='ok'}else if(serv){st='PAUSED, SERVICE';c='on'}else{st={wet:'WETTING SPOT',skip:'PASSING WET SPOT',scrub:'BRUSHING SPOT',edge:'EDGE, STOPPED',shift:'MOVING SIDEWAYS',climb:'REVERSING UP',ret:'BACK TO SPOT',low:'LOWER-EDGE PASS',hold:'READY'}[m.ph]||'CLEANING';c=st==='CLEANING'||m.ph==='low'?'ok':'on'}
+ setSt('#c-st',st,c);S.cst=st;setT('#c-lane',t<tC?`Lane 0 of ${NL}, not started`:m.ph==='low'?'Lower-edge pass':`Lane ${m.lane+1} of ${NL}${m.ret?', return':''}`);
  const cov=t>=tF?S.cov:Math.min(S.cov,0.999);setT('#c-cov',Math.floor(cov*100+1e-4)+'%');$('#b-cov').style.width=cov*100+'%';
  /* illustrative drain; in Phase 2 the cleaner arrives partly used and is topped up half way */
  let ba=100-42*tau/CT,wa=100-60*tau/CT;if(MI===2){const x=tau/CT,s=TS/CT,r=S.svc>=0?E(S.svc):t>=U.sw?1:0;ba=mix(45-42*Math.min(x,s),100,r)-(t>=tE?42*(x-s):0);wa=mix(50-60*Math.min(x,s),100,r)-(t>=tE?60*(x-s):0)}
  for(const [i,v,cc] of [['bat',ba,'#2f9d53'],['wat',wa,'#3b82bd']]){setT('#c-'+i,Math.round(v)+'%');const b=$('#b-'+i);b.style.width=v+'%';b.style.background=v<30?'#c4452f':cc}S.bat=ba;
  const pr=S.working?pressure(tau):0;S.prs=pr;setT('#c-prs',Math.round(pr*100)+'%');$('#b-prs').style.width=pr*87+'%';
- const e=0.05,a=cpose(tau-e),b=cpose(tau+e),v=S.working?Math.hypot(a.u-b.u,a.v-b.v)/(2*e):0;setT('#c-v',v.toFixed(2)+' m/s');
+ const e=0.05,a=cpose(tau-e),b=cpose(tau+e),v=S.working?Math.hypot(a.u-b.u,a.v-b.v)/(2*e):0;setT('#c-v',v.toFixed(2)+' m/s');setT('#c-b',S.br>0.5?'on glass, sweeps down':'lifted');
  const ed=$('#c-e');setT('#c-e',!S.on||t<tC||t>=tF?'standby':S.edge?'EDGE DETECTED':'glass below, OK');ed.style.color=S.edge?'var(--ambt)':'';ed.style.fontWeight=S.edge?700:400;
  if(MI===2){setSt('#u-st',S.u.st,S.u.st==='DOCKED'?'':'on');setT('#u-alt',S.u.st==='DOCKED'?'0.0 m (on station)':(S.u.y-LEG).toFixed(1)+' m');setT('#u-car',S.on?'no':'yes')}else{setSt('#u-st','NOT USED');setT('#u-alt','none in Phase 1');setT('#u-car','no, placed by hand')}
  setT('#pilltx',STEPS[k].n);$('#pill').classList.toggle('w',serv||!!S.edge);
@@ -598,12 +622,12 @@ function panes(t){let k=0;STEPS.forEach((s,i)=>{if(t>=s.t-1e-6)k=i});
 const dpr=()=>Math.min(devicePixelRatio||1,2);
 const size=(c)=>{const w=c.clientWidth,h=c.clientHeight,r=dpr();if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return[x,w,h]};
 function drawMap(){const c=$('#map');if(!c.clientHeight)return;const [x,w,h]=size(c),s=Math.min((w-30)/(BW+1.5),(h-40)/SL),ox=w/2-BW*s/2,oy=20;const X=u=>ox+u*s,Y=v=>oy+(SL-v)*s;
- x.font='500 10.5px "JetBrains Mono",monospace';x.fillStyle='#59646a';x.textAlign='center';x.fillText('upper edge',w/2,13);x.fillText('lower edge (start at left)',w/2,oy+SL*s+14);
+ x.font='500 10.5px "JetBrains Mono",monospace';x.fillStyle='#59646a';x.textAlign='center';x.fillText('upper edge (cleaning starts left)',w/2,13);x.fillText('lower edge',w/2,oy+SL*s+14);
  for(const m of tgt){x.drawImage(glassC,X(m.u0),Y(m.v0+ML),MW*s,ML*s);x.drawImage(m.d,X(m.u0),Y(m.v0+ML),MW*s,ML*s)}
  for(const q of SPOTS){const f=fade(q,S.tau);if(f>0){x.fillStyle=`rgba(255,255,255,${f})`;x.beginPath();x.arc(X(q.u),Y(q.v),2.6,0,7);x.fill()}}
  x.setLineDash([4,4]);x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=1;for(const u of LANES){x.beginPath();x.moveTo(X(u),Y(0.2));x.lineTo(X(u),Y(SL-0.2));x.stroke()}x.setLineDash([]);
  x.strokeStyle='#f2b300';x.lineWidth=2;x.strokeRect(X(0)-2,Y(SL)-2,BW*s+4,SL*s+4);
- if(S.on){x.save();x.translate(X(S.cp.u),Y(S.cp.v));x.rotate(-S.cp.h);x.fillStyle='#f4f4f0';x.strokeStyle='#1d2326';x.lineWidth=1;x.fillRect(-0.3*s,-0.225*s,0.49*s,0.45*s);x.strokeRect(-0.3*s,-0.225*s,0.49*s,0.45*s);x.fillStyle=S.edge?'#f2b300':'#4f94cb';x.fillRect(0.19*s,-0.26*s,0.11*s,0.52*s);x.restore()}}
+ if(S.on){x.save();x.translate(X(S.cp.u),Y(S.cp.v));x.rotate(-S.cp.h);x.fillStyle='#f4f4f0';x.strokeStyle='#1d2326';x.lineWidth=1;x.fillRect(-0.3*s,-0.225*s,0.49*s,0.45*s);x.strokeRect(-0.3*s,-0.225*s,0.49*s,0.45*s);x.fillStyle=S.edge?'#f2b300':S.br>0.5?'#4f94cb':'#b9c3c8';x.fillRect(0.19*s,-0.26*s,0.11*s,0.52*s);x.restore()}}
 
 /* ---- timeline ---- */
 const TC=$('#tl'),X1=92,X2=14,RY=[8,28,48],RH=14;let TLc=null;
@@ -664,7 +688,7 @@ function frame(now){const dt=Math.min(0.1,Math.max(0,(now-last)/1000));last=now;
  drawLabels();drawTL(t);if(now-pl>90){panes(t);drawMap();pl=now}
  requestAnimationFrame(frame)}
 let loops=0;
-window.demo={seek:x=>{t=cl(x,0,T);render3D(t,0);panes(t)},info:()=>({t,T,loops,mode:MI,cov:S.cov,prs:S.prs,spots:SPOTS.map(q=>+fade(q,S.tau).toFixed(3)),edge:S.edge,step:STEPS[stepK]&&STEPS[stepK].n,state:S.cst,uav:MI===2?S.u.st:S.m.st,times:{tR,tC,tS,tE,tF,tL},calls:R.info.render.calls,tris:R.info.render.triangles}),cpose,pressure,SPOTS,CT,mv,scene};
+window.demo={seek:x=>{t=cl(x,0,T);render3D(t,0);panes(t)},info:()=>({t,T,loops,mode:MI,cov:S.cov,main:covMain,lift:S.br,ph:S.cp.m.ph,prs:S.prs,spots:SPOTS.map(q=>+fade(q,S.tau).toFixed(3)),edge:S.edge,step:STEPS[stepK]&&STEPS[stepK].n,state:S.cst,uav:MI===2?S.u.st:S.m.st,times:{tR,tC,tS,tE,tF,tL},calls:R.info.render.calls,tris:R.info.render.triangles}),cpose,pressure,SPOTS,plan:()=>({mv,CT,TS,TD,TL,LANES}),scene};
 panes(0);requestAnimationFrame(frame);
 }
 </script>

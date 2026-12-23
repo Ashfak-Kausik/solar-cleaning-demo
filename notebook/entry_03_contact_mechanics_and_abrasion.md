@@ -20,7 +20,7 @@ The short answer: the weight of a small robot is a minor load for the module. Gr
 4. **The brush is a cylinder that keeps its shape**, except that the bristles bend where they touch the glass.
 5. **Brush friction follows Coulomb's law**, with one constant coefficient.
 6. **Wear follows the Archard law.** This describes slow, even wear. It does not predict a single deep scratch.
-7. **Example sizes from entry 02:** track length 400 mm, track gauge 300 mm, centre of mass height 100 mm. New here: track width 50 mm. All are **assumed, to be decided**.
+7. **Example sizes from entry 02:** track length 400 mm, track gauge 300 mm, centre of mass height 100 mm. New here: the track width follows the robot mass, so that every example meets limit L4 (decision Q15, proposed): **32, 65 and 102 mm** for 6.2, 12.7 and 20 kg. All are **assumed, to be decided**.
 
 The robot masses 6.2, 12.7 and 20 kg belong to #1, #2 and #6 in our catalogue. They are parameters, not a choice.
 
@@ -44,21 +44,25 @@ $$p_{across} = 2 p_{mean} \left( \frac{1}{2} + \frac{h_c}{b_t} \tan\theta \right
 | $G$ | weight of the robot, mass times 9.81 m/s² | N | parameter |
 | $\theta$ | tilt | deg | 22.5 (site file row 42, stated by the site technician, to be measured) |
 | $l_t$ | contact length of a track | mm | 400, assumed |
-| $w_t$ | contact width of one track | mm | 50, assumed |
+| $w_t$ | contact width of one track | mm | 31.6, 64.8 and 102.0 for our three masses, from L4 with $l_t$ = 400 mm |
 | $b_t$ | track gauge | mm | 300, assumed |
 | $h_c$ | height of the centre of mass above the glass | mm | 100, assumed |
 
 At 22.5 deg the first bracket is $1 + 2.485 h_c / l_t$ = 1.62, and twice the second is 1.28. While the robot turns, both effects act together in part. Their product, 2.07, is a safe upper bound for any heading.
 
 <!-- tracks start -->
-| Mass (kg) | Normal force (N) | Mean (Pa) | Lower track, across (Pa) | Highest, along (Pa) | Upper bound, any heading (Pa) | Contact area for highest <= 3600 Pa, along (cm²) |
-|---|---|---|---|---|---|---|
-| 6.2 | 56.2 | 1405 | 1793 | 2278 | 2907 | 253 |
-| 12.7 | 115.1 | 2878 | 3672 | 4665 | 5954 | 518 |
-| 20 | 181.3 | 4532 | 5783 | 7347 | 9376 | 816 |
+| Mass (kg) | Normal force (N) | Contact area for highest = 3600 Pa, along (cm²) | Track width (mm) | Mean (Pa) | Lower track, across (Pa) | Highest, along (Pa) | Upper bound, any heading (Pa) |
+|---|---|---|---|---|---|---|---|
+| 6.2 | 56.2 | 253 | 31.6 | 2220 | 2834 | 3600 | 4594 |
+| 12.7 | 115.1 | 518 | 64.8 | 2220 | 2834 | 3600 | 4594 |
+| 20 | 181.3 | 816 | 102.0 | 2220 | 2834 | 3600 | 4594 |
 <!-- tracks end -->
 
-These values are for 400 cm² of contact area (two tracks of 400 x 50 mm). Downforce adds to the normal force, and the brush takes $N_b$ away from it.
+**The area follows the mass.** We first set the highest pressure along the slope to 3600 Pa, and then find the area. With the same track length, the pressures are then the same for every mass, and only the width changes. An earlier version of this entry used 400 cm² for every robot, which gave 7347 Pa at 20 kg and broke our own limit L4.
+
+**There is a second way: longer tracks instead of wider ones.** With a width of 50 mm, our three masses need 290, 484 and 686 mm of length. That is less area at 12.7 and 20 kg, because a longer track also evens out the pressure. But longer tracks slide more in a turn and leave a wider unbrushed strip at the upper edge. Entry 05 shows the price. We do not choose here.
+
+Two cautions. The masses are without water, and a full tank adds to them (entry 04), so the real area must be sized for the full robot. And the upper bound for any heading stays above 3600 Pa. It would matter in a turn, which Q14 rules out. Downforce adds to the normal force, and the brush takes $N_b$ away from it.
 
 ![Track pressure against contact area](figures/entry_03_pressure_vs_track_area.png)
 
@@ -92,29 +96,29 @@ $$\sigma = \frac{3 P}{2 \pi t^2} \left( (1 + \nu) \ln \frac{2 b_m}{\pi r_0} + \b
 
 The real module lies between B and C.
 
-**The loads.** For the tracks we put the whole normal force on *one* circle with the area of *one* track (200 cm², radius 80 mm). Two tracks spread the load more, so this is on the safe side: our series gives 1.6 times less for two real track strips. For comparison we add the full weight of the robot on one small spot of 10 mm radius, for example a corner or a stone under it, and a person of 70 kg who kneels with half the weight on one knee of 30 mm radius. The spot, the person and the knee are **assumed** values.
+**The loads.** For the tracks we put the whole normal force on *one* circle with the area of *one* track (127, 259 and 408 cm², so a radius of 63.5, 90.8 and 114.0 mm). Two tracks spread the load more, so this is on the safe side: at 20 kg our series gives 1.4 times less for two real track strips. For comparison we add the full weight of the robot on one small spot of 10 mm radius, for example a corner or a stone under it, and a person of 70 kg who kneels with half the weight on one knee of 30 mm radius. The spot, the person and the knee are **assumed** values.
 
 <!-- bending start -->
 | Load case | $P$ (N) | $r_0$ (mm) | A, front glass alone (MPa) | B, two loose panes (MPa) | C, one 4 mm plate (MPa) |
 |---|---|---|---|---|---|
-| Tracks, 6.2 kg | 56.2 | 79.8 | 25.6 | 12.8 | 6.4 |
-| Tracks, 12.7 kg | 115.1 | 79.8 | 52.5 | 26.3 | 13.1 |
-| Tracks, 20 kg | 181.3 | 79.8 | 82.7 | 41.3 | 20.7 |
+| Tracks, 6.2 kg | 56.2 | 63.5 | 27.6 | 13.8 | 6.9 |
+| Tracks, 12.7 kg | 115.1 | 90.8 | 50.2 | 25.1 | 12.5 |
+| Tracks, 20 kg | 181.3 | 114.0 | 72.6 | 36.3 | 18.2 |
 | 20 kg on one spot | 196.2 | 10.0 | 152.7 | 76.4 | 38.2 |
 | One knee, 70 kg person | 343.4 | 30.0 | 208.7 | 104.4 | 52.2 |
 <!-- bending end -->
 
-**Two lessons.** Spreading the load matters: the same 20 kg gives 1.8 times more stress on one spot than on a track. And a knee is worse than any of our robots, which is one more reason why nobody kneels on a module.
+**Two lessons.** Spreading the load matters: the same 20 kg gives 2.1 times more stress on one spot than on a track. And a knee is worse than any of our robots, which is one more reason why nobody kneels on a module.
 
 ### How far can we trust these numbers?
 
 Not far. The formula assumes that the plate bends by less than about half its thickness. The deflection at the centre is
 
-$$y = \alpha \frac{P b_m^2}{E t^3}$$
+$$y_c = \alpha \frac{P b_m^2}{E t^3}$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
-| $y$ | deflection at the centre | mm | calculated |
+| $y_c$ | deflection at the centre | mm | calculated |
 | $\alpha$ | coefficient for long side / short side = 2.0 | none | 0.1805 (Roark's table, confirmed by our series for a point load) |
 | $E$ | Young's modulus, the stiffness of the material | GPa | 70, assumed, a usual value for window glass, to be confirmed |
 | others | as above | | |
@@ -140,9 +144,9 @@ One study that we read in full measured the bending strength of small glass samp
 <!-- strength start -->
 | Glass type | Mean strength (MPa) | Characteristic strength (MPa) | Ratio, tracks 20 kg, case A | Ratio, tracks 20 kg, case C | Ratio, 20 kg on one spot, case C |
 |---|---|---|---|---|---|
-| Annealed (float), not heat-treated | 206 ± 75 | 60 | 1.38 | 0.34 | 0.64 |
-| Heat-strengthened | 203 ± 34 | 137 | 0.60 | 0.15 | 0.28 |
-| Fully tempered | 335 ± 66 | 206 | 0.40 | 0.10 | 0.19 |
+| Annealed (float), not heat-treated | 206 ± 75 | 60 | 1.21 | 0.30 | 0.64 |
+| Heat-strengthened | 203 ± 34 | 137 | 0.53 | 0.13 | 0.28 |
+| Fully tempered | 335 ± 66 | 206 | 0.35 | 0.09 | 0.19 |
 <!-- strength end -->
 
 **These are not values for our glass.** Our panes are thinner, may be weaker at the edges and at drilled holes, and have been outside for years. The product standards also give characteristic values, but we could not open a source for them, so we leave them out.
@@ -151,9 +155,9 @@ One study that we read in full measured the bending strength of small glass samp
 
 ## Step 3: What the brush does
 
-A rotating brush touches the glass because we set it a little too low. This depth is the *interference* $\delta$: how far the bristle tips would reach below the glass if it were not there. The bristles bend and press back. The width of the strip they touch follows from the circle:
+A rotating brush touches the glass because we set it a little too low. This depth is the *interference* $\delta_b$: how far the bristle tips would reach below the glass if it were not there. The bristles bend and press back. The width of the strip they touch follows from the circle:
 
-$$w_b = 2 \sqrt{2 R_b \delta - \delta^2}$$
+$$w_b = 2 \sqrt{2 R_b \delta_b - \delta_b^2}$$
 
 The *brush normal force* is the pressure of the bristles over this strip, and the *brush friction* is the drag that goes with it:
 
@@ -163,7 +167,7 @@ $$F_b = - \mu_b N_b$$
 
 The minus sign is decision Q9 (proposed): the bristles sweep down the slope, so the glass pushes the robot up. The motor must supply the *brush torque* and the power
 
-$$M_b = \mu_b N_b (R_b - \delta)$$
+$$M_b = \mu_b N_b (R_b - \delta_b)$$
 
 $$P_b = \mu_b N_b v_b$$
 
@@ -171,7 +175,7 @@ $$P_b = \mu_b N_b v_b$$
 |---|---|---|---|
 | $w_b$ | width of the contact strip | mm | calculated, to be compared with an ink print |
 | $R_b$ | radius of the brush to the bristle tips | mm | 50, assumed |
-| $\delta$ | interference | mm | 5, assumed |
+| $\delta_b$ | interference | mm | 5, assumed |
 | $N_b$ | brush normal force | N | NULL, brush force test |
 | $p_b$ | mean contact pressure under the bristles | Pa | NULL, brush force test; examples below |
 | $l_b$ | length of the brush | mm | 600, assumed |
@@ -217,13 +221,13 @@ $$\mu_b > \tan\theta$$
 
 This is an important result. **Q9 helps grip only if the brush friction coefficient is above 0.414 at our tilt.** Below that, the load taken off the tracks costs more than the push gives back. A slippery wet brush could well be below it. Q9 may still be right, because it moves dirt downhill, but we may not count on it for grip.
 
-**The fault case.** If the brush turns the wrong way, or stands still while the robot drives up, it pushes the robot down. The limit is then
+**The fault case.** If the brush turns the wrong way, or stands still **on the glass** while the robot drives up, it pushes the robot down. The limit is then
 
 $$N_b \le G \frac{\mu_s \cos\theta - n \sin\theta}{\mu_s + n \mu_b}$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
-| $\mu_s$ | static friction coefficient of the tracks | none | 0.76, wet hexagon tread (#16), the best wet value we have |
+| $\mu_s$ | static friction coefficient of the tracks | none | 0.76, wet hexagon tread (#16), the best wet value we have. Measured at 4316 Pa, so it may be used for tracks at or below 3600 Pa (Q15) |
 | others | as above | | |
 
 ![Brush force against brush normal force](figures/entry_03_brush_force_vs_normal_force.png)
@@ -273,7 +277,7 @@ Another laboratory brushed a common anti-reflective coating with a 454 g nylon b
 
 For slow, even wear we use the *Archard wear law*. It was made for adhesive wear, and is also used for simple abrasive wear [R8]:
 
-$$V = \frac{K F s}{H}$$
+$$V = \frac{K F s}{H_v}$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
@@ -281,11 +285,11 @@ $$V = \frac{K F s}{H}$$
 | $K$ | wear coefficient, a number for how severe the wear is | none | **NULL** for our brush, dust and coating; it must come from our test |
 | $F$ | normal force on the sliding contact | N | $N_b$ for the brush |
 | $s$ | sliding distance | m | calculated |
-| $H$ | indentation hardness of the softer surface, here the coating | Pa | NULL (row 15) |
+| $H_v$ | indentation hardness of the softer surface, here the coating | Pa | NULL (row 15) |
 
 For a brush we can go one step further. During one pass, each spot of glass is under the brush for the time $w_b / v_r$, and the bristles slide over it at about $v_b$. Dividing the volume by the area gives the depth of coating removed after $N_p$ passes:
 
-$$h_w = \frac{K}{H} \frac{N_b}{l_b} \frac{v_b}{v_r} N_p$$
+$$h_w = \frac{K}{H_v} \frac{N_b}{l_b} \frac{v_b}{v_r} N_p$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
@@ -298,12 +302,12 @@ $$h_w = \frac{K}{H} \frac{N_b}{l_b} \frac{v_b}{v_r} N_p$$
 The contact width has dropped out. **Wear depends on the force per metre, the speed ratio and the number of passes.** So:
 
 - Turning the brush faster or driving more slowly wears the coating more, even at the same force.
-- **Standing still with the brush turning is the worst case.** With our example numbers, each second on one spot counts as 4.6 passes. This matters for our idea of scrubbing bird droppings longer.
-- Our test can find $K/H$ as one number. We do not need to know $K$ and $H$ separately.
+- **Standing still with the brush turning is the worst case.** With our example numbers, each second on one spot counts as 4.6 passes. That is why entry 04 soaks bird droppings instead of scrubbing them longer.
+- Our test can find $K/H_v$ as one number. We do not need to know $K$ and $H_v$ separately.
 
-**How many passes?** At one cleaning every 4 to 6 days (site file row 57) a module gets 1520 to 2280 passes in 25 years, with one pass each time. The 25 years are the period used in [R3]. Overlapping lanes and repeated passes add to this. We test to 2300 passes.
+**How many passes?** At one cleaning every 4 to 6 days (site file row 57) a module gets 1520 to 2280 **cleanings** in 25 years, the period used in [R3]. Most of the glass gets one pass each time. But neighbouring lanes overlap (entry 05: 170 mm in our example, so 29% of the block width), and an overlap strip gets **two** passes per cleaning. That makes 3040 to 4560 passes. We therefore test to **4600 passes** (decision Q17, proposed).
 
-**Skidding compared with brushing.** The same law compares the two if we assume the same $K$. A 20 kg robot (mean 4532 Pa) that skids by just 1 mm gives 4.5 Pa m of pressure times distance. One whole pass of the gentlest brush (9.8 Pa over 411 mm of sliding) gives 4.0 Pa m. **A skid of one millimetre costs about as much as a full brush pass.**
+**Skidding compared with brushing.** The same law compares the two if we assume the same $K$. A robot on tracks that meet L4 (mean 2220 Pa, for any of our masses) that skids by 1 mm gives 2.2 Pa m of pressure times distance. One whole pass of the gentlest brush (9.8 Pa over 411 mm of sliding) gives 4.0 Pa m. **A skid of two millimetres costs about as much as a full brush pass.**
 
 ## Step 5: Design limits that we propose
 
@@ -312,10 +316,10 @@ All limits are **proposed**. Each one can be tested. L8 already has an answer in
 <!-- limits start -->
 | Limit | Statement | As an inequality | How we test it | Status |
 |---|---|---|---|---|
-| L1 | Tracks roll and never skid under load. We avoid turning on the spot, or do it only on clean or wet glass. | slip distance = 0; needs $\mu_s \ge \mu_{req}$ with $n$ = 1.5 | slide test; video of marks on the track | proposed |
+| L1 | No part of the robot slides on the glass under load. Tracks only roll, and never turn on the glass, at any friction (Q14). A stopped brush that is dragged counts as sliding, so the brush is lifted when it does not clean (Q12). The turning brush is the only exception, inside L2 and L7. | slip distance of tracks = 0; needs $\mu_s \ge \mu_{req}$ with $n$ = 1.5 | slide test; test 3, part D; video of marks on the track; feeler gauge under the lifted brush | proposed |
 | L2 | The brush force per metre stays below the value that passed the scratch test. | $N_b / l_b \le q_{lim}$, with $q_{lim}$ NULL | scratch and wear test | proposed |
 | L3 | The brush cannot make the robot slide, even if it turns the wrong way. | $N_b \le G (\mu_s \cos\theta - n \sin\theta) / (\mu_s + n \mu_b)$ | brush force test and slide test | proposed |
-| L4 | The highest track pressure stays below our yardstick. | $p_{along} \le 3600$ Pa | contact print or pressure film under the tracks | proposed |
+| L4 | The highest track pressure stays at or below our yardstick. The track area follows the robot mass (Q15). | $p_{along} \le 3600$ Pa | contact print or pressure film under the tracks | proposed |
 | L5 | The glass stress stays well below its strength. | $r_\sigma \le 1 / n_g$, with $n_g$ and $\sigma_k$ to be decided | answer from the maker; load test on a spare module | proposed |
 | L6 | No hard part of the robot can touch the glass, also with a worn brush or a failed part. | clearance of every hard part > 0 | feeler gauge on the test rig | proposed |
 | L7 | The brush never turns on one spot for longer than a set time. | dwell time $\le t_{lim}$, counted as passes at $v_r / w_b$ per second | scratch and wear test | proposed |
@@ -329,14 +333,14 @@ All limits are **proposed**. Each one can be tested. L8 already has an answer in
 | $t_{lim}$ | longest time the brush may turn on one spot | s | NULL, scratch and wear test |
 | others | as above | | |
 
-**How L8 and Q9 fit together.** A brush in front of a robot that drives up would throw the dirt towards its own tracks. Decision Q10 (proposed) avoids this. The brush is fixed at the downhill end, and the robot reverses instead of turning around. Going up, the brush trails and sweeps grit away from the tracks. Going down, it leads and pushes grit ahead, so the tracks follow on brushed glass. The brush motor keeps one direction. Two things remain: on an uphill drive the tracks still roll over any dust that was there before, and the lane change must not skid (L1). Both go to the coverage and kinematics entry.
+**How L8 and Q9 fit together.** A brush in front of a robot that drives up would throw the dirt towards its own tracks. Decision Q10 (proposed) avoids this. The brush is fixed at the downhill end, and the robot reverses instead of turning around. Going up, the brush trails and sweeps grit away from the tracks. Going down, it leads and pushes grit ahead, so the tracks follow on brushed glass. The brush motor keeps one direction. Two things remain: on an uphill drive the tracks still roll over any dust that was there before, and the lane change must not skid (L1). Entry 05 treats both. Q11 (proposed) brushes each lane from the top down. The mechanism for the lane change is still open (entry 06).
 
 ## Step 6: Our two lab tests
 
 The full procedures, record sheets and pass rules are in [docs/test_plan.md](../docs/test_plan.md).
 
 - **Brush force test (test 2)** measures $N_b$ and $F_b$ at 3 interference depths, dry and wet, in both turning directions. It gives $\mu_b$, tells us whether Q9 helps grip (is $\mu_b$ above 0.414?) and checks L3.
-- **Scratch and wear test (test 3)** brushes marked areas up to 2300 passes with our own roof dust, dry and wet, with silicone foam (#24), soft nylon and microfibre. It gives $q_{lim}$ for L2. The pass and fail rule is written down before the first pass.
+- **Scratch and wear test (test 3)** brushes marked areas up to 4600 passes with our own roof dust, dry and wet, with silicone foam (#24), soft nylon and microfibre. It gives $q_{lim}$ for L2. The pass and fail rule is written down before the first pass.
 
 One point needs care: scratches of 1 to 2 micrometres cannot be seen by eye. So a check by eye is not enough, and we use a microscope or macro photos. The short-circuit current of a whole module hardly reacts to a small brushed area, because its cells are connected in series. The test plan says how we deal with that.
 
@@ -347,18 +351,19 @@ One point needs care: scratches of 1 to 2 micrometres cannot be seen by eye. So 
 - Treating sliding grit, not robot weight, as the main danger to the glass.
 - Using 3600 Pa only as a yardstick, never as proof of safety.
 - Writing every brush setting as force per metre of brush, with its speed ratio, so that test and robot can be compared.
-- Checking the wrong brush direction and a stopped brush as fault cases (L3).
+- Checking the wrong brush direction and a stopped brush as fault cases (L3), and lifting the brush whenever it does not clean (Q12, proposed).
+- Tracks that never turn on the glass (L1 and Q14, proposed), and a track area that follows the mass (Q15, proposed).
 - Fixing the pass and fail rules before the scratch test starts.
 - Not counting on the brush for grip until the test shows $\mu_b$ above 0.414.
 
 **Still open:**
 
 - Glass type, glass strength and coating (site file row 15). We ask the maker.
-- $N_b$, $F_b$ and $\mu_b$ of real brushes, and $q_{lim}$ and $K/H$ for our dust and coating.
+- $N_b$, $F_b$ and $\mu_b$ of real brushes, and $q_{lim}$ and $K/H_v$ for our dust and coating.
 - How well the plastic layer couples the two panes, and the stress at large deflections. This needs a simulation or a load test.
-- How the robot changes lanes without skidding. Two tracks must slip a little in every turn.
-- Whether Q10 really keeps grit away from the tracks (L8), which test 2 shows, and how the brush reaches the strip at the upper edge.
-- How long we may scrub a bird dropping (L7), and whether we must soak it first.
+- Which mechanism changes lanes without skidding. Entry 05 compares them, and entry 06 chooses.
+- Whether Q10 really keeps grit away from the tracks (L8), which test 2 shows, and which way we take to reach the strip at the upper edge (entries 05 and 06).
+- How long the brush may turn on a bird dropping (L7) after it has soaked (entry 04, test 4).
 - Pressure peaks under road wheels, at frame lips and at gaps, and the impact when the UAV sets the robot down.
 - The book page of the plate formula.
 
@@ -371,6 +376,6 @@ One point needs care: scratches of 1 to 2 micrometres cannot be seen by eye. So 
 - [R5] Coupling of redundancy analysis with geochemistry and mineralogy to assess the behavior of dust arsenic as a base of risk estimation in Dhaka, Bangladesh, Chemosphere 287, 132048, 2022. https://doi.org/10.1016/j.chemosphere.2021.132048 (abstract only, read through PubMed)
 - [R6] DoITPoMS, University of Cambridge, Tribology: Wear, introduction. https://doitpoms.ac.uk/tlplib/tribology/wear.php
 - [R7] Fraunhofer CSP, Test report V403/2018, Cleaning resistance of glass coatings, marked as a preliminary version. https://www.csp.fraunhofer.de/content/dam/imws/csp/de/documents/Diagnostik/Test%20report%20V403_2018%20-%20Cleaning%20resistance%20of%20glass%20coatings.pdf (sections 2.2 and 4)
-- [R8] Archard's Law: Foundations, Extensions, and Critiques, Encyclopedia 5(3), 124, 2025. https://doi.org/10.3390/encyclopedia5030124 (for the law; the form with $K$, $H$ and the load is also in [R6])
+- [R8] Archard's Law: Foundations, Extensions, and Critiques, Encyclopedia 5(3), 124, 2025. https://doi.org/10.3390/encyclopedia5030124 (for the law; the form with $K$, $H_v$ and the load is also in [R6])
 - Roark's Formulas for Stress and Strain, 7th edition, chapter 11, Flat Plates (book not opened, see Step 2).
 - #16 and the robot masses: `data/raw/catalogue.csv`. Panel and site values: `data/raw/mist_site_panel.csv`.

@@ -75,9 +75,9 @@ def main():
     long, short, glass = (float(site[i]["Value"]) / 1000 for i in (7, 8, 13))
 
     # --- Step 1: tracks -------------------------------------------------------
-    length, width, gauge, height = 0.4, 0.05, 0.3, 0.1
+    length, gauge, height = 0.4, 0.3, 0.1
     r.claim("example sizes are stated and marked assumed", all(
-        re.search(rf"\| mm \| {v}, assumed \|", entry) for v in (400, 50, 300, 100)))
+        re.search(rf"\| mm \| {v}, assumed \|", entry) for v in (400, 300, 100)))
     along, across = 1 + 6 * height * tan / length, 1 + 2 * height / gauge * tan
     r.close("highest pressure factor, along", along, 1.62, 0.005)
     r.close("lower track factor, across", across, 1.28, 0.005)
@@ -86,12 +86,19 @@ def main():
     diagonal = (1 + (along - 1) * np.cos(phi)) * (1 + (across - 1) * np.sin(phi))
     r.claim("no heading exceeds the upper bound", diagonal.max() < along * across, f"worst heading {diagonal.max():.2f}")
     wrong = []
-    for m, row in zip(masses, table(entry, "tracks")):
+    areas = [m * G_ACC * cos * along / load_limit for m in masses]
+    for m, area, row in zip(masses, areas, table(entry, "tracks")):
         normal = m * G_ACC * cos
-        mean = normal / (2 * length * width)
-        values = [m, normal, mean, mean * across, mean * along, mean * along * across, normal * along / load_limit * 1e4]
+        mean = normal / area
+        values = [m, normal, area * 1e4, area / 2 / length * 1000, mean, mean * across, mean * along, mean * along * across]
         wrong += [(m, v, c) for v, c in zip(values, row) if not same(v, c)]
     r.claim("every value in the track table is right", not wrong, str(wrong or ""))
+    longer = []
+    for m in masses:  # width fixed at 50 mm: mean x (1 + 6 h tan / l) = 3600 is a quadratic in the length
+        k = m * G_ACC * cos / (2 * 0.05 * load_limit)
+        longer.append((k + math.sqrt(k * k + 4 * k * 6 * height * tan)) / 2)
+    r.claim("tracks 50 mm wide need 290, 484 and 686 mm of length", [round(1000 * x) for x in longer] == [290, 484, 686]
+            and "290, 484 and 686 mm" in entry and all(height * tan <= x / 6 for x in longer))
     r.claim("limiting case: on level glass the pressure is even", 1 + 6 * height * math.tan(0) / length == 1)
     whole = load_limit * long * short
     r.close("3600 Pa on a whole module, in N", whole, 9300, 5)
@@ -110,14 +117,15 @@ def main():
             f"series {series:.4f}, formula {stress(1.0, 0.001, radius, 1.0) * 0.001 ** 2:.4f}")
     _, w = navier([(1.0, 0.5, 0.01, 0.01, 1.0)], 2.0, 1.0)
     r.close("deflection coefficient from the series", w * 12 * (1 - 0.3 ** 2), ALPHA, 0.0005)
-    one_track = math.sqrt(length * width / math.pi)
+    radii = [math.sqrt(a / 2 / math.pi) for a in areas]
+    one_track, width = radii[2], areas[2] / 2 / length
     bound = stress(1.0, 0.002, one_track, short) * 0.002 ** 2
     strips = max(
-        navier([(long / 2, short / 2 - 0.15, 0.4, 0.05, 0.5), (long / 2, short / 2 + 0.15, 0.4, 0.05, 0.5)], long, short)[0],
-        navier([(long / 2 - 0.15, short / 2, 0.05, 0.4, across / 2),
-                (long / 2 + 0.15, short / 2, 0.05, 0.4, 1 - across / 2)], long, short)[0])
-    r.close("one circle against two track strips, ratio of stress", bound / strips, 1.6, 0.05)
-    loads = [(m * G_ACC * cos, one_track) for m in masses] + [(20 * G_ACC, 0.010), (35 * G_ACC, 0.030)]
+        navier([(long / 2, short / 2 - 0.15, 0.4, width, 0.5), (long / 2, short / 2 + 0.15, 0.4, width, 0.5)], long, short)[0],
+        navier([(long / 2 - 0.15, short / 2, width, 0.4, across / 2),
+                (long / 2 + 0.15, short / 2, width, 0.4, 1 - across / 2)], long, short)[0])
+    r.close("one circle against two track strips, ratio of stress", bound / strips, 1.4, 0.05)
+    loads = [(m * G_ACC * cos, x) for m, x in zip(masses, radii)] + [(20 * G_ACC, 0.010), (35 * G_ACC, 0.030)]
     wrong, stresses = [], []
     for (P, rad), row in zip(loads, table(entry, "bending")):
         a = stress(P, glass, rad, short) / 1e6
@@ -125,7 +133,7 @@ def main():
         wrong += [(row[0], v, c) for v, c in zip((P, rad * 1000, *stresses[-1]), row[1:]) if not same(v, c)]
     r.claim("every value in the bending table is right", not wrong and len(stresses) == 5, str(wrong or ""))
     r.claim("one 4 mm plate has a quarter of the stress", all(abs(a / c - 4) < 1e-9 for a, _, c in stresses))
-    r.close("one spot against a track, 20 kg", stresses[3][0] / stresses[2][0], 1.8, 0.05)
+    r.close("one spot against a track, 20 kg", stresses[3][0] / stresses[2][0], 2.1, 0.05)
     r.claim("a knee gives more stress than any robot case", stresses[4][0] > max(x[0] for x in stresses[:4]))
     r.claim("a lower Poisson's ratio gives a lower stress", stress(1, 0.002, one_track, short, 0.22) < stress(1, 0.002, one_track, short))
     deflection = ALPHA * loads[2][0] * short ** 2 / (70e9 * 0.004 ** 3) * 1000
@@ -188,13 +196,14 @@ def main():
     r.close("speed ratio", speed / 0.2, 9.4, 0.05)
     r.close("passes per second of standing still", 0.2 / strip, 4.6, 0.05)
     r.close("sliding distance in one pass, in mm", strip * speed / 0.2 * 1000, 411, 0.5)
-    r.close("skid of 1 mm at the mean pressure of 20 kg, in Pa m",
-            masses[2] * G_ACC * cos / (2 * length * width) * 0.001, 4.5, 0.05)
+    r.close("skid of 1 mm at the mean pressure of our example tracks, in Pa m", load_limit / along * 0.001, 2.2, 0.05)
+    r.close("skid that costs one gentle brush pass, in mm", 9.81 * strip * speed / 0.2 / (load_limit / along * 0.001), 2, 0.25)
     r.close("one gentle brush pass, in Pa m", 9.81 * strip * speed / 0.2, 4.0, 0.05)
     days = [int(d) for d in re.findall(r"\d+", site[57]["Value"])]
     passes = [25 * 365.25 / d for d in days]
-    r.claim("4 to 6 days give 1520 to 2280 passes in 25 years",
-            days == [4, 6] and abs(passes[0] - 2280) < 5 and abs(passes[1] - 1520) < 5, str([round(p) for p in passes]))
+    r.claim("4 to 6 days give 1520 to 2280 cleanings in 25 years, and up to 4560 passes where lanes overlap",
+            days == [4, 6] and abs(passes[0] - 2280) < 5 and abs(passes[1] - 1520) < 5
+            and "3040 to 4560 passes" in entry and 4600 >= 2 * passes[0], str([round(p) for p in passes]))
 
     # --- Step 5, decision Q9 and test plan ------------------------------------------------
     limits = table(entry, "limits")
@@ -208,6 +217,11 @@ def main():
         "Q10" in x and "motor keeps one direction" in x and not re.search("motor must reverse|slow to reverse", x)
         for x in (entry, entry02)))
     r.claim("test 2 has a grit check that can confirm L8", "Grit check for L8" in plan and "L8 is confirmed if" in plan)
+    q12 = decisions.split("### Q12.")[1].split("### Q13.")[0]
+    q14 = decisions.split("### Q14.")[1].split("### Q15.")[0]
+    r.claim("L1 forbids every turn and a dragged brush, as Q12 and Q14 say", "never turn on the glass, at any friction (Q14)" in limits[0][1]
+            and "(Q12)" in limits[0][1] and "clean or wet" not in limits[0][1] and "**never turn on the glass**" in q14 and "lifted off the glass" in q12)
+    r.claim("0.76 is used only for tracks at or below 4316 Pa", load_limit <= 4316 and "4316 Pa" in entry)
     r.claim("Q9 is marked proposed and names what it replaces", "**proposed**" in q9 and "replaces the brush-sign part of Q8" in q9)
     for share, shown in ((-0.05, "0.540"), (-0.1, "0.459"), (0.1, "0.784")):
         r.claim(f"Q9 quotes the right need for F_b = {share:g} G", same(1.5 * (sin + share) / cos, shown) and shown in q9)
@@ -217,7 +231,7 @@ def main():
     r.claim("slide test numbers agree in both places",
             all(x in plan and x in entry02 for x in ("0.50, 0.99 and 1.98 kg", "0.621", "1800, 3600 and 7200 Pa")))
     r.claim("brush test: 12 settings and 60 readings per brush", 3 * 2 * 2 == 12 and "= 12 settings" in plan and "60 readings" in plan)
-    r.claim("the test covers 25 years at one cleaning every 4 days", 2300 >= passes[0] and "2300 passes" in plan)
+    r.claim("the test covers 25 years at one cleaning every 4 days", 4600 >= 2 * passes[0] and "4600 passes" in plan and "2300 passes" not in entry)
     r.claim("the grip threshold in the test plan is tan(theta)", same(tan, "0.414") and "**0.414**" in plan)
 
     # --- Figures ----------------------------------------------------------------------------

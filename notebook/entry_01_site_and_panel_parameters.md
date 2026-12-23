@@ -111,14 +111,14 @@ The status tells us how far to trust a value:
 | $h_2$ | height of the upper edge above the roof | NULL | mm | NULL | none yet | 48 |
 | none | clamps on the glass side | None visible; modules appear bolted to rails underneath (to confirm) | none | photo, to be confirmed | Site photos | 49 |
 | $a$ | aisle width between tables | NULL | mm | NULL | none yet | 50 |
-| $\delta$ | height mismatch between neighbouring modules | NULL | mm | NULL | none yet | 51 |
+| $\delta_m$ | height mismatch between neighbouring modules | NULL | mm | NULL | none yet | 51 |
 <!-- parameters end -->
 
 Three things stand out:
 
 - **The tilt is not a measurement yet.** Almost every force in later entries depends on it.
 - **The two values that decide how the robot crosses an edge are both NULL:** the frame lip height and the height mismatch.
-- **The design load is not a limit for a track or a wheel.** It is an even pressure over the whole module, and it was derived by dividing the test load by 1.5. A small loaded patch can stress the glass more. A later entry must treat that.
+- **The design load is not a limit for a track or a wheel.** It is an even pressure over the whole module, and it was derived by dividing the test load by 1.5. A small loaded patch can stress the glass more. Entry 03 treats that.
 
 ## Step 2: Where the four modules lie
 
@@ -165,11 +165,11 @@ $$S = 2L + g_y$$
 
 **Rise.** The height gained from the lower to the upper edge:
 
-$$H = S \sin\theta$$
+$$H_r = S \sin\theta$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
-| $H$ | vertical rise of the block | mm | **1743.5 + 0.383 $g_y$**, calculated (agrees with row 60) |
+| $H_r$ | vertical rise of the block | mm | **1743.5 + 0.383 $g_y$**, calculated (agrees with row 60) |
 | $S$ | block slope length | mm | 4556 + $g_y$ (above) |
 | $\theta$ | tilt | deg | 22.5 (row 42, to be measured) |
 
@@ -196,7 +196,7 @@ $$A_b = 4 A_m$$
 | $L$ | module length | m | 2.278 (row 7) |
 | $W$ | module width | m | 1.134 (row 8) |
 
-Row 63 calls this "glass area". Strictly it is the module area. The visible glass is smaller by the frame face, whose width is NULL (row 19). When we measure coverage, we must say which of the two we mean.
+Row 63 calls this "glass area". Strictly it is the module area. The visible glass is smaller by the frame face, whose width is NULL (row 19). When we measure coverage, we must say which of the two we mean. We now count it over the **glass** (decision Q17, proposed; entry 05).
 
 **Gravity on the slope.** In world axes gravity is $(0, 0, -G)$. We convert it with the transpose of $R$:
 
@@ -238,10 +238,10 @@ We design for any panel, with MIST as the first case (`decisions.md`, Q3). A *de
 | $g_x$ | row gap | 50.8 (approx) | 0 to 60 | mm | 60 mm is the limit stated for MR-T1 (#13), and leaves 9.2 mm above our value | proposed, to be decided |
 | $g_y$ | slope gap | NULL | 0 to 60 | mm | assumed equal to the row gap range until we measure it | proposed, to be decided |
 | $h_l$ | frame lip height | NULL | 0 to 5 | mm | assumed, to be measured | proposed, to be decided |
-| $\delta$ | height mismatch | NULL | 0 to 10 | mm | assumed, to be measured | proposed, to be decided |
+| $\delta_m$ | height mismatch | NULL | 0 to 10 | mm | assumed, to be measured | proposed, to be decided |
 <!-- envelope end -->
 
-A wide range has a price. A larger gap asks for longer tracks, and a higher lip asks for more ground clearance. We should decide these ranges after the roof visit, and after entry 02 shows what the steeper tilts cost.
+A wide range has a price. A larger gap asks for longer tracks, and a higher lip asks for more ground clearance. Entry 02 now shows what the steeper tilts cost: 30 deg needs a wet friction coefficient of 0.866, and the best wet value we have is 0.76. Q7 therefore lists 25 deg as an open option for wet cleaning without downforce. We decide these ranges after the roof visit and the slide test.
 
 ## Step 5: Measurement plan
 
@@ -286,8 +286,8 @@ There is one item for every value that is NULL or unconfirmed. The number of rea
 | 22 | 17 | Frame profile cross-section | 1 long and 1 short side, at the open end or from an offcut | calipers, and a drawing on squared paper | 3 per dimension | sketch with dimensions in mm, to 0.1 |
 | 23 | 20 | Mounting hole positions | back of 1 module | tape; calipers for hole size | 2 per hole | mm from the nearest frame corner, on a sketch |
 | 24 | 12 | Cell size | 1 module, through the glass | tape or ruler | 3 cells, both directions | mm, to 1 |
-| 25 | 68 | Friction of track rubbers on this glass | spare 590 W module on a tilting frame | inclinometer and rubber samples (slide test) | 5 per rubber, for dry, dusty and wet glass | deg at which it starts to slide; rubber type and hardness |
-| 26 | 69 | Scratches from candidate brushes | spare 590 W module, marked test areas | brush samples, our own dust, microscope or macro photos (scratch test) | 3 areas per brush for dry and 3 for wet, plus 1 area not brushed and 1 cleaned by hand | photos before and after; brush, force, number of passes |
+| 25 | 68 | Friction of track rubbers on this glass | spare 590 W module on a tilting frame | inclinometer and rubber samples (slide test) | 5 per rubber, surface (dry, dusty, wet) and pressure (1800, 3600, 7200 Pa) | deg at which it starts to slide; rubber type, hardness and pressure |
+| 26 | 69 | Scratches from candidate brushes | spare 590 W module, marked test areas | brush samples, our own dust, microscope or macro photos (scratch test) | per brush, 3 areas for dry and 3 for wet at each of the 2 brush forces (12 areas), plus 1 area not brushed and 1 cleaned by hand | photos before and after; brush, force, number of passes |
 
 **Questions to the manufacturer or installer**
 
@@ -311,7 +311,7 @@ There is one item for every value that is NULL or unconfirmed. The number of rea
 - The design ranges (`decisions.md`, Q7).
 - Whether the rows are really level (assumption 2) and the block really flat (assumption 1).
 - What small moving loads the 2.0 mm glass can take. The datasheet gives only even pressure.
-- Friction and slip, which are the subject of entry 02.
+- Friction on our own glass (entry 02 and test 1).
 
 ## References
 

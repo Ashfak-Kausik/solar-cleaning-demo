@@ -18,8 +18,8 @@ from report import Report
 
 ROOT = Path(__file__).resolve().parents[2]
 ENTRY = ROOT / "notebook/entry_05_coverage_and_kinematics.md"
-LB, WB, LT, WT, BT, EB, ME, OMIN = 600, 2 * math.sqrt(2 * 50 * 5 - 25), 400, 50, 300, 100, 50, 50
-GX, GY, SPEED, G_ACC = 50.8, 20, 200, 9.81
+LB, WB, LT, BT, EB, ME, OMIN = 600, 2 * math.sqrt(2 * 50 * 5 - 25), 400, 300, 100, 50, 50
+GX, GY, BF, SPEED, G_ACC = 50.8, 20, 10, 200, 9.81
 
 
 def lanes(size, brush=LB, overlap=OMIN):
@@ -29,9 +29,9 @@ def lanes(size, brush=LB, overlap=OMIN):
     return [brush / 2 + i * (size - brush) / (n - 1) for i in range(n)]
 
 
-def covered(rects, W, L):
-    """Exact share of the four glass panes inside a union of rectangles (x0, x1, y0, y1)."""
-    panes = [(x, x + W, y, y + L) for x in (0, W + GX) for y in (0, L + GY)]
+def covered(rects, W, L, face=BF, gap=GY):
+    """Exact share of the visible glass of four modules inside a union of rectangles (x0, x1, y0, y1)."""
+    panes = [(x + face, x + W - face, y + face, y + L - face) for x in (0, W + GX) for y in (0, L + gap)]
     xs, ys = (np.unique([v for q in rects + panes for v in q[i:i + 2]]) for i in (0, 2))
     mx, my = (xs[1:] + xs[:-1]) / 2, (ys[1:] + ys[:-1]) / 2
     area = np.outer(np.diff(ys), np.diff(xs))
@@ -40,7 +40,7 @@ def covered(rects, W, L):
     return (area * (inside(rects) & glass)).sum() / area[glass].sum()
 
 
-def rolled_first(way, points):
+def rolled_first(way, points, WT):
     """Share of points where a track comes before the brush. way: list of (x, y, brush on) corners."""
     first_track, first_brush = np.full(len(points), np.inf), np.full(len(points), np.inf)
     clock = 0
@@ -69,16 +69,22 @@ def main():
     tilt = math.radians(float(site[42]["Value"]))
     sin, cos, tan = math.sin(tilt), math.cos(tilt), math.tan(tilt)
     T = S - ME - LT - EB
+    masses = [float(re.match(r"[\d.]+", catalogue[i]["Mass (kg)"])[0]) for i in (1, 2, 6)]
+    normals = [mass * G_ACC * cos for mass in masses]
+    areas = [x * (1 + 6 * 100 * tan / LT) / 3600 for x in normals]  # m2, limit L4, as in entry 03
+    widths = [a / 2 / (LT / 1000) * 1000 for a in areas]
+    r.claim("track widths of 31.6, 64.8 and 102.0 mm meet limit L4", [round(x, 1) for x in widths] == [31.6, 64.8, 102.0]
+            and "31.6, 64.8 and 102.0" in entry and "400 cm" not in entry)
     r.close("block width in mm", B, 2318.8, 1e-6)
     r.close("stroke in mm", T, 4026, 1e-6)
-    r.claim("the slope gap is still NULL in the site file", site[46]["Value"] == "NULL")
+    r.claim("slope gap and frame face are still NULL in the site file", site[46]["Value"] == "NULL" == site[19]["Value"])
 
     # --- Step 1: lanes, paths, times ------------------------------------------------
     wrong = []
     for row in table(entry, "lanes"):
         brush = float(row[0])
         n = len(lanes(B, brush))
-        snake, top = n * T + B - brush, (2 * n - 1) * T + B - brush
+        snake, top = n * T + 2 * (B - brush), (2 * n - 1) * T + 2 * (B - brush)
         cells = [n, (n * brush - B) / (n - 1), snake / 1000, snake / SPEED, top / 1000, top / SPEED]
         wrong += [(row[0], round(v, 2), c) for v, c in zip(cells, row[1:]) if not same(v, c)]
     r.claim("every value in the lane table is right", not wrong, str(wrong or ""))
@@ -109,10 +115,10 @@ def main():
             f"{len(gap)} plans, largest difference {100 * max(gap.values()):.2f}")
     n, m = len(lanes(B)), len(lanes(S))
     Tr = B - ME - LT - EB
-    snake, top = n * T + B - LB, (2 * n - 1) * T + B - LB
+    snake, top = n * T + 2 * (B - LB), (2 * n - 1) * T + 2 * (B - LB)  # lane changes and the lower-edge pass
     # top pass: back up, over to the start, turn, one or two passes
     extra = T + abs(x1 - (B - ME - LT / 2)) + abs(S - LB / 2 - (S - ME - LT / 2)) + Tr
-    paths = {"slope lanes, snake from the bottom": snake, "slope lanes, snake from the top": snake, "slope lanes, each from the top": top,
+    paths = {"slope lanes, snake from the bottom": snake + T, "slope lanes, snake from the top": snake, "slope lanes, each from the top": top,
              "slope lanes, each from the top, placed low": top + T, "row lanes, snake from the top": m * Tr + S - LB,
              "row lanes, each from the right": (2 * m - 1) * Tr + S - LB, "second brush at the uphill end": top,
              "side brushes during the lane change": top, "top pass, one heading": top + extra,
@@ -123,9 +129,30 @@ def main():
              "top pass, two headings", "side brushes during the lane change", "second brush at the uphill end"]
     wrong = []
     for name, row in zip(names, table(entry, "coverage")):
-        cells = [m if "row" in name else n, paths[name] / 1000, paths[name] / SPEED, 100 * float(grid[name]["coverage"])]
+        cells = [m if "row" in name else n, paths[name] / 1000, paths[name] / SPEED, 100 * exact[name]]
         wrong += [(name, v, c) for v, c in zip(cells, row[1:]) if not same(v, c.rstrip("%"))]
     r.claim("every value in the coverage table is right", not wrong and len(table(entry, "coverage")) == len(names), str(wrong or ""))
+    one = lambda face, gap=GY: 1 - (ME + LT + EB - half - face) / (2 * (L - 2 * face))
+    r.claim("coverage formula agrees with the rectangles for frame faces of 0, 10 and 20 mm", all(
+        abs(covered(slope, W, L, f) - one(f)) < 1e-9 for f in (0, 10, 20)) and [round(one(f), 3) for f in (0, 10, 20)] == [0.884, 0.885, 0.886])
+    r.claim("grid 88.6%, exact 88.5% and missed 11.5% are all stated", round(100 * float(grid["slope lanes, snake from the top"]["coverage"]), 1) == 88.6
+            and round(100 * one(BF), 1) == 88.5 and round(100 - 100 * one(BF), 1) == 11.5 and "88.6% on the grid, 88.5% exactly" in body)
+    wrong = []
+    for row in table(entry, "gap"):
+        y = float(re.match(r"\d+", row[0])[0])
+        t = 2 * L + y - ME - LT - EB
+        lane = [(x - LB / 2, x + LB / 2, -half, t + half) for x in lanes(B)]
+        long_way = (2 * n - 1) * t + 2 * (B - LB)
+        cells = [t, (n * t + 2 * (B - LB)) / 1000, long_way / 1000, long_way / SPEED, 100 * covered(lane, W, L, BF, y)]
+        wrong += [(row[0], v, c) for v, c in zip(cells, row[1:]) if not same(v, c.rstrip("%"))]
+    r.claim("every value for slope gaps of 0, 20 and 60 mm is right", not wrong and len(table(entry, "gap")) == 3, str(wrong or ""))
+    r.close("share of the width that gets two passes, in percent", 100 * (n - 1) * (n * LB - B) / (n - 1) / B, 29, 0.5)
+    wrong = []
+    for row in table(entry, "drop"):
+        k = int(row[0])
+        way = 2 * k * T + 2 * (B - LB) if k else 0
+        wrong += [(k, v, c) for v, c in zip((way / 1000, way / SPEED, (top + way) / SPEED), row[1:]) if not same(v, c)]
+    r.claim("every value in the droppings table is right", not wrong and len(table(entry, "drop")) == 4, str(wrong or ""))
     r.claim("limiting case: a brush wider than the block, with no margin, covers everything",
             math.isclose(covered([(B / 2 - 1500, B / 2 + 1500, 0, S)], W, L), 1))
     r.claim("limiting case: no brush covers nothing", covered([(0, 0, 0, 0)], W, L) == 0)
@@ -133,15 +160,20 @@ def main():
     # --- Step 2: lane direction ----------------------------------------------------------
     r.close("lanes along the row for a band of 43.6 mm", math.ceil(S / WB), 105, 0)
     mu = lambda along, across=0: 1.5 * math.hypot(sin + along, across) / cos
-    k = 0.5 / G_ACC
-    cells = [(mu(0), mu(0)), (mu(-0.1), mu(0, 0.1)), (mu(k), mu(0, k)), (mu(k - 0.1), mu(0, k + 0.1))]
+    cells = [(mu(0), mu(0)), (mu(-0.1), mu(0, 0.1))]
+    grip = 0.76 * cos / 1.5
+    sideways = math.sqrt(grip ** 2 - sin ** 2)
+    room = [[G_ACC * (grip - sin), G_ACC * sideways], [G_ACC * (grip - sin + 0.1), G_ACC * (sideways - 0.1)]]
+    wrong = [(c, row) for c, row in zip(room, table(entry, "accel")) if not (same(c[0], row[1]) and same(c[1], row[2]))]
+    r.claim("the room for starts and stops is right", not wrong and len(table(entry, "accel")) == 2, str(wrong or ""))
+    r.claim("0.76 is used only below its pressure of 4316 Pa", "measured at 4316 Pa, so valid for tracks at or below 3600 Pa" in body)
     wrong = [(row, c) for c, row in zip(cells, table(entry, "friction")) if not (same(c[0], row[1]) and same(c[1], row[2]))]
     r.claim("every value in the friction table is right", not wrong, str(wrong or ""))
-    r.claim("shared friction values stand in entry 02 too", all(v in entry02 for v in ("0.621", "0.459", "0.704", "0.642")))
+    r.claim("shared friction values stand in entry 02 too", all(v in entry02 for v in ("0.621", "0.459", "0.84", "2.64", "0.642")))
     crossing = lambda centres, a, b: [(sum((p + s * BT / 2 < a) != (q + s * BT / 2 < a) for p, q in zip(centres, centres[1:]))) for s in (-1, 1)]
     r.claim("each track crosses the other gap once in the lane changes", crossing(lanes(B), W, W + GX) == [1, 1] == crossing(lanes(S), L, L + GY))
     r.claim("no track stands in or beside a gap while it drives a lane", all(
-        not (c + s * BT / 2 - WT / 2 < b and c + s * BT / 2 + WT / 2 > a)
+        not (c + s * BT / 2 - max(widths) / 2 < b and c + s * BT / 2 + max(widths) / 2 > a)
         for cs, a, b in ((lanes(B), W, W + GX), (lanes(S), L, L + GY)) for c in cs for s in (-1, 1)))
     facts = "\n".join(" | ".join(x) for x in table(entry, "direction"))
     r.claim("lane, change and crossing counts are right", all(x in facts for x in (
@@ -172,28 +204,46 @@ def main():
 
     # sliding that random spots of glass feel in one turn on the spot
     rng = np.random.default_rng(5)
-    radius = math.hypot(LT / 2, BT / 2 + WT / 2)
-    p = rng.uniform(-radius, radius, (12000, 2))
-    felt, steps = np.zeros(len(p)), 700
-    for a in (np.arange(steps) + 0.5) / steps * math.pi / 2:
-        u, v = p[:, 0] * math.cos(a) + p[:, 1] * math.sin(a), p[:, 1] * math.cos(a) - p[:, 0] * math.sin(a)
-        off = np.abs(u) - BT / 2
-        felt += np.where((np.abs(off) < WT / 2) & (np.abs(v) < LT / 2), np.hypot(off, v), 0) * math.pi / 2 / steps
-    spot = felt[felt > 0]
-    r.close("mean sliding of the touched glass, in mm", spot.mean(), 39, 1)
-    r.close("sliding at the worst spot, in mm", spot.max(), 106, 1.5)
-    r.close("total sliding of glass against that of narrow tracks", felt.sum() / len(p) * (2 * radius) ** 2 / (2 * LT * WT * math.pi / 2 * LT / 4), 1.02, 0.03)
+
+    def turn_on_glass(length, width, count=12000, steps=700):
+        radius = math.hypot(length / 2, BT / 2 + width / 2)
+        p = rng.uniform(-radius, radius, (count, 2))
+        felt = np.zeros(count)
+        for a in (np.arange(steps) + 0.5) / steps * math.pi / 2:
+            u, v = p[:, 0] * math.cos(a) + p[:, 1] * math.sin(a), p[:, 1] * math.cos(a) - p[:, 0] * math.sin(a)
+            off = np.abs(u) - BT / 2
+            felt += np.where((np.abs(off) < width / 2) & (np.abs(v) < length / 2), np.hypot(off, v), 0) * math.pi / 2 / steps
+        narrow = 2 * length * width * math.pi / 2 * length / 4  # total sliding of narrow tracks
+        return felt[felt > 0].mean(), felt.max(), felt.sum() / count * (2 * radius) ** 2 / narrow
+
     one_pass = G_ACC * WB / 1000 * 1.88 / 0.2
     r.close("one gentle brush pass, in Pa m", one_pass, 4.0, 0.05)
-    masses = [float(re.match(r"[\d.]+", catalogue[i]["Mass (kg)"])[0]) for i in (1, 2, 6)]
-    wrong = []
-    for mass, row in zip(masses, table(entry, "turn")):
-        normal = mass * G_ACC * cos
-        pressure = normal / (2 * LT * WT * 1e-6)
+    near = lambda v, shown, share: abs(v - float(shown)) <= max(0.5, share * v)  # random points, so allow a few percent
+    wrong, spots, extra_width = [], [], []
+    for mass, normal, area, width, row in zip(masses, normals, areas, widths, table(entry, "turn")):
         moment = 0.76 * normal * LT / 1000 / 4
-        cells = [mass, pressure, moment, moment / (BT / 1000), pressure * 0.03876 / one_pass, pressure * 0.10565 / one_pass]
-        wrong += [(mass, round(v, 2), c) for v, c in zip(cells, row) if not same(v, c)]
-    r.claim("every value in the turning table is right", not wrong, str(wrong or ""))
+        mean_spot, worst_spot, share = turn_on_glass(LT, width)
+        spots.append((mean_spot, worst_spot))
+        extra_width.append(share)
+        wrong += [(mass, round(v, 2), c) for v, c in zip((mass, width, moment, moment / (BT / 1000)), row) if not same(v, c)]
+        shown = row[4].split(" and ") + row[5:]
+        values = (mean_spot, worst_spot, normal / area * mean_spot / 1000 / one_pass, normal / area * worst_spot / 1000 / one_pass)
+        wrong += [(mass, round(v, 2), c) for v, c in zip(values, shown) if not near(v, c, 0.03)]
+    r.claim("every value in the turning table is right", not wrong and len(table(entry, "turn")) == 3, str(wrong or ""))
+    r.claim("track width adds less than 6 percent of sliding", 0.97 < min(extra_width) and max(extra_width) < 1.06,
+            str([round(x, 3) for x in extra_width]))
+    wrong = []
+    for mass, normal, row in zip(masses, normals, table(entry, "length")):
+        k = normal / (2 * 0.05 * 3600)
+        length = 1000 * (k + math.sqrt(k * k + 4 * k * 0.6 * tan)) / 2
+        area = 2 * length * 50 / 100
+        strip = ME + length + EB - half
+        values = [mass, area, normal / area * 1e4, math.pi * length / 8, strip, 100 * (1 - (strip - BF) / (2 * (L - 2 * BF)))]
+        shown = [row[0], row[2], row[3], row[4], row[6], row[7].rstrip("%")]
+        wrong += [(mass, round(v, 2), c) for v, c in zip(values, shown) if not same(v, c)]
+        wear = normal / area * 1e4 * turn_on_glass(length, 50)[0] / 1000 / one_pass
+        wrong += [(mass, wear, row[5])] if not near(wear, row[5], 0.03) or row[1] != f"{length:.0f} x 50" else []
+    r.claim("every value for longer, narrower tracks is right", not wrong and len(table(entry, "length")) == 3, str(wrong or ""))
     r.claim("turning moment: integral of the friction over both tracks", sp.simplify(
         2 * sp.integrate(mt * s / l, (s, 0, l / 2)) - mt * l / 4) == 0)
     pitch = lanes(B)[1] - lanes(B)[0]
@@ -208,15 +258,18 @@ def main():
 
     # --- Step 4: edges ---------------------------------------------------------------------------
     r.close("strip at the upper edge, in mm", ME + LT + EB - half, 528.2, 0.05)
-    r.close("its share of the glass, in percent", 100 * (ME + LT + EB - half) / (2 * L), 11.6, 0.05)
-    overhang = (LB - BT - WT) / 2
-    r.claim("side overhang 125 mm is more than the margin", overhang == 125 and max(0, ME - overhang) == 0)
+    r.close("its share of the glass, in percent", 100 * (ME + LT + EB - half - BF) / (2 * (L - 2 * BF)), 11.5, 0.05)
+    overhang = [(LB - BT - w) / 2 for w in widths]
+    r.claim("side overhangs of 134, 118 and 99 mm are more than the margin", [round(x) for x in overhang] == [134, 118, 99] and min(overhang) > ME)
     r.claim("limiting case: a track of zero length still leaves margin and offset", ME + 0 + EB - half > 0)
     reach = {x[0]: x for x in table(entry, "reach")}
-    want = [exact["slope lanes, each from the top"], exact["top pass, one heading"], 1, 1, 1, covered(second(430), W, L)]
-    wrong = [(row[0], v) for v, row in zip(want, reach.values()) if abs(100 * v - float(row[1].rstrip("%"))) > 0.1]
+    want = [exact["slope lanes, each from the top"], exact["top pass, one heading"], 1, 1, 1, covered(second(430), W, L),
+            covered(second(430) + [(0, 215, T, S), (B - 215, B, T, S)], W, L)]
+    wrong = [(row[0], v) for v, row in zip(want, reach.values()) if not same(100 * v, row[1].rstrip("%"))]
     r.claim("coverage of every way to reach the upper edge is right", not wrong, str(wrong or ""))
-    wrong = [row[0] for v, row in zip(want, reach.values()) if ("**yes**" in row[2]) != (v > 0.9999)]
+    wrong = [row[0] for v, row in zip(want, reach.values()) if row[2].strip("*").startswith("yes") != (v > 0.9999)]
+    r.claim("the full-length second brush is rejected and the short one stays an option (Q13)",
+            "**rejected** (Q10 and Q13)" in body and "Q13 keeps it as an option" in body)
     r.claim("'full coverage: yes' stands exactly where the exact coverage is 100%", not wrong, str(wrong or ""))
     r.close("corner missed by a second brush of 430 mm", lanes(B)[0] - 215, 85, 0.5)
     r.claim("extra path of the top passes", [round(x / 1000, 1) for x in (extra, extra + B - 600)] == [5.9, 7.6]
@@ -234,6 +287,8 @@ def main():
                 way.append((x, y, False))
             y = low if y == high else high
             way.append((x, y, True))
+        if y == high:
+            way.append((x, low, False))
         return way
 
     from_top = [(xs[0], high, False)]
@@ -242,31 +297,36 @@ def main():
     ways = {"slope lanes, snake from the bottom": snake_way(low), "slope lanes, snake from the top": snake_way(high),
             "slope lanes, each from the top": from_top, "slope lanes, each from the top, placed low": [(xs[0], low, False)] + from_top}
     points = rng.uniform((0, 0), (B, S), (12000, 2))
-    points = points[((points[:, 0] < W) | (points[:, 0] > W + GX)) & ((points[:, 1] < L) | (points[:, 1] > L + GY))]
+    glass = [np.any([(points[:, i] > a + BF) & (points[:, i] < a + size - BF) for a in (0, size + gap)], axis=0)
+             for i, size, gap in ((0, W, GX), (1, L, GY))]
+    points = points[glass[0] & glass[1]]
     worst = 0
     wrong = []
     for (name, way), row in zip(ways.items(), table(entry, "order")):
-        share = float(grid[name]["rolled_before_brushing"])
-        worst = max(worst, abs(rolled_first(way, points) - share))
-        cells = [paths[name] / 1000, paths[name] / SPEED, 100 * share]
+        shares = [float(grid[name][f"rolled_before_brushing_{mass:g}kg"]) for mass in masses]
+        worst = max(worst, *(abs(rolled_first(way, points, w) - s) for w, s in zip(widths, shares)))
+        cells = [paths[name] / 1000, paths[name] / SPEED, *(100 * s for s in shares)]
         wrong += [(name, v, c) for v, c in zip(cells, row[1:]) if not same(v, c.rstrip("%"))]
     r.claim("every value in the lane order table is right", not wrong, str(wrong or ""))
     r.claim("random points give the same shares within 1.2 percentage points", worst < 0.012, f"largest difference {100 * worst:.1f}")
-    r.close("extra driving when each lane starts at the top, in percent", 100 * (top / snake - 1), 74, 0.5)
+    r.close("extra driving when each lane starts at the top, in percent", 100 * (top / snake - 1), 68, 0.5)
     r.close("height of the upper edge above the lower edge, in m", S * sin / 1000, 1.75, 0.005)
     r.claim("edge heights are NULL in the site file", site[47]["Value"] == site[48]["Value"] == "NULL")
 
     # --- Step 6: stopping -----------------------------------------------------------------------------
+    limit = lambda u: G_ACC * (u * cos / 1.5 - sin)
     wrong = []
     for row in table(entry, "stop"):
-        v = float(row[0])
-        react, brake = 100 * v, 1000 * v * v / (2 * 0.5)
-        wrong += [(v, x, c) for x, c in zip((react, brake, react + brake, react + brake + ME), row[1:]) if not same(x, c)]
-    r.claim("every value in the stopping table is right", not wrong, str(wrong or ""))
-    limit = lambda u: G_ACC * (u * cos / 1.5 - sin)
+        a, v = limit(float(row[0])), float(row[2])
+        react, brake = 100 * v, 1000 * v * v / (2 * a)
+        wrong += [(row[0], v, x, c) for x, c in zip((a, react, brake, react + brake, react + brake + ME), [row[1], *row[3:]]) if not same(x, c)]
+    r.claim("every value in the stopping table is right", not wrong and len(table(entry, "stop")) == 9, str(wrong or ""))
     r.close("highest braking at friction 0.76, in m/s2", limit(0.76), 0.84, 0.005)
     r.close("highest braking at friction 0.621, in m/s2", limit(0.621), 0, 0.005)
-    r.claim("lower edge: 160 mm ahead of the tracks, 60 mm past the brush", 60 + EB == 160 and "160 mm ahead of the tracks" in body)
+    r.claim("no fixed braking value is left", "0.5 m/s" not in body)
+    stop = 1000 * (0.2 * 0.1 + 0.2 ** 2 / 2 / limit(0.76))
+    r.claim("lower edge: 144 mm ahead of the tracks, 44 mm past the brush", round(stop) == 44 and round(stop + EB) == 144
+            and "144 mm ahead of the tracks" in body and "44 mm beyond the middle" in body)
 
     # --- Figures ----------------------------------------------------------------------------------------
     with open(ROOT / "data/processed/entry_05_plot_data.csv", encoding="utf-8", newline="") as f:
@@ -285,18 +345,23 @@ def main():
     r.claim("all three figures exist", len(images) == 3 and all((ENTRY.parent / i).is_file() for i in images))
 
     # --- Decision and writing rules -----------------------------------------------------------------------
-    q11 = decisions.split("### Q11.")[1]
+    q11 = decisions.split("### Q11.")[1].split("### Q12.")[0]
+    q14 = decisions.split("### Q14.")[1].split("### Q15.")[0]
     r.claim("Q11 is proposed and leaves the open choices open", "Status: **proposed**" in q11 and "not decided here" in q11
-            and all(x in q11 for x in ("109 s against 190 s", "12.7% to 16.3%", "8.2%", "74%", "88.5%")))
+            and all(x in q11 for x in ("118 s against 198 s", "10.7% to 27.0%", "8.1% to 8.9%", "68% more", "88.5%", "**lower edge**")))
+    low_mean, high_mean, low_worst, high_worst = (int(row[i]) for i, row in ((5, table(entry, "turn")[0]), (5, table(entry, "turn")[2]),
+                                                                            (6, table(entry, "turn")[0]), (6, table(entry, "turn")[2])))
+    r.claim("Q14 quotes the wear per turn of this entry", f"{low_mean} to {high_mean} gentle brush passes" in q14 and f"{low_worst} to {high_worst} at the worst" in q14)
     plan = (ROOT / "docs/test_plan.md").read_text(encoding="utf-8")
     part_d = plan.split("### Part D: a loaded track piece")[1].split("## Test 4:")[0]
     link = "../docs/test_plan.md#part-d-a-loaded-track-piece"
     r.claim("entry 05 and Q11 link to test 3, part D", link in entry and link in q11 and "## Test 3:" in plan.split("### Part D: a loaded")[0])
-    highest = [mass * G_ACC * cos / (2 * LT * WT * 1e-6) * (1 + 6 * 100 * tan / LT) for mass in (masses[0], masses[2])]
-    r.claim("part D uses the highest track pressures of entry 03", all(f"{p:.0f} Pa" in part_d for p in highest), str([round(p) for p in highest]))
-    r.claim("part D: loads for a piece of 100 x 50 mm", all(f"**{p * 0.005 / G_ACC:.2f} kg**" in part_d for p in highest))
+    r.claim("part D uses limit L4 and twice that", "**3600 Pa and 7200 Pa**" in part_d)
+    r.claim("part D: loads for a piece of 100 x 50 mm", all(f"**{q * 0.005 / G_ACC:.2f} kg**" in part_d for q in (3600, 7200)))
     r.claim("part D: 12 rolled areas and 36 drag marks", 2 * 2 * 3 == 12 and 2 * 3 * 2 * 3 == 36 and "= 12 rolled areas" in part_d and "= 36 drag marks" in part_d)
-    r.claim("part D drags at least as far as one turn slides", 40 >= spot.mean() and 110 >= spot.max() and "39 mm" in part_d and "106 mm" in part_d)
+    r.claim("part D drags at least as far as the mean slide of a turn, and quotes this entry", 110 >= max(x[0] for x in spots)
+            and "by 28 to 63 mm on average, and by 66 to 148 mm" in part_d)
+    r.claim("the wear test runs to 4600 passes", "**4600 passes**" in plan and "4600 passes" in body and 2 * 25 * 365.25 / 4 < 4600)
     r.claim("friction values match the catalogue", "0.76" in str(catalogue[16]) and "0.5275" in str(catalogue[15]))
     r.claim("no em or en dashes in the entry and in Q11", not re.search("[\u2012-\u2015\u2212]", entry + q11))
     r.claim("formulas avoid the thin space that GitHub shows as a comma", "\\," not in entry)

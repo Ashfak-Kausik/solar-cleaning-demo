@@ -10,7 +10,7 @@ Status: checked. Date: 2026-12-24. Check script: `checks/check_05_coverage_and_k
 
 "Full coverage" is one of our Phase 1 requirements. Entries 02 to 04 gave us rules that make it harder: the tracks must not skid (limit L1), the bristles sweep down the slope (Q9), and the brush sits at the downhill end while the robot reverses instead of turning (Q10). So we ask: **how does a tracked robot cover every spot of the block, change lanes without skidding on the glass, and reach all four edges, under Q9 and Q10?**
 
-The short answer: two tracks and one brush cannot do it. With our example sizes, Q10 leaves a strip of about 0.53 m unbrushed along the upper edge, so coverage stops at 88%. Two tracks also cannot change lanes without sliding. We need one extra way to move sideways and one extra way to reach the upper edge. We compare the options here and do not choose.
+The short answer: two tracks and one brush cannot do it. With our example sizes, Q10 leaves a strip of about 0.53 m unbrushed along the upper edge, so coverage stops at 88.5% of the glass. Two tracks also cannot change lanes without sliding. We need one extra way to move sideways and one extra way to reach the upper edge. We compare the options here and do not choose.
 
 ## Modelling assumptions made in this entry
 
@@ -18,9 +18,10 @@ The short answer: two tracks and one brush cannot do it. With our example sizes,
 2. **A spot counts as brushed when the brush has touched it once.** Whether one pass is enough is a question for tests 3 and 4.
 3. **The robot follows its path exactly.** Real position errors need more overlap.
 4. **Lane changes are pure sideways moves.** Step 3 asks which mechanisms can do that.
-5. **The brush is lifted or stopped when it is not cleaning,** which includes the drive back to the top.
-6. **Contact pressure is even under both tracks,** except where we say otherwise.
-7. **Times include driving only.** Lane change mechanisms, water, droppings and stops add to them.
+5. **The brush is lifted off the glass whenever it is not cleaning** (Q12, proposed). This includes the drive back to the top, lane changes at the top, and waiting.
+6. **Contact pressure is even under both tracks,** except where we say otherwise. The track area follows the robot mass, so that the highest pressure is 3600 Pa (limit L4 and Q15).
+7. **Times include driving only,** with the last pass along the lower edge. Lane change mechanisms, starts and stops add to them. Step 1 gives droppings their own time term.
+8. **Coverage counts glass, not frame** (Q17, proposed). The frame face width is NULL, so we keep it as a symbol and use 10 mm as an example.
 
 The example sizes below are parameters, not choices. All are **assumed, to be decided or measured**.
 
@@ -29,7 +30,7 @@ The example sizes below are parameters, not choices. All are **assumed, to be de
 | $l_b$ | brush length, across the lane | mm | 600 (entry 03) |
 | $w_b$ | contact width of the brush, along the lane | mm | 43.6 (entry 03) |
 | $l_t$ | track contact length | mm | 400 (entry 02) |
-| $w_t$ | track width | mm | 50 (entry 03) |
+| $w_t$ | track width | mm | 31.6, 64.8 and 102.0 for 6.2, 12.7 and 20 kg (entry 03) |
 | $b_t$ | track gauge, between the middles of the tracks | mm | 300 (entry 02) |
 | $e_b$ | brush offset, from the track end to the middle of the brush contact | mm | 100, assumed |
 | $m_e$ | margin that the tracks keep from every edge | mm | 50, assumed |
@@ -38,7 +39,8 @@ The example sizes below are parameters, not choices. All are **assumed, to be de
 | $B$ | block width | mm | 2318.8 (entry 01) |
 | $S$ | block slope length | mm | 4556 + $g_y$ (entry 01); 4576 here |
 | $g_x$ | row gap | mm | 50.8 (site file row 45, approximate) |
-| $g_y$ | slope gap | mm | NULL (site file row 46); 20 assumed here |
+| $g_y$ | slope gap | mm | NULL (site file row 46); 20 assumed here, and 0 and 60 compared in Step 1 |
+| $b_f$ | frame face width, seen from the front | mm | NULL (site file row 19); 10 assumed here |
 
 One warning on names: in this notebook $w_b$ is the narrow contact width of the brush. The width that a lane cleans is the brush length $l_b$.
 
@@ -48,7 +50,7 @@ One warning on names: in this notebook $w_b$ is the narrow contact width of the 
 
 - The *tool footprint* is the area that the tool touches at one moment. Ours is $l_b$ by $w_b$.
 - *Lane overlap* is the width that two neighbouring lanes share.
-- The *coverage ratio* is the brushed glass area divided by the whole glass area.
+- The *coverage ratio* is the brushed glass area divided by the whole glass area. Glass means the part that we see between the frames.
 
 The number of lanes, the overlap that results when we spread them evenly, and the path are:
 
@@ -56,51 +58,106 @@ $$N_l = \left\lceil \frac{B - o_{min}}{l_b - o_{min}} \right\rceil$$
 
 $$o = \frac{N_l l_b - B}{N_l - 1}$$
 
-$$T = S - m_e - l_t - e_b$$
+$$l_s = S - m_e - l_t - e_b$$
 
-$$P_{snake} = N_l T + (B - l_b)$$
+$$P_{snake} = N_l l_s + 2 (B - l_b)$$
 
-$$P_{top} = (2 N_l - 1) T + (B - l_b)$$
+$$P_{top} = (2 N_l - 1) l_s + 2 (B - l_b)$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
 | $N_l$ | number of lanes, rounded up; 1 if $l_b \ge B$ | none | calculated |
 | $o$ | lane overlap, for 2 lanes or more | mm | calculated |
-| $T$ | length of one stroke | mm | 4026 |
-| $P_{snake}$ | path when every stroke brushes, up and down in turn | mm | calculated |
+| $l_s$ | length of one stroke | mm | 4026 |
+| $P_{snake}$ | path when every stroke brushes, up and down in turn, and the last one ends at the bottom | mm | calculated |
 | $P_{top}$ | path when every lane is brushed from the top down | mm | calculated |
 | others | as above | | |
 
-The time is the path divided by $v_r$. The stroke is shorter than the block because the tracks stop $m_e$ below the upper edge, and the brush hangs $e_b$ below the tracks.
+The time is the path divided by $v_r$. The stroke is shorter than the block because the tracks stop $m_e$ below the upper edge, and the brush hangs $e_b$ below the tracks. The term $B - l_b$ appears twice: once for all lane changes together, and once for the pass along the lower edge, which Q9 asks for at the end (1.7 m, 9 s).
 
 <!-- lanes start -->
 | Brush length (mm) | Lanes | Overlap (mm) | Path, snake (m) | Time, snake (s) | Path, from the top (m) | Time, from the top (s) |
 |---|---|---|---|---|---|---|
-| 400 | 7 | 80.2 | 30.1 | 151 | 54.3 | 271 |
-| 600 | 5 | 170.3 | 21.8 | 109 | 38.0 | 190 |
-| 800 | 4 | 293.7 | 17.6 | 88 | 29.7 | 149 |
-| 1185 | 2 | 51.2 | 9.2 | 46 | 13.2 | 66 |
+| 400 | 7 | 80.2 | 32.0 | 160 | 56.2 | 281 |
+| 600 | 5 | 170.3 | 23.6 | 118 | 39.7 | 198 |
+| 800 | 4 | 293.7 | 19.1 | 96 | 31.2 | 156 |
+| 1185 | 2 | 51.2 | 10.3 | 52 | 14.3 | 72 |
 <!-- lanes end -->
 
 A lane count can only be a whole number, so a small change of the brush can save a whole lane. With no required overlap, 600 mm needs 4 lanes with 27 mm of real overlap. That leaves little room for steering errors.
 
-**Coverage comes from a simulation, not from these formulas.** We lay a grid of 5 mm cells over the block, move the robot in 5 mm steps, and mark every cell under the brush. Cells in the gaps do not count. The check script works out the same area again, exactly, from rectangles.
+**Coverage comes from a simulation, not from these formulas.** We lay a grid of 5 mm cells over the block, move the robot in 5 mm steps, and mark every cell under the brush. Cells in the gaps and on the frame faces do not count. The check script works out the same area again, exactly, from rectangles.
+
+**Grid or exact?** The two differ by less than 0.1 percentage points, because a grid cell can lie across an edge (88.6% on the grid, 88.5% exactly, for the first plan below). The tables give the **exact** values. The covered and the missed share then add up to 100%.
 
 ![Coverage maps of the main options](figures/entry_05_coverage_maps.png)
 
 <!-- coverage start -->
-| Plan (brush 600 mm) | Lanes | Path (m) | Time (s) | Coverage |
+| Plan (brush 600 mm) | Lanes | Path (m) | Time (s) | Coverage of the glass |
 |---|---|---|---|---|
-| Lanes up and down, snake | 5 | 21.8 | 109 | 88.5% |
-| Lanes up and down, each from the top | 5 | 38.0 | 190 | 88.5% |
-| Lanes along the row, snake | 9 | 19.9 | 99 | 76.7% |
-| Up and down, plus a top pass in one heading | 5 | 43.8 | 219 | 97.3% |
-| Up and down, plus a top pass in two headings | 5 | 45.6 | 228 | 100.0% |
-| Up and down, plus side brushes | 5 | 38.0 | 190 | 100.0% |
-| Up and down, plus a second brush at the uphill end | 5 | 38.0 | 190 | 100.0% |
+| Lanes up and down, snake | 5 | 23.6 | 118 | 88.5% |
+| Lanes up and down, each from the top | 5 | 39.7 | 198 | 88.5% |
+| Lanes along the row, snake (no lower-edge pass) | 9 | 19.9 | 99 | 76.7% |
+| Up and down, plus a top pass in one heading | 5 | 45.6 | 228 | 97.3% |
+| Up and down, plus a top pass in two headings | 5 | 47.3 | 236 | 100.0% |
+| Up and down, plus side brushes | 5 | 39.7 | 198 | 100.0% |
+| Up and down, plus a full-length second brush at the uphill end (rejected, Q13) | 5 | 39.7 | 198 | 100.0% |
 <!-- coverage end -->
 
-Our demo reached 100% because it turned the cleaner around at the edges. That skids, and Q10 now rules it out.
+An earlier version of our demo reached 100% because it turned the cleaner around at the edges. That skids, and Q14 now rules it out.
+
+**The frame face hardly changes the result.** For lanes up and down the slope, the covered share of the glass is
+
+$$C = 1 - \frac{u_{top} - b_f}{2 (L - 2 b_f)}$$
+
+| Symbol | Meaning | Unit | Value or source |
+|---|---|---|---|
+| $C$ | coverage ratio over the glass | none | 0.884, 0.885 and 0.886 for $b_f$ = 0, 10 and 20 mm |
+| $u_{top}$ | unbrushed strip at the upper edge, measured from the module edge | mm | 528.2 (Step 4) |
+| $L$ | module length | mm | 2278 (site file row 7) |
+| others | as above | | |
+
+The module width and the slope gap have dropped out. So coverage does not depend on the slope gap, but path and time do, a little:
+
+<!-- gap start -->
+| Slope gap $g_y$ (mm) | Stroke (mm) | Path, snake (m) | Path, from the top (m) | Time, from the top (s) | Coverage |
+|---|---|---|---|---|---|
+| 0 | 4006 | 23.5 | 39.5 | 197 | 88.5% |
+| 20, assumed | 4026 | 23.6 | 39.7 | 198 | 88.5% |
+| 60 | 4066 | 23.8 | 40.0 | 200 | 88.5% |
+<!-- gap end -->
+
+### How often does each spot get brushed?
+
+With 5 lanes, the four overlap strips of 170.3 mm together make up 29% of the block width. They get **two passes per cleaning**, the rest gets one. The pass along the lower edge adds one more on the last 43.6 mm. The wear budget of entry 03 and the end count of test 3 (4600 passes) use the two passes (Q17). The tracks also roll twice over their own strips in every cleaning, once down and once back up.
+
+### The extra time for droppings
+
+Entry 04 wets each dropping, lets it soak while the robot cleans other lanes, and then comes back. The return is not free:
+
+$$t_{drop} = \frac{2 N_{ret} l_s + 2 (B - l_b)}{v_r} + N_d t_b + t_w$$
+
+| Symbol | Meaning | Unit | Value or source |
+|---|---|---|---|
+| $t_{drop}$ | extra time for droppings, upper bound for one try | s | calculated |
+| $N_{ret}$ | number of lanes to which the robot returns | none | 0 to $N_l$ |
+| $N_d$ | number of droppings | none | parameter |
+| $t_b$ | time the brush turns on one dropping | s | NULL (test 4) |
+| $t_w$ | time the robot still has to wait until the last dropping is soft | s | at most the soak time, NULL (test 4) |
+| others | as above | | |
+
+The bound assumes that the robot drives the whole stroke up and down in each of these lanes, and across the block and back. The return comes **before** the lower-edge pass, because it sends dirt down the slope again.
+
+<!-- drop start -->
+| Lanes with droppings | Extra path (m) | Extra driving time (s) | Whole plan, from the top (s) |
+|---|---|---|---|
+| 0 | 0 | 0 | 198 |
+| 1 | 11.5 | 57 | 256 |
+| 3 | 27.6 | 138 | 336 |
+| 5 | 43.7 | 218 | 417 |
+<!-- drop end -->
+
+So droppings in every lane can double the driving time. The waiting time $t_w$ comes on top. All lanes together take about 3 minutes, so a soak of 5 minutes or more cannot be hidden completely behind the cleaning.
 
 ## Step 2: Lanes up and down, or along the row?
 
@@ -111,23 +168,32 @@ So lanes along the row need a robot that points along the row, with the brush at
 The required static friction coefficient comes from entry 02, with $n$ = 1.5 at 22.5 deg. "Brush 0.1 $G$" means a brush reaction of a tenth of the robot weight, which pushes up the slope in the first column and along the row in the second.
 
 <!-- friction start -->
-| Case | Lanes up and down | Lanes along the row |
+| Friction coefficient needed | Lanes up and down | Lanes along the row |
 |---|---|---|
-| Steady, brush stopped | 0.621 | 0.621 |
+| Steady, brush lifted | 0.621 | 0.621 |
 | Steady, brush 0.1 $G$ | 0.459 | 0.642 |
-| Speeding up at 0.5 m/s², brush stopped | 0.704 | 0.627 |
-| Speeding up at 0.5 m/s², brush 0.1 $G$ | 0.542 | 0.668 |
 <!-- friction end -->
 
-"Speeding up" means uphill in the first column. Braking on the way down gives the same value. For comparison, the wet friction values that we have are 0.76 (#16) and 0.5275 (#15).
+The other side of the same question is how hard the robot may start and stop. We do not assume a value. The measured friction sets the limit (Q16, proposed; entry 02, Step 2). For 0.76, the best wet value we have (#16, measured at 4316 Pa, so valid for tracks at or below 3600 Pa):
+
+<!-- accel start -->
+| Highest acceleration or braking at $\mu_s$ = 0.76 (m/s²) | Lanes up and down | Lanes along the row |
+|---|---|---|
+| Brush lifted | 0.84 | 2.64 |
+| Brush running, 0.1 $G$ | 1.82 | 1.66 |
+<!-- accel end -->
+
+In the first column this is for speeding up while driving up, and braking while driving down.
 
 <!-- direction start -->
 | Question | Lanes up and down the slope | Lanes along the row |
 |---|---|---|
-| Highest friction needed | 0.704, brush stopped | 0.668, brush running |
+| Highest friction needed at steady speed | 0.621, brush lifted | 0.642, brush running |
+| Least room for starts and stops, at 0.76 | 0.84 m/s², brush lifted | 1.66 m/s², brush running |
 | Does the brush help grip? | yes, it pushes up the slope | no, it pushes along the row |
 | Lanes and lane changes | 5 lanes, 4 changes | 9 lanes, 8 changes |
 | Crossings of the slope gap, driving | 5 (snake) or 9 (from the top) | 0 |
+| Last pass along the lower edge (Q9) | yes, 1.7 m and 9 s | no, the dirt is swept along the row |
 | Crossings of the row gap, driving | 0 | 9 (snake) or 17 (from one side) |
 | Gap crossed during lane changes | row gap, once per track | slope gap, once per track |
 | Where the dirt goes | down the slope, with gravity and water, to the lower edge | sideways to one end; water still runs down over glass that is already clean or not yet cleaned |
@@ -136,7 +202,7 @@ The required static friction coefficient comes from entry 02, with $n$ = 1.5 at 
 | Fits Q9 and Q10 | yes | no, both would need a new version |
 <!-- direction end -->
 
-**The trade-off:** lanes up and down use gravity and give the brush force a useful direction, but need more friction whenever the robot speeds up or brakes. They cross the narrow slope gap often, and the 50.8 mm row gap only while moving sideways. Lanes along the row need a little less friction at worst, but cross the wide row gap on every lane, need more lane changes, and lose the good sweeping direction. On a long row, their unbrushed strip appears only once per row, so the balance could change for a longer target than our block. We keep both open.
+**The trade-off:** lanes up and down use gravity and give the brush force a useful direction, but leave less room for starting uphill and braking downhill. They cross the narrow slope gap often, and the 50.8 mm row gap only while moving sideways. Lanes along the row leave more room for starts and stops, but cross the wide row gap on every lane, need more lane changes, and lose the good sweeping direction. On a long row, their unbrushed strip appears only once per row, so the balance could change for a longer target than our block. We keep both open.
 
 ## Step 3: Changing lanes
 
@@ -144,11 +210,11 @@ The required static friction coefficient comes from entry 02, with $n$ = 1.5 at 
 
 A *non-holonomic* robot cannot move in every direction at once. A tracked robot can drive forwards and turn, but it cannot move sideways. A *holonomic* robot can also move sideways. *Skid-steer kinematics* describes how two tracks steer: one runs faster than the other, and nothing swivels.
 
-At every moment, a turning robot rotates about one point on the ground, the *instantaneous centre of rotation* (ICR) [R3, R4]. A piece of track that touches the glass at a distance $s$ in front of or behind the ICR moves sideways. A track can roll along its length but not across it, so this sideways motion is sliding. It is called *lateral slip*:
+At every moment, a turning robot rotates about one point on the ground, the *instantaneous centre of rotation* (ICR) [R3, R4]. A piece of track that touches the glass at a distance $\xi$ in front of or behind the ICR moves sideways. A track can roll along its length but not across it, so this sideways motion is sliding. It is called *lateral slip*:
 
-$$v_{lat} = \omega |s|$$
+$$v_{lat} = \omega |\xi|$$
 
-$$d_{mean} = \frac{\phi}{l_t} \int_{-l_t/2}^{l_t/2} |s| ds = \frac{\phi l_t}{4}$$
+$$d_{mean} = \frac{\phi}{l_t} \int_{-l_t/2}^{l_t/2} |\xi| d\xi = \frac{\phi l_t}{4}$$
 
 $$d_{max} = \frac{\phi l_t}{2}$$
 
@@ -156,7 +222,7 @@ $$d_{max} = \frac{\phi l_t}{2}$$
 |---|---|---|---|
 | $v_{lat}$ | sideways sliding speed | m/s | calculated |
 | $\omega$ | turning rate of the robot | rad/s | parameter |
-| $s$ | distance along the track from the ICR | m | $-l_t/2$ to $l_t/2$ |
+| $\xi$ | distance along the track from the ICR | m | $-l_t/2$ to $l_t/2$ |
 | $\phi$ | angle turned | rad | $\pi/2$ for 90 deg |
 | $d_{mean}$ | sliding distance, mean over the track contact | mm | calculated |
 | $d_{max}$ | sliding distance at the track ends | mm | calculated |
@@ -165,29 +231,29 @@ Only a track of zero length turns without sliding. **The result holds for any tu
 
 **The gauge drops out while the tracks are driven correctly,** because the belt speed cancels the motion along each track. If the tracks are locked, or a person twists the robot by hand on the glass, it comes back:
 
-$$d_{lock} = \frac{\phi}{l_t} \int_{-l_t/2}^{l_t/2} \sqrt{s^2 + \left(\frac{b_t}{2}\right)^2} ds$$
+$$d_{lock} = \frac{\phi}{l_t} \int_{-l_t/2}^{l_t/2} \sqrt{\xi^2 + \left(\frac{b_t}{2}\right)^2} d\xi$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
 | $d_{lock}$ | mean sliding distance with locked tracks | mm | calculated |
 | others | as above | | |
 
-With a gauge of 300 mm this is **293 mm**, almost double. With zero gauge it falls back to $d_{mean}$. These formulas treat the tracks as narrow. The track width adds about 2%.
+With a gauge of 300 mm this is **293 mm**, almost double. With zero gauge it falls back to $d_{mean}$. These formulas treat the tracks as narrow. Track widths of 32 to 102 mm add less than 6%.
 
 ![Sliding distance per 90 deg turn](figures/entry_05_sliding_per_turn.png)
 
 **On our slope it is worse.** When the tracks lie across the slope, sideways friction must also hold the robot up. This moves the ICR away from the middle of the tracks. With even pressure, the balance of sideways forces gives
 
-$$s_0 = \frac{l_t}{2} \frac{\tan\theta}{\mu_t}$$
+$$\xi_0 = \frac{l_t}{2} \frac{\tan\theta}{\mu_t}$$
 
 $$d_{slope} = \frac{\phi l_t}{4} \left(1 + \frac{\tan^2\theta}{\mu_t^2}\right)$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
-| $s_0$ | shift of the ICR along the track | mm | calculated |
+| $\xi_0$ | shift of the ICR along the track | mm | calculated |
 | $d_{slope}$ | mean sliding distance over a small angle $\phi$ with the tracks across the slope | mm | calculated |
 | $\theta$ | tilt | deg | 22.5 (site file row 42, to be measured) |
-| $\mu_t$ | sideways friction coefficient while turning | none | NULL; 0.76 used here, the static value of #16 |
+| $\mu_t$ | sideways friction coefficient while turning | none | NULL; 0.76 used here, the static value of #16 at 4316 Pa. Our tracks stay below that pressure |
 
 This gives a shift of 109 mm and 30% more sliding at that moment. If $\mu_t$ falls to $\tan\theta$ = 0.414, the robot slides down.
 
@@ -206,15 +272,27 @@ $$F_t = \frac{M_r}{b_t}$$
 | $F_t$ | extra force on each track, forwards on one and backwards on the other | N | calculated |
 | others | as above | | |
 
-For wear we need the sliding that each spot of **glass** feels, not each piece of track. The tracks sweep over fresh glass as they turn, so the sliding is shared out over a larger area. We simulated this as well. In one 90 deg turn on the spot, the glass that is touched feels 39 mm on average and 106 mm at the worst spot. We multiply by the mean pressure of entry 03 and compare with one gentle brush pass (4.0 Pa m), assuming the same wear coefficient as entry 03 did.
+For wear we need the sliding that each spot of **glass** feels, not each piece of track. The tracks sweep over fresh glass as they turn, so the sliding is shared out over a larger area. We simulated this as well. A wider track stays longer over the same spot, so the glass feels more. We multiply by the mean pressure of entry 03, 2220 Pa for every mass, and compare with one gentle brush pass (4.0 Pa m), assuming the same wear coefficient as entry 03 did.
 
 <!-- turn start -->
-| Robot mass (kg) | Mean pressure (Pa) | $M_r$ (N m) | $F_t$ (N) | Wear, mean (brush passes) | Wear, worst spot (brush passes) |
-|---|---|---|---|---|---|
-| 6.2 | 1405 | 4.3 | 14 | 14 | 37 |
-| 12.7 | 2878 | 8.7 | 29 | 28 | 76 |
-| 20 | 4532 | 13.8 | 46 | 44 | 119 |
+| Robot mass (kg) | Track width (mm) | $M_r$ (N m) | $F_t$ (N) | Slide felt by the glass, mean and worst (mm) | Wear, mean (brush passes) | Wear, worst spot (brush passes) |
+|---|---|---|---|---|---|---|
+| 6.2 | 31.6 | 4.3 | 14 | 28 and 66 | 15 | 37 |
+| 12.7 | 64.8 | 8.7 | 29 | 47 and 117 | 26 | 65 |
+| 20 | 102.0 | 13.8 | 46 | 63 and 148 | 35 | 82 |
 <!-- turn end -->
+
+**Longer or wider?** Entry 03 meets L4 in two ways. The table above keeps the length at 400 mm and makes the tracks wider. The other way keeps them 50 mm wide and makes them longer:
+
+<!-- length start -->
+| Robot mass (kg) | Track length x width (mm) | Area (cm²) | Mean pressure (Pa) | Mean slide of the track per 90 deg (mm) | Wear, mean (brush passes) | Strip missed at the upper edge (mm) | Coverage |
+|---|---|---|---|---|---|---|---|
+| 6.2 | 290 x 50 | 290 | 1938 | 114 | 16 | 418 | 91.0% |
+| 12.7 | 484 x 50 | 484 | 2378 | 190 | 25 | 612 | 86.7% |
+| 20 | 686 x 50 | 686 | 2643 | 269 | 33 | 814 | 82.2% |
+<!-- length end -->
+
+**The trade-off:** a longer track lowers the pressure and spreads it more evenly, so it needs less area for a heavy robot. But it slides further in every turn, and it leaves a wider strip at the upper edge. Wear per turn on the glass is about the same both ways, because the load is the same. As we never turn on the glass (Q14), the upper strip is the stronger argument: **short and wide tracks fit our block better.** They must still be long enough to cross the gaps, which entry 07 will check.
 
 One lane change by turning needs two turns of 90 deg. So **turning at the end of every lane would wear the coating there like dozens of cleanings, each time we clean.** An S-shaped lane change is gentler but does not remove the problem. To move over by one lane (430 mm) on a drive of 4 m, the robot turns by 25 deg in total, and the mean sliding of the track is still 43 mm. A paper on flat omnidirectional crawlers names the same problem: friction in turns can damage the floor [R6].
 
@@ -252,13 +330,13 @@ $$e_s = \frac{l_b - b_t - w_t}{2}$$
 |---|---|---|---|
 | $u_{top}$ | unbrushed strip at the upper edge | mm | **528.2** |
 | $u_{side}$ | unbrushed strip at each side edge | mm | **0** |
-| $e_s$ | brush overhang beyond the outer side of each track | mm | 125 |
+| $e_s$ | brush overhang beyond the outer side of each track | mm | 134, 118 and 99 for our three masses |
 | others | as above | | |
 
 <!-- edges start -->
 | Edge | What is missed | Why |
 |---|---|---|
-| Upper edge | 528 mm, 11.6% of the glass | the body stands on it while the brush is at the other end |
+| Upper edge | 528 mm from the module edge, 11.5% of the glass | the body stands on it while the brush is at the other end |
 | Lower edge | 0 mm | the brush is ahead of the tracks and reaches the edge while the tracks stop 100 mm before it |
 | Side edges | 0 mm if the overhang $e_s$ is at least the margin $m_e$ | the overhang reaches past the tracks |
 | Frame lips, also in the middle of the block | NULL | lip height and width are not measured (site file rows 18 and 19). A stiff brush rides over the lip and misses a narrow strip beside it |
@@ -273,16 +351,17 @@ A longer overhang at the **downhill** end makes $u_{top}$ larger, not smaller. A
 | Top pass, robot turned across the slope, one heading | 97.3% | **no**: a corner of 528 x 528 mm stays | 5.9 m and 29 s more; needs a 90 deg turn |
 | Top pass in both headings | 100.0% | **yes** | 7.6 m and 38 s more; needs a 90 and a 180 deg turn; bristles sweep along the row |
 | Side brushes, running while the robot changes lanes at the top | 100.0% | **yes** | two more brushes with drives; they sweep along the row; they must reach 50 mm above the tracks and need a real sideways move |
-| Second brush at the uphill end, as long as the main brush | 100.0% | **yes** | one more brush with drive and lift. Sweeping downhill, it throws grit towards the tracks (L8). Q10 rejected it as a main brush for that reason |
-| Short second brush, 430 mm (one lane spacing) | 99.1% | **no**: 85 mm by 528 mm stays at both upper corners | as above, but lighter |
+| Second brush at the uphill end, as long as the main brush, on every lane | 100.0% | yes, but **rejected** (Q10 and Q13) | the most mass. Sweeping downhill, it throws grit towards the tracks on every lane (L8) |
+| Short, liftable top-edge brush, 430 mm (one lane spacing), used only on the last strip | 99.2% | **no**: 85 mm by 528 mm stays at both upper corners | one small brush with drive and lift. Q13 keeps it as an option. Grit check for L8 needed |
+| The same short brush, also moved 85 mm further out at both corners | 100.0% | **yes** | as above, and the sideways move must reach further, or the brush must slide out |
 | Second robot position: a person or the UAV lifts the robot and sets it down turned around | 100.0% possible | **yes, but** not in one autonomous run | work for a person, or one more UAV flight |
 <!-- reach end -->
 
-So **three options satisfy "full coverage" on their own: the top pass in both headings, the side brushes, and the full-length second brush.** All of them reach 100% only in this simulation, with perfect steering and without frame lips.
+So **three options that we keep satisfy "full coverage": the top pass in both headings, the side brushes, and a short top-edge brush that also reaches both corners.** The full-length second brush would do it too, but we reject it (Q13). All of them reach 100% only in this calculation, with perfect steering and without frame lips. Entry 06 chooses.
 
-The top pass and the turntable belong together: a robot that can turn without skidding can also do the top pass. Side brushes belong with crossed drive sets, because both need the sideways move.
+The top pass and the turntable belong together: a robot that is lifted and turned without skidding can also do the top pass. Side brushes belong with crossed drive sets, because both need the sideways move.
 
-**The lower edge** needs one more step. Q9 brings the dirt there. After the last lane, the robot can move sideways along the lower edge with the brush running. This adds 1.7 m and about 9 s, and cleans a band of 43.6 mm.
+**The lower edge** needs one more step. Q9 brings the dirt there. After the last lane, the robot moves sideways along the lower edge with the brush running. This adds 1.7 m and about 9 s, and cleans a band of 43.6 mm. All times for lanes up and down the slope in this entry include it.
 
 ## Step 5: In which order do we clean the lanes?
 
@@ -291,66 +370,74 @@ Tracks that roll over dust press grit onto the glass. Rolling is much safer than
 ![Where tracks roll on glass that is not brushed yet](figures/entry_05_tracks_on_dirty_glass.png)
 
 <!-- order start -->
-| Lane order | Path (m) | Time (s) | Glass rolled on before it was brushed |
-|---|---|---|---|
-| Snake, starting at the bottom | 21.8 | 109 | 16.3% |
-| Snake, starting at the top | 21.8 | 109 | 12.7% |
-| Each lane from the top | 38.0 | 190 | 8.2% |
-| Each lane from the top, robot placed at the bottom | 42.0 | 210 | 12.0% |
+| Lane order | Path (m) | Time (s) | Rolled on before it was brushed, 6.2 kg | 12.7 kg | 20 kg |
+|---|---|---|---|---|---|
+| Snake, starting at the bottom | 27.6 | 138 | 12.7% | 19.1% | 27.0% |
+| Snake, starting at the top | 23.6 | 118 | 10.7% | 14.7% | 19.5% |
+| Each lane from the top | 39.7 | 198 | 8.1% | 8.5% | 8.9% |
+| Each lane from the top, robot placed at the bottom | 43.7 | 218 | 10.4% | 13.1% | 16.7% |
 <!-- order end -->
 
-Going down, the brush leads and the tracks follow on brushed glass. Going up in a new lane, the brush trails and the tracks roll on dust first. If each lane starts at the top and the robot drives back up in the lane that it has just cleaned, all that remains is the strip at the upper edge. The price is 74% more driving.
+Going down, the brush leads and the tracks follow on brushed glass. Going up in a new lane, the brush trails and the tracks roll on dust first. If each lane starts at the top and the robot drives back up in the lane that it has just cleaned, all that remains is the strip at the upper edge. The price is 68% more driving. Wider tracks roll on more dust, so the order matters most for a heavy robot.
 
 **What this means for placing the robot:**
 
 - **Best place: an upper corner, with the brush pointing down the slope.** The tracks then stand on dust only inside the upper strip.
-- **Phase 1, by hand:** the upper edge is about 1.75 m higher than the lower edge, and its height above the roof is NULL (site file row 48). If a person cannot reach it safely, the robot starts at a lower corner and first climbs one lane on dust. This costs 20 s and raises the share from 8.2% to 12.0%. The first climb could also follow a lane that the person has wiped by hand.
+- **Phase 1, by hand:** the upper edge is about 1.75 m higher than the lower edge, and its height above the roof is NULL (site file row 48). If a person cannot reach it safely, the robot starts at a lower corner and first climbs one lane on dust. This costs 20 s and raises the share from 8.5% to 13.1% for the 12.7 kg example. The first climb could also follow a lane that the person has wiped by hand.
 - **Phase 2, by UAV:** the UAV comes from above, so an upper corner is as easy to reach as a lower one. It must set the robot down with the right heading, because correcting it on the glass would be a skid. How exactly a UAV can do that is not known to us yet.
 
 ## Step 6: How early must the robot see an edge?
 
 Here we only need the distance for the plan. Sensors come in entry 10. From the moment a sensor could see the edge, the robot still moves by
 
-$$d_{stop} = v_r t_r + \frac{v_r^2}{2 a_b}$$
+$$d_{stop} = v_r t_r + \frac{v_r^2}{2 a_{max}}$$
 
 $$d_{see} = d_{stop} + m_e$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
-| $d_{stop}$ | distance until standstill | mm | 60 with the values below |
-| $d_{see}$ | how far ahead of the track end the edge must be seen | mm | 110 with the values below |
+| $d_{stop}$ | distance until standstill | mm | 44 at 0.2 m/s and $\mu_s$ = 0.76 |
+| $d_{see}$ | how far ahead of the track end the edge must be seen | mm | 94 at 0.2 m/s and $\mu_s$ = 0.76 |
 | $t_r$ | reaction time of sensor, computer and motor | s | 0.1, assumed, to be measured |
-| $a_b$ | braking deceleration | m/s² | 0.5 (entry 02), assumed |
+| $a_{max}$ | highest braking that the measured friction allows | m/s² | next equation |
 | others | as above | | |
 
-How hard may it brake while driving down? Entry 02 gives, with the safety factor $n$:
+We do not assume a braking value. The measured friction sets it (Q16, proposed). Entry 02 gives, with the safety factor $n$:
 
 $$a_{max} = g \left(\frac{\mu_s \cos\theta}{n} - \sin\theta\right)$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
-| $a_{max}$ | highest deceleration while driving down, brush stopped | m/s² | calculated |
-| $\mu_s$ | static friction coefficient | none | 0.76 wet (#16) |
+| $a_{max}$ | highest deceleration while driving down, brush lifted | m/s² | calculated |
+| $\mu_s$ | static friction coefficient | none | the lowest value of test 1; examples below |
 | $n$ | safety factor | none | 1.5 (Q8) |
 | $g$ | gravitational acceleration | m/s² | 9.81 |
 
-This gives 0.84 m/s² at 0.76, so 0.5 is allowed. At 0.621 nothing is left for braking inside the safety factor.
+**The distance depends strongly on friction:**
 
 <!-- stop start -->
-| Speed (m/s) | Reaction part (mm) | Braking part (mm) | $d_{stop}$ (mm) | $d_{see}$ (mm) |
-|---|---|---|---|---|
-| 0.1 | 10 | 10 | 20 | 70 |
-| 0.2 | 20 | 40 | 60 | 110 |
-| 0.3 | 30 | 90 | 120 | 170 |
+| Friction $\mu_s$ | $a_{max}$ (m/s²) | Speed (m/s) | Reaction part (mm) | Braking part (mm) | $d_{stop}$ (mm) | $d_{see}$ (mm) |
+|---|---|---|---|---|---|---|
+| 0.76 | 0.84 | 0.1 | 10 | 6 | 16 | 66 |
+| 0.76 | 0.84 | 0.2 | 20 | 24 | 44 | 94 |
+| 0.76 | 0.84 | 0.3 | 30 | 54 | 84 | 134 |
+| 0.70 | 0.48 | 0.1 | 10 | 11 | 21 | 71 |
+| 0.70 | 0.48 | 0.2 | 20 | 42 | 62 | 112 |
+| 0.70 | 0.48 | 0.3 | 30 | 95 | 125 | 175 |
+| 0.65 | 0.17 | 0.1 | 10 | 29 | 39 | 89 |
+| 0.65 | 0.17 | 0.2 | 20 | 115 | 135 | 185 |
+| 0.65 | 0.17 | 0.3 | 30 | 260 | 290 | 340 |
 <!-- stop end -->
 
-What follows for the plan:
+The rows for 0.70 and 0.65 have no tread behind them. They show what happens if our own rubber is weaker than 0.76. At 0.621, the pass value of test 1, nothing is left for braking inside the safety factor, so there is no stopping distance to give. **A rubber that only just passes the slide test is not enough for a robot that must stop at an edge.**
 
-- **At the uphill end** the sensor must look at least 110 mm past the track end.
-- **At the lower edge** the tracks stop $e_b$ = 100 mm before the edge, so the edge must be seen 160 mm ahead of the tracks. That is 60 mm beyond the middle of the brush, so the sensor must look past the brush.
+What follows for the plan, at 0.2 m/s and 0.76:
+
+- **At the uphill end** the sensor must look at least 94 mm past the track end.
+- **At the lower edge** the tracks stop $e_b$ = 100 mm before the edge, so the edge must be seen 144 mm ahead of the tracks. That is 44 mm beyond the middle of the brush, so the sensor must look past the brush.
 - **At the sides** the same rule holds for the sideways move, at its own speed.
 - A sensor that only looks for "no glass" also reacts to the 50.8 mm row gap. The robot must tell a gap from an edge (entries 07 and 10).
-- Driving more slowly near an edge is the cheapest help: at 0.1 m/s the stopping distance is a third.
+- Driving more slowly near an edge is the cheapest help: at 0.1 m/s, even a friction of 0.65 stops within 39 mm.
 
 ## Open choices
 
@@ -361,7 +448,7 @@ We do not decide these here. The last column says what would settle each one.
 |---|---|---|
 | Lane direction | up and down; along the row | gap crossing (entry 07), slide test (test 1), brush force (test 2) |
 | Sideways move | crossed drive sets; turntable; round crawler; angled rollers; suction cups; brush as long as the block | gap crossing (entry 07), mass and contact pressure (entry 08) |
-| Upper edge | top pass in both headings; side brushes; full-length second brush | which sideways move we take; grit check (test 2) |
+| Upper edge | top pass in both headings; side brushes; short top-edge brush that also reaches the corners | which sideways move we take; grit check (test 2) |
 | Lane order | snake; each lane from the top | how much rolling over dust harms the glass ([test 3, part D](../docs/test_plan.md#part-d-a-loaded-track-piece)) |
 | Placement in Phase 1 | upper corner; lower corner | height of the upper edge (site file row 48) |
 | Brush length | 400 to 1185 mm in our table | mass, what a person can carry, what the UAV can lift |
@@ -372,18 +459,22 @@ We do not decide these here. The last column says what would settle each one.
 **Commits us to:**
 
 - Judging coverage by a grid simulation of the real footprint, never by lane count alone.
-- No plan that turns the tracks on the glass. A lane change must roll, or lift the robot.
+- No plan that turns the tracks on the glass, at any friction (Q14, proposed). A lane change must roll, or lift the robot.
 - Adding one way to reach the upper edge, because Q10 alone gives 88.5%.
 - Q11 in `decisions.md` (proposed): each lane is cleaned from the top down, and the robot starts at an upper corner if it can be placed there.
+- Ending with a pass along the lower edge (Q9), after any return to droppings.
+- Counting coverage over glass, and passes with overlap (Q17, proposed).
+- Braking no harder than the measured friction allows (Q16, proposed).
 - A brush overhang of at least the track margin on both sides.
 
 **Still open:**
 
 - All choices in the table above.
-- The slope gap, the frame lip and the height mismatch (all NULL), and the strip beside each lip.
+- The slope gap, the frame lip, the frame face and the height mismatch (all NULL), and the strip beside each lip.
 - Whether one pass is enough to clean (tests 3 and 4).
 - How well the robot can hold its lane on a slope, which sets the overlap that we really need.
-- The sideways friction while turning, and whether rubber and bristles wear the coating alike. [Test 3, part D](../docs/test_plan.md#part-d-a-loaded-track-piece) drags a loaded track piece over dusty glass to find out how much a skid harms.
+- The sideways friction while turning, and whether rubber and bristles wear the coating alike. [Test 3, part D](../docs/test_plan.md#part-d-a-loaded-track-piece) drags a loaded track piece over dusty glass to find out how much an accidental skid harms.
+- What we do if our best rubber only just passes 0.621, because $a_{max}$ is then zero.
 - Extra mass of every option in Steps 3 and 4.
 - Crossing both gaps, also sideways (entry 07), and telling a gap from an edge (entry 10).
 

@@ -20,7 +20,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 GRAVITY = 9.81  # m/s2
 N_SAFE = 1.5  # safety factor, site sheet row 65
-ACCEL = 0.5  # m/s2, assumed, to be measured
 BRUSH = 0.1  # brush force as a share of the weight, assumed, to be measured
 
 INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
@@ -156,13 +155,12 @@ def friction_against_tilt(tilt_site, wet):
     curves = [
         ("limit, no margin (n = 1)", dict(), BLUE, "-", -1),
         ("steady, n = 1.5", dict(n=N_SAFE), ORANGE, "-", 0),
-        (f"n = 1.5, speeding up at {ACCEL} m/s²", dict(n=N_SAFE, accel=ACCEL), VIOLET, "-", 0),
         (f"n = 1.5, brush pushes down with {BRUSH:g} G", dict(n=N_SAFE, brush=BRUSH), RED, "-", 0),
     ]
     for name, options, color, style, _ in curves:
         y = required_mu(tilt, **options)
         ax.plot(degrees, y, color=color, ls=style, label=name)
-        keep("mu_vs_tilt", name.replace("²", "2"), degrees, y)
+        keep("mu_vs_tilt", name, degrees, y)
     for value, name in wet:
         ax.axhline(value, color=MUTED, lw=1, ls=(0, (5, 4)))
         below = name.startswith("zigzag")

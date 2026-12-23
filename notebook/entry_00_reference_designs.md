@@ -84,11 +84,11 @@ This gives about 14.0 mm. It assumes that the two edges are level and that no ot
 
 The weighted total is
 
-$$T = \sum_{k=1}^{5} w_k s_k$$
+$$T_w = \sum_{k=1}^{5} w_k s_k$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
-| $T$ | weighted total, from 1 to 5 | none | calculated |
+| $T_w$ | weighted total, from 1 to 5 | none | calculated |
 | $k$ | number of the criterion, in the order F, E, B, S, O | none | 1 to 5 |
 | $w_k$ | weight of criterion $k$ | none | 0.30, 0.25, 0.20, 0.15, 0.10 (`decisions.md`, Q4) |
 | $s_k$ | score of criterion $k$ | none | whole number from 1 to 5, `data/processed/reference_scores.csv` |
@@ -154,7 +154,7 @@ A blank cell means that the example does not inform that subsystem. It does not 
 | 30 | Non-uniform soiling (I-V scanner) |  |  |  |  |  |
 | 31 | UAV cleaning of bird excrement |  |  |  |  |  |
 
-**Not scored:** #10 is unidentified and almost every cell is "?", so there is nothing to judge. #31 was added after we scored the others, and we have read only its bibliographic record. #29 and #30 are studies of soiling at MIST, not robots. They inform how often we should clean and how we measure the benefit, so we keep them for the entry on soiling. The catalogue link for #29 answered with an error and the DOI of #30 did not open for us, so both still need checking.
+**Not scored:** #10 is unidentified and almost every cell is "?", so there is nothing to judge. #31 was added after we scored the others, and we have read only its abstract. #29 and #30 are studies of soiling at MIST, not robots. They inform how often we should clean and how we measure the benefit, so we keep them for later: #29 supports the tilt range in entry 01, and #30, with its I-V scanner, is the method for the power reading before and after cleaning (site file row 58). The catalogue link for #29 answered with an error and the DOI of #30 did not open for us, so both still need checking.
 
 ### (a) Body and drive
 
@@ -297,7 +297,7 @@ The shortlist is the top three totals in each subsystem. We also moved 0.05 of w
 Two warnings come with the friction numbers:
 
 - The A35 value of 0.5275, which paper #15 derives from its 25 deg wet test, passes our 0.414 limit but **not** our 0.621 target. A plain belt may hold without enough margin.
-- The good tread values were measured at 0.44 g/mm², which is about 4316 Pa. That is already above our derived design load of 3600 Pa (5400 Pa test load divided by 1.5). The two are not the same kind of load: one is local pressure under a pad, the other is spread over the whole module. Still, we cannot assume that the pressure is harmless. At 1.78 g/mm² the paper reports only 0.40 when wet, below our 0.414 limit, so pressing harder on less rubber makes grip worse.
+- The good tread values were measured at 0.44 g/mm², which is about 4316 Pa. By decision Q15 (proposed) we use them only for tracks at or below that pressure. That is already above our derived design load of 3600 Pa (5400 Pa test load divided by 1.5). The two are not the same kind of load: one is local pressure under a pad, the other is spread over the whole module. Still, we cannot assume that the pressure is harmless. At 1.78 g/mm² the paper reports only 0.40 when wet, below our 0.414 limit, so pressing harder on less rubber makes grip worse.
 
 ### (d) Perception, localisation and coverage planning
 
@@ -327,7 +327,7 @@ Two warnings come with the friction numbers:
 
 These are the points that none of the 30 references we compared covers for our case. "Not covered" means not found in the catalogue or in the sources we could open.
 
-1. **Bird droppings on 2.0 mm glass.** No reference shows how much water, soaking time or brush pressure removes a dropping without scratching. A recent field study reports that rain alone did not restore output lost to droppings, and that manual cleaning did [R15]. A paper on a UAV that detects and cleans bird droppings [R16] is now #31 in our catalogue. We have read only its record, so it may narrow this gap.
+1. **Bird droppings on 2.0 mm glass.** No reference shows how much water, soaking time or brush pressure removes a dropping without scratching. A recent field study reports that rain alone did not restore output lost to droppings, and that manual cleaning did [R15]. A paper on a UAV that detects and cleans bird droppings [R16] is now #31 in our catalogue. We have read only its abstract (entry 04 uses it), so it may narrow this gap.
 2. **Crossing gaps of about 50 mm on a 22.5 deg incline.** The examples give one or the other. MR-T1 states 60 mm but only 15 deg [R8]. TEMPUSX is reported to cross 30 cm but only at up to 20 deg [R17]. SR1 states 25 deg, with no gap in our catalogue. SolarCleano F1 lists both 70 cm gaps and pads for 25 deg, but it weighs 80 kg, and the catalogue does not say that both hold together. No one publishes a test of friction while part of the track hangs over a gap.
 3. **Brush force and track grip together.** Paper #15 says that it ignores the effect of the rotating brush on slipping. On our slope the brush pushes on the robot while water lowers the friction.
 4. **Local track load on 2.0 mm glass.** SolarCleano M1 states 3500 Pa, but we found no published limit for a small moving load on dual glass, near an edge or a gap.
@@ -373,5 +373,5 @@ Pages opened on 2026-12-24 unless a note says otherwise.
 - [R13] #25, arXiv 2509.10979, version 3. https://arxiv.org/abs/2509.10979 (preprint, searched for the relevant passages)
 - [R14] #3, product page. https://circle-bird-kl6j.squarespace.com/ifbot-uav
 - [R15] Solar Energy 321, 115344. https://doi.org/10.1016/j.solener.2026.115344 (abstract read; the statement on manual cleaning is from the press report https://www.pv-magazine.com/2026/11/24/rainfall-alone-cannot-eliminate-bird-dropping-soiling-on-solar-panels-study-finds/)
-- [R16] #31, "UAV-Based Automatic Detection, Localization, and Cleaning of Bird Excrement on Solar Panels", IEEE Transactions on Systems, Man, and Cybernetics: Systems 55(3), 1657 to 1670, 2025. https://doi.org/10.1109/TSMC.2024.3506533 (bibliographic record only)
+- [R16] #31, "UAV-Based Automatic Detection, Localization, and Cleaning of Bird Excrement on Solar Panels", IEEE Transactions on Systems, Man, and Cybernetics: Systems 55(3), 1657 to 1670, 2025. https://doi.org/10.1109/TSMC.2024.3506533 (abstract only)
 - [R17] #9, press video page. https://interestingengineering.com/videos/this-little-tank-drives-over-solar-panels-to-scrub-them-clean

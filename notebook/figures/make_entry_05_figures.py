@@ -18,7 +18,9 @@ from make_entry_02_figures import AQUA, BLUE, BLUES, HERE, INK, MUTED, ORANGE, R
 # Example sizes in mm. All assumed, to be decided or measured.
 CELL = 5  # grid cell, also the step of the robot
 BRUSH, STRIP = 600, 43.6  # brush length and contact width (entry 03)
-TRACK, WIDTH, GAUGE = 400, 50, 300  # entry 02 and entry 03
+TRACK, GAUGE = 400, 300  # entry 02
+WIDTHS = {"6.2": 31.6, "12.7": 64.8, "20": 102.0}  # track width for each robot mass in kg that meets limit L4 (entry 03)
+FACE = 10  # frame face width b_f, NULL at the site, assumed here; coverage counts glass, not frame
 OFFSET = 100  # from the end of the tracks to the middle of the brush contact
 MARGIN = 50  # the tracks stay this far from every edge
 SLOPE_GAP = 20  # NULL at the site, assumed here
@@ -33,11 +35,14 @@ def lanes(size, brush=BRUSH, overlap=OVERLAP):
 
 
 class Block:
-    def __init__(self, module_w, module_l, gap_x, gap_y=SLOPE_GAP):
+    def __init__(self, module_w, module_l, gap_x, gap_y=SLOPE_GAP, face=FACE, width=WIDTHS["12.7"]):
+        self.width = width
         self.B, self.S = 2 * module_w + gap_x, 2 * module_l + gap_y
         self.x, self.y = (np.arange(int(self.B // CELL) + 1) + 0.5) * CELL, (np.arange(int(self.S // CELL) + 1) + 0.5) * CELL
-        in_x = (self.x < module_w) | ((self.x > module_w + gap_x) & (self.x < self.B))
-        in_y = (self.y < module_l) | ((self.y > module_l + gap_y) & (self.y < self.S))
+        def visible(axis, size, gap):  # glass between the frame faces of the two modules
+            return np.any([(axis > a + face) & (axis < a + size - face) for a in (0, size + gap)], axis=0)
+
+        in_x, in_y = visible(self.x, module_w, gap_x), visible(self.y, module_l, gap_y)
         self.glass = in_y[:, None] & in_x[None, :]
         self.brushed = np.zeros_like(self.glass)
         self.rolled = np.zeros_like(self.glass)  # a track rolled here before the brush came
@@ -50,7 +55,7 @@ class Block:
 
     def pose(self, x, y, along="y", brush=True, second=False, side=False):
         """x, y is the middle of the tracks. The brush sits at the lower end (y) or the left end (x)."""
-        reach = TRACK / 2 + OFFSET
+        reach, WIDTH = TRACK / 2 + OFFSET, self.width
         for s in (-1, 1):
             t = (x + s * GAUGE / 2 - WIDTH / 2, x + s * GAUGE / 2 + WIDTH / 2, y - TRACK / 2, y + TRACK / 2)
             if along == "x":
@@ -80,10 +85,13 @@ class Block:
         return (self.rolled & self.glass).sum() / self.glass.sum()
 
 
-def slope_lanes(block, order="top", return_brush=False, second=False, side=False):
-    """Lanes up and down the slope. The brush reaches the lower edge, the tracks stop below the upper edge."""
+def slope_lanes(block, order="top", second=False, side=False, mirror=False):
+    """Lanes up and down the slope, then one pass along the lower edge (Q9).
+
+    The brush reaches the lower edge, the tracks stop below the upper edge. The brush is
+    lifted on every move that does not clean (Q12)."""
     low, high = TRACK / 2 + OFFSET, block.S - MARGIN - TRACK / 2
-    path, xs = 0, lanes(block.B)
+    path, xs = 0, lanes(block.B)[::-1] if mirror else lanes(block.B)
     y = low if order == "snake_bottom" else high
     if order == "top_placed_low":  # a person places the robot at the lower edge; it climbs with the brush lifted
         path += block.drive((xs[0], low), (xs[0], high), brush=False)
@@ -93,11 +101,14 @@ def slope_lanes(block, order="top", return_brush=False, second=False, side=False
         if order.startswith("top"):
             path += block.drive((x, high), (x, low), second=second)
             if i < len(xs) - 1:
-                path += block.drive((x, low), (x, high), brush=return_brush, second=False)
+                path += block.drive((x, low), (x, high), brush=False)
         else:
             other = low if y == high else high
             path += block.drive((x, y), (x, other), second=second)
             y = other
+    if not order.startswith("top") and y == high:  # drive down with the brush lifted
+        path += block.drive((xs[-1], high), (xs[-1], low), brush=False)
+    path += block.drive((xs[-1], low), (xs[0], low))
     return path, len(xs)
 
 
@@ -121,18 +132,18 @@ def top_pass(block, both):
     """Extra pass with the robot turned across the slope, close to the upper edge."""
     y, left, right = block.S - BRUSH / 2, TRACK / 2 + OFFSET, block.B - MARGIN - TRACK / 2
     last, low, high = lanes(block.B)[-1], TRACK / 2 + OFFSET, block.S - MARGIN - TRACK / 2
-    path = block.drive((last, low), (last, high), brush=False)  # climb back up on brushed glass, then turn
+    path = block.drive((last, low), (last, high), brush=False)  # climb back up on brushed glass, then point along the row
     path += abs(last - right) + abs(high - y) + block.drive((right, y), (left, y), along="x")
     if both:  # turned the other way, the brush is at the right end
         path += block.drive((left, y), (block.B - left, y), along="x", brush=False, second=True)
     return path
 
 
-def simulate(size):
+def simulate(size, width=WIDTHS["12.7"]):
     runs = {}
 
     def run(name, plan, extra=None):
-        block = Block(*size)
+        block = Block(*size, width=width)
         path, n = plan(block)
         if extra:
             path += extra(block)
@@ -146,8 +157,8 @@ def simulate(size):
     run("row lanes, each from the right", lambda b: row_lanes(b, True))
     run("second brush at the uphill end", lambda b: slope_lanes(b, "top", second=True))
     run("side brushes during the lane change", lambda b: slope_lanes(b, "top", side=True))
-    run("top pass, one heading", lambda b: slope_lanes(b, "top"), lambda b: top_pass(b, False))
-    run("top pass, two headings", lambda b: slope_lanes(b, "top"), lambda b: top_pass(b, True))
+    run("top pass, one heading", lambda b: slope_lanes(b, "top", mirror=True), lambda b: top_pass(b, False))
+    run("top pass, two headings", lambda b: slope_lanes(b, "top", mirror=True), lambda b: top_pass(b, True))
     return runs
 
 
@@ -161,12 +172,12 @@ def coverage_maps(runs):
         picture = np.where(~b.glass, 0, np.where(b.brushed, 1, 2))
         ax.imshow(picture, origin="lower", extent=(0, len(b.x) * CELL / 1000, 0, len(b.y) * CELL / 1000),
                   cmap=ListedColormap(["#d9d9d9", "#bcd8f8", ORANGE]), vmin=0, vmax=2, interpolation="nearest")
-        ax.set_title(f"{title}\n{100 * b.coverage():.1f}% covered" if "\n" in title else f"{title}\n\n{100 * b.coverage():.1f}% covered", fontsize=10)
+        ax.set_title(f"{title}\n{100 * b.coverage():.0f}% covered" if "\n" in title else f"{title}\n\n{100 * b.coverage():.0f}% covered", fontsize=10)
         ax.set_xlabel("x along the row (m)")
         ax.grid(False)
     axes[0].set_ylabel("y up the slope (m)")
     fig.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in ("#bcd8f8", ORANGE, "#d9d9d9")],
-               labels=["brushed", "not brushed", "gap between modules"], loc="lower center", ncol=3, fontsize=10)
+               labels=["brushed glass", "glass not brushed", "frame face and gap"], loc="lower center", ncol=3, fontsize=10)
     fig.tight_layout(rect=(0, 0.06, 1, 0.98))
     fig.savefig(HERE / "entry_05_coverage_maps.png", bbox_inches="tight")
     plt.close(fig)
@@ -186,7 +197,7 @@ def rolled_maps(runs):
         ax.grid(False)
     axes[0].set_ylabel("y up the slope (m)")
     fig.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in (RED, "#e9eef4", "#d9d9d9")],
-               labels=["a track rolled here before the brush came", "brushed first, or never rolled on", "gap between modules"], loc="lower center", ncol=3, fontsize=10)
+               labels=["a track rolled here before the brush came", "brushed first, or never rolled on", "frame face and gap"], loc="lower center", ncol=3, fontsize=10)
     fig.tight_layout(rect=(0, 0.06, 1, 0.98))
     fig.savefig(HERE / "entry_05_tracks_on_dirty_glass.png", bbox_inches="tight")
     plt.close(fig)
@@ -207,6 +218,8 @@ def turning(saved):
     saved += [("slide_vs_length", "mean", v, mean_slide(v, 0, math.pi / 2)) for v in lengths]
     saved += [("slide_vs_length", "ends", v, math.pi / 2 * v / 2) for v in lengths]
     axes[0].plot(TRACK, mean_slide(TRACK, 0, math.pi / 2), "o", color=BLUE, ms=8)
+    axes[0].annotate("400 mm: our example tracks,\n32, 65 and 102 mm wide", (TRACK, mean_slide(TRACK, 0, math.pi / 2)), (425, 62), fontsize=9, ha="center",
+                     arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.9))
     axes[0].set(xlabel="Track contact length (mm)", ylabel="Sliding distance per 90 deg turn (mm)", xlim=(0, 600), ylim=(0, 500))
     axes[0].set_title("Longer tracks slide more")
     axes[0].legend(loc="upper left")
@@ -227,7 +240,7 @@ def turning(saved):
     plt.close(fig)
 
 
-def wear_map(length=TRACK, width=WIDTH, gauge=GAUGE, angle=math.pi / 2, steps=360, cell=5):
+def wear_map(length=TRACK, width=WIDTHS["12.7"], gauge=GAUGE, angle=math.pi / 2, steps=360, cell=5):
     """Sliding distance that each spot of glass feels in one turn on the spot, in mm."""
     r = np.hypot(length / 2, gauge / 2 + width / 2)
     axis = np.arange(-r, r, cell) + cell / 2
@@ -244,12 +257,14 @@ def wear_map(length=TRACK, width=WIDTH, gauge=GAUGE, angle=math.pi / 2, steps=36
 def main():
     site = read_csv("mist_site_panel.csv", 1)
     size = float(site[8]["Value"]), float(site[7]["Value"]), 50.8
-    runs = simulate(size)
+    by_mass = {mass: simulate(size, width) for mass, width in WIDTHS.items()}
+    runs = by_mass["12.7"]
     with open(ROOT / "data/processed/entry_05_coverage.csv", "w", newline="", encoding="utf-8") as f:
         out = csv.writer(f, lineterminator="\n")
-        out.writerow(("plan", "lanes", "path_mm", "time_s", "coverage", "rolled_before_brushing"))
+        out.writerow(("plan", "lanes", "path_mm", "time_s", "coverage", *(f"rolled_before_brushing_{m}kg" for m in WIDTHS)))
         for name, (b, path, n) in runs.items():
-            out.writerow((name, n, f"{path:.1f}", f"{path / SPEED:.1f}", f"{b.coverage():.4f}", f"{b.rolled_dirty():.4f}"))
+            out.writerow((name, n, f"{path:.1f}", f"{path / SPEED:.1f}", f"{b.coverage():.4f}",
+                          *(f"{r[name][0].rolled_dirty():.4f}" for r in by_mass.values())))
     coverage_maps(runs)
     rolled_maps(runs)
     saved = []

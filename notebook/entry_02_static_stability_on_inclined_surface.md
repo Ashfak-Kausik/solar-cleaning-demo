@@ -14,12 +14,12 @@ There is also a tempting shortcut that we want to test: "if it slips, make it he
 
 ## Modelling assumptions made in this entry
 
-1. **The robot is rigid and moves in a straight line.** Turning on the spot needs extra sideways friction. We leave that for a later entry.
+1. **The robot is rigid and moves in a straight line.** Turning drags the tracks sideways. Entry 05 treats that, and by decision Q14 (proposed) the tracks never turn on the glass.
 2. **Coulomb friction, the same in every direction.** The largest friction force is the static friction coefficient times the normal force. The tracks grip the glass without slipping, so static friction applies even while driving.
 3. **The tracks carry the whole normal force.** The brush touches the glass but carries no weight. Step 3 shows how to correct this.
 4. **The brush force acts at the glass surface, along the driving direction.**
 5. **The downforce acts through the centre of mass, at right angles to the glass.**
-6. **Both tracks lie fully on flat glass.** Gaps, frame lips and steps come later.
+6. **Both tracks lie fully on flat glass.** Gaps, frame lips and steps come in entry 07.
 7. **No wind, no vibration and no water film that lifts the track.**
 8. **The friction data come from other glass and other rubber.** They guide us, but only our own slide test (Step 6) can decide.
 
@@ -39,7 +39,7 @@ A *free-body diagram* shows one body alone with every force that acts on it.
 
 **The sign of $F_b$ depends on how the brush turns.** The glass always pushes against the way the bristles sweep. By decision Q9 (proposed) the bristles sweep **down the slope** where they touch the glass. The glass then pushes the robot **up** the slope, so $F_b$ is **negative** and helps to hold the robot. By decision Q10 (proposed) the brush sits at the downhill end, and the robot reverses between up and down lanes instead of turning around. So the brush motor keeps one direction, and $F_b$ keeps its sign on every lane.
 
-The figure draws $F_b$ in its positive direction, which is the bad case. That case stays in our calculations, because a brush that turns the wrong way pushes the robot down the slope. A brush that has stopped does the same while the robot drives up, because it is dragged along.
+The figure draws $F_b$ in its positive direction, which is the bad case. That case stays in our calculations, because a brush that turns the wrong way pushes the robot down the slope. A brush that has stopped but still touches the glass does the same while the robot drives up, because it is dragged along. By decision Q12 (proposed) the brush is lifted whenever it does not clean, so both are fault cases.
 
 Newton's second law along y and z gives
 
@@ -83,34 +83,57 @@ $$\mu_{req,x} = n \frac{\sqrt{(G \sin\theta)^2 + (|F_b| + (G/g) |a_x|)^2}}{G \co
 
 ### The cases side by side
 
-To see the size of each effect we use two example values: an acceleration or braking of 0.5 m/s² and a brush force of 0.05 $G$ or 0.1 $G$. **All are assumed, to be measured.** All rows are for 22.5 deg and $F_d = 0$.
+To see the size of the brush effect we use example forces of 0.05 $G$ and 0.1 $G$. **Both are assumed, to be measured.** All rows are for steady speed ($a_y = a_x = 0$), 22.5 deg and $F_d = 0$. Rows without a brush force are for a lifted brush (Q12). Speeding up and braking follow after the table.
 
 <!-- cases start -->
-| Case | $a_y$ or $a_x$ (m/s²) | $F_b / G$ | $\mu_{req}$, n = 1 | $\mu_{req}$, n = 1.5 |
-|---|---|---|---|---|
-| Standing still | 0 | 0 | 0.414 | 0.621 |
-| Driving up, steady | 0 | 0 | 0.414 | 0.621 |
-| Driving down, steady | 0 | 0 | 0.414 | 0.621 |
-| Speeding up while driving up | 0.5 | 0 | 0.469 | 0.704 |
-| Braking while driving down | 0.5 | 0 | 0.469 | 0.704 |
-| Braking while driving up | -0.5 | 0 | 0.359 | 0.539 |
-| Driving up, brush pushes down | 0 | 0.1 | 0.522 | 0.784 |
-| Driving up or down, brush pushes up (Q9) | 0 | -0.05 | 0.360 | 0.540 |
-| Driving up or down, brush pushes up (Q9) | 0 | -0.1 | 0.306 | 0.459 |
-| Speeding up while driving up, brush pushes up (Q9) | 0.5 | -0.1 | 0.361 | 0.542 |
-| Driving across, steady, no brush force | 0 | 0 | 0.414 | 0.621 |
-| Driving across, brush along x | 0 | 0.1 | 0.428 | 0.642 |
-| Speeding up while driving up, brush pushes down | 0.5 | 0.1 | 0.578 | 0.866 |
+| Case | $F_b / G$ | $\mu_{req}$, n = 1 | $\mu_{req}$, n = 1.5 |
+|---|---|---|---|
+| Standing still | 0 | 0.414 | 0.621 |
+| Driving up | 0 | 0.414 | 0.621 |
+| Driving down | 0 | 0.414 | 0.621 |
+| Driving up, brush pushes down (fault) | 0.1 | 0.522 | 0.784 |
+| Driving up or down, brush pushes up (Q9) | -0.05 | 0.360 | 0.540 |
+| Driving up or down, brush pushes up (Q9) | -0.1 | 0.306 | 0.459 |
+| Driving across, no brush force | 0 | 0.414 | 0.621 |
+| Driving across, brush along x | 0.1 | 0.428 | 0.642 |
 <!-- cases end -->
 
 What we learn:
 
 - **Steady driving needs exactly as much friction as standing still**, in any direction. Even when the robot drives down, the tracks must push up the slope to hold it back.
 - **Speeding up while driving up and braking while driving down are equally bad.** Both accelerate the robot up the slope. Braking while driving up is the easy case.
-- **The brush matters more than gentle acceleration.** A brush push of a tenth of the weight raises the 1.5 target from 0.621 to 0.784, above every wet value in our catalogue.
+- **A brush that pushes the wrong way costs a lot.** A push of a tenth of the weight raises the 1.5 target from 0.621 to 0.784, above every wet value in our catalogue.
 - **Sweeping down the slope turns the brush from a load into a help (Q9).** With $F_b$ = -0.05 $G$ the 1.5 target falls from 0.621 to 0.540, and with -0.1 $G$ to 0.459. The wrong direction costs just as much: 0.784 at +0.1 $G$. These rows leave out the load that the brush takes off the tracks. Entry 03 adds it and finds that the help is real only if the brush friction coefficient is above $\tan\theta$ = 0.414.
-- **We do not count on this help.** The tracks must hold the robot with the brush lifted or stopped, so 0.621 stays our target.
+- **We do not count on this help.** The tracks must hold the robot with the brush **lifted** (Q12), so 0.621 stays our target. It does not cover a stopped brush that is dragged over the glass.
 - **Driving across is kinder to the brush**, because its force is at right angles to gravity.
+
+### How hard may the robot speed up and brake?
+
+We do not fix an acceleration in advance. The friction that we measure sets it (decision Q16, proposed). Solving the no-slide condition for the acceleration, with the brush lifted and without downforce:
+
+$$a_{max} = g \left(\frac{\mu_s \cos\theta}{n} - \sin\theta\right)$$
+
+$$a_{max,x} = g \sqrt{\left(\frac{\mu_s \cos\theta}{n}\right)^2 - \sin^2\theta}$$
+
+| Symbol | Meaning | Unit | Value or source |
+|---|---|---|---|
+| $a_{max}$ | highest acceleration while driving up, and highest braking while driving down | m/s² | calculated; the controller must stay below it |
+| $a_{max,x}$ | the same for driving across the slope | m/s² | calculated |
+| $\mu_s$ | static friction coefficient that the tracks have | none | the lowest value measured in test 1 |
+| others | as above | | |
+
+<!-- accel start -->
+| Measured $\mu_s$ | $a_{max}$, up or down the slope (m/s²) | $a_{max,x}$, across (m/s²) |
+|---|---|---|
+| 0.621 | 0.00 | 0.00 |
+| 0.65 | 0.17 | 1.15 |
+| 0.70 | 0.48 | 1.95 |
+| 0.76 | 0.84 | 2.64 |
+<!-- accel end -->
+
+- **A rubber that only just passes our target of 0.621 has nothing left for braking.** It can hold the robot and drive it steadily, but every stop on the way down uses up part of the safety factor. This is a real limit of the target, and we keep it open in Q16.
+- Even a small gain in friction helps a lot: from 0.65 to 0.70 the limit nearly triples.
+- **Across the slope there is far more room**, because the acceleration is at right angles to gravity.
 
 ### Does the mass matter?
 
@@ -138,7 +161,7 @@ $$\frac{\partial \mu_{req}}{\partial G} = n \frac{F_d \sin\theta - F_b \cos\thet
 
 ### How hard may the brush push?
 
-This is the bad direction: a brush that turns the wrong way, or has stopped while the robot drives up. Turning the condition around, at steady speed and without downforce:
+This is the bad direction: a brush that turns the wrong way, or one that has stopped on the glass while the robot drives up. Turning the condition around, at steady speed and without downforce:
 
 $$\frac{F_{b,max}}{G} = \frac{\mu_s \cos\theta}{n} - \sin\theta$$
 
@@ -151,7 +174,7 @@ With $n = 1.5$ at 22.5 deg, the best wet tread in our catalogue (hexagon, 0.76, 
 
 ![Required friction against tilt](figures/entry_02_required_friction_vs_tilt.png)
 
-**Over the envelope of entry 01.** With $n = 1.5$, steady and without a brush force, and rounded to 0.1 deg, the hexagon tread works up to **26.9 deg** and zigzag up to **26.0 deg**. At 30 deg we would need **0.866**, more than any wet value we have. So the proposed 0 to 30 deg range is not reachable by wet friction alone with this safety factor. This is an input to decision Q7, which stays open.
+**Over the envelope of entry 01.** With $n = 1.5$, steady and without a brush force, and rounded to 0.1 deg, the hexagon tread works up to **26.9 deg** and zigzag up to **26.0 deg**. At 30 deg we would need **0.866**, more than any wet value we have. So the proposed 0 to 30 deg range is not reachable by wet friction alone with this safety factor. At those limits nothing is left for braking either. Decision Q7 stays open. It now lists an upper tilt of 25 deg for wet cleaning without downforce as an option: that needs 0.699, and at 0.76 it leaves 0.36 m/s² for braking.
 
 ## Step 3: Downforce when friction is not enough
 
@@ -177,7 +200,7 @@ The three masses are those of robots in our catalogue (#1, #2 and #6). They are 
 | 0.40 | highest pressure tested, #16 | 0.511 | 31.1 N | 63.7 N | 100.3 N |
 <!-- downforce end -->
 
-Downforce helps because it presses the robot onto the glass without pulling it down the slope. Weight does both. But it also raises the contact pressure, and Step 5 shows that this lowers the friction coefficient. The table assumes a fixed $\mu_s$, so it is a lower estimate.
+Downforce helps because it presses the robot onto the glass without pulling it down the slope. Weight does both. But it also raises the contact pressure, and Step 5 shows that this lowers the friction coefficient. The table assumes a fixed $\mu_s$, so it is a lower estimate. Each value may be used only up to the pressure at which it was measured (Step 5); for 0.5275 the paper gives no pressure, so that row is only a warning.
 
 **If the brush carries part of the load.** When the glass pushes the brush up with a force $N_b$, that load is missing from the tracks. Assumption 3 is then too kind, and we need
 
@@ -292,23 +315,25 @@ The last column is the safety factor we would have at rest. With about four time
 
 **What the data do not say.** We draw no curve through the points, for good reasons:
 
-- **Paper #15 has no pressure series.** It gives one wet value for one robot, 0.5275 for Shore A35, and does not state the contact pressure. That value also comes from the paper's own model of a belt that acts like a spring. What was seen directly is that the robot held at 25 deg, which by itself shows only $\tan$ 25 deg = 0.466.
+- **Paper #15 has no pressure series.** It gives one wet value for one robot, 0.5275 for Shore A35, and does not state the contact pressure. Because of that, we use it only as a warning and never to pass a design (Q15). It also comes from the paper's own model of a belt that acts like a spring. What was seen directly is that the robot held at 25 deg, which by itself shows only $\tan$ 25 deg = 0.466.
 - **There are no data below 4316 Pa.** Our target of staying below the derived design load of 3600 Pa lies outside the measured range. Friction there may be better, but we may not assume it.
 - **The tread pattern in the pressure test is unclear.** The text says zigzag, but at 0.44 g/mm² the values match those given for the *flat* pattern (0.58 wet, 0.80 dry), not zigzag (0.73 wet, 0.81 dry).
 - **Area and pressure changed together**, because the mass stayed the same. The test cannot separate the two.
 - **None of it is on our glass, and none of it is dusty.**
 
-**Track area.** To keep the mean pressure at or below a chosen value we need
+**Which value may we use where?** Friction falls as pressure rises, so a value is on the safe side below its measured pressure, and too kind above it. We therefore use a friction value only **at or below the pressure at which it was measured** (Q15, proposed). The 0.76 of the hexagon tread was measured at 4316 Pa. It holds for our example tracks only because their highest pressure is 3600 Pa.
 
-$$A_c \ge \frac{G \cos\theta + F_d}{p}$$
+**Track area.** To keep the highest pressure at or below a chosen value we need
+
+$$A_c \ge \frac{G \cos\theta + F_d}{p} \left(1 + \frac{6 h_c \tan\theta}{l_t}\right)$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
 | $A_c$ | contact area of both tracks together | m² | calculated |
-| $p$ | chosen highest mean pressure | Pa | 3600 used here, the derived design load (site file row 23) |
+| $p$ | chosen highest pressure | Pa | 3600 used here, the derived design load (site file row 23) |
 | others | as above | | |
 
-For 3600 Pa at 22.5 deg without downforce this gives 156 cm² for 6.2 kg, 320 cm² for 12.7 kg and 504 cm² for 20 kg. Only rubber that really touches counts, so a tread needs a larger track. The value 3600 Pa is an even load on a whole module. It is a yardstick here, not a proven limit for a track.
+For 3600 Pa at 22.5 deg without downforce and with the example $h_c$ and $l_t$ of Step 4 this gives **253 cm²** for 6.2 kg, **518 cm²** for 12.7 kg and **816 cm²** for 20 kg. Only rubber that really touches counts, so a tread needs a larger track. The value 3600 Pa is an even load on a whole module. It is a yardstick here, not a proven limit for a track.
 
 ## Step 6: Our slide test
 
@@ -344,7 +369,7 @@ For three pads of 900 mm² this gives 0.50, 0.99 and 1.98 kg. On the tilted glas
 
 **The procedure** is in our test plan, [docs/test_plan.md](../docs/test_plan.md), under "Test 1: slide test", with the material list, the record sheet and the pass rule.
 
-**When does a rubber pass?** The lowest of 5 readings, on the worst surface, at 3600 Pa, must reach at least 0.621. That is the value for steady driving **without any help from the brush**. The brush may be lifted or stopped, so we do not lower this target because of Q9.
+**When does a rubber pass?** The lowest of 5 readings, on the worst surface, at 3600 Pa, must reach at least 0.621. That is the value for steady driving **with the brush lifted**, so without any help from it. We do not lower this target because of Q9. The same lowest reading also sets $a_{max}$ (Step 2): the pass value alone leaves nothing for braking.
 
 We do not name a test standard, because we have not checked one at its source.
 
@@ -353,20 +378,22 @@ We do not name a test standard, because we have not checked one at its source.
 **Commits us to:**
 
 - Checking every design against both conditions, sliding and tipping, with $n = 1.5$ as the target.
-- Counting $F_b$ as positive down the slope. The brush sweeps down the slope on every lane (Q9 and Q10, proposed), so in normal cleaning $F_b$ is negative. We still design the tracks to hold without this help, and we check the wrong direction as a fault case.
+- Counting $F_b$ as positive down the slope. The brush sweeps down the slope on every lane (Q9 and Q10, proposed), so in normal cleaning $F_b$ is negative. We still design the tracks to hold without this help, and we check the wrong direction, and a stopped brush on the glass, as fault cases.
+- Lifting the brush whenever it does not clean (Q12, proposed).
+- Track area that follows the robot mass, so that friction values are used only at pressures where they hold (Q15, proposed).
 - Answering slip with contact area, rubber and tread first. We do not add weight for grip.
-- Choosing slow starts uphill and gentle braking downhill in the control software.
+- Limiting uphill starts and downhill braking to $a_{max}$ in the control software, from the friction that we measure (Q16, proposed).
 - Running the slide test before we choose a track.
 
 **Still open:**
 
 - $\mu_s$ on our glass, dry, dusty and wet (site file row 68).
 - $F_b$ and $N_b$ of a real brush, and whether Q9 and Q10 are confirmed. The 0.05 $G$ and 0.1 $G$ used here are only examples.
-- The real acceleration and braking of the robot. The 0.5 m/s² used here is only an example.
+- What we do if the best rubber only just passes 0.621, because then $a_{max}$ is zero (Q16).
 - Robot mass, track length, track gauge and centre of mass height.
 - The tilt itself, which is not measured yet (site file row 42).
 - Whether we need downforce. That follows from the slide test.
-- Turning on the slope, crossing gaps, wind, and vibration from the brush, which may lower the grip.
+- Crossing gaps (entry 07), wind, and vibration from the brush, which may lower the grip.
 - The upper end of the tilt range (`decisions.md`, Q7).
 
 **What entry 03 (contact mechanics and abrasion) needs from here:**
@@ -376,7 +403,7 @@ We do not name a test standard, because we have not checked one at its source.
 | Normal force on both tracks | $0.924 G + F_d - N_b$ | Steps 1 and 3 |
 | Share on the lower track when driving across | $1/2 + 0.414 h_c / b_t$, 0.638 in the example | Step 4 |
 | Highest pressure compared with the mean | $1 + 2.485 h_c / l_t$, 1.62 in the example | Step 4 |
-| Track area for 3600 Pa mean pressure | 156, 320 and 504 cm² for 6.2, 12.7 and 20 kg | Step 5 |
+| Track area for a highest pressure of 3600 Pa | 253, 518 and 816 cm² for 6.2, 12.7 and 20 kg | Step 5 |
 | Largest brush push down the slope, hexagon tread | 0.085 $G$ | Step 2 |
 | Shear force of the tracks on the glass, steady | $0.383 G + F_b$ | Step 1 |
 | Pressures at which we will have friction data | 1800, 3600 and 7200 Pa | Step 6 |

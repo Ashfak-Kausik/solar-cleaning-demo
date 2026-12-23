@@ -89,7 +89,7 @@ def main():
 
     r.close("block width B, in mm", 2 * width + row_gap, stated("$B$")[0], 0.05)
     r.close("block slope length S without the slope gap, in mm", 2 * length, stated("$S$")[0], 0.05)
-    for name, symbol, factor, csv_row in (("rise H", "$H$", sin, 60), ("horizontal run D", "$D$", cos, 61)):
+    for name, symbol, factor, csv_row in (("rise H_r", "$H_r$", sin, 60), ("horizontal run D", "$D$", cos, 61)):
         fixed, per_gap = stated(symbol)
         r.close(f"{name} without the slope gap, in mm", 2 * length * factor, fixed, 0.05)
         r.close(f"{name}, share of the slope gap", factor, per_gap, 0.0005)

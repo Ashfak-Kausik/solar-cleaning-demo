@@ -68,7 +68,7 @@ We explain here the words, columns and status labels in `data/raw/mist_site_pane
 | Bifaciality factor | How strong the back side is compared with the front (as a percent). Not given on our datasheet. | NULL |
 | n-type monocrystalline / half-cut cells | The cell technology. Half-cut: each cell is cut in two, which is why we see a line running across the middle of the panel. | 144 cells (6 x 24) |
 | Pa (pascal) and mechanical load | Pa is pressure (force per area: 1 Pa = 1 newton per m2). Front load = how hard the glass can be pushed evenly (wind, snow); back load = pull from behind. | 5400 Pa front, 2400 Pa back |
-| Test load vs design load | Test load is what the panel survived in the lab. Design load is the safe working value = test load / 1.5. Our robot must stay far below the design load, and we must also avoid sharp point loads, which are more dangerous than even pressure. | Design load 3600 Pa |
+| Test load vs design load | Test load is what the panel survived in the lab. Design load is the safe working value = test load / 1.5. Our robot's highest track pressure must stay at or below the design load. That is a yardstick, not proof of safety. We must also avoid sharp point loads, which are more dangerous than even pressure. | Design load 3600 Pa |
 | AR coating | Anti-reflective coating on the glass that lets more light in. It is softer than glass, so it is the first thing a bad brush would scratch. | NULL (type unknown) |
 | Frame lip / frame face | Lip: how far the aluminium frame stands above the glass surface. Face: the visible width of the frame on the front. Our tracks and brushes must cross or reach these at every module edge. | NULL (to measure) |
 | Junction box, connector (HCB40, MC4) | The box on the back where the cables leave the panel, and the plug type. We need these when we connect a meter to measure power. | IP68, 3 diodes |
@@ -82,7 +82,7 @@ We explain here the words, columns and status labels in `data/raw/mist_site_pane
 | Safety factor | Extra margin on a minimum value to cover uncertainty. Here we use 1.5 x the minimum friction. | 0.621 |
 | Gravity component along slope | The part of our robot's weight that pulls it down the panel: weight x sin(tilt). | 0.383 x robot weight at 22.5 deg |
 | Soiling / soiling loss | Soiling: dust and dirt on the glass. Soiling loss: the percent of power lost because of it. | NULL (to measure) |
-| Slide test / scratch test | Slide test: we tilt a panel with track samples on it and note the angle where each slips (gives mu). Scratch test: we run brush samples with sand on glass and check for marks. | Rows 68 and 69 |
+| Slide test / scratch test | Slide test: we tilt a panel with track samples on it and note the angle where each slips (gives mu). Scratch test: we run brush samples with our own roof dust on glass and check for marks. | Rows 68 and 69 |
 
 ## How we use and update the file
 

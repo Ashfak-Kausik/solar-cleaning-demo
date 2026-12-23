@@ -25,7 +25,7 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 
 - Rubber: Shore A35 or softer, with flat, hexagon and zigzag tread.
 - Surface: dry and clean, dusty, and wet.
-- Pressure on level glass: 1800, 3600 and 7200 Pa (our choice). For three pads of 900 mm² this needs 0.50, 0.99 and 1.98 kg, holder included.
+- Pressure on level glass: 1800, 3600 and 7200 Pa (our choice). These give us our own friction values. We use each value only for tracks at or below its pressure (decision Q15). For three pads of 900 mm² this needs 0.50, 0.99 and 1.98 kg, holder included.
 
 **What we need:** a spare ASTRO N5 590 W module on a tilting frame that reaches at least 45 deg, an inclinometer, a flat holder with three pads, weights, a spray bottle, a scale, roof dust, clean cloths and a camera.
 
@@ -38,7 +38,7 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 5. Place the holder with its longer side along the slope and the weights low. A tall holder tips instead of sliding, and then the reading is wrong. The height of its centre of mass must stay below the distance to its lower edge divided by the friction coefficient.
 6. Wait 30 s, the same time for every run (our choice), because rubber can grip more after resting.
 7. Raise the frame slowly and evenly, without jerks. Stop when the sample starts to slide and keeps sliding. Read the angle.
-8. Do 5 runs per combination. Move to a fresh strip of glass each time, and mix the order of the rubbers.
+8. Do 5 runs per combination of rubber, surface and pressure. Move to a fresh strip of glass each time, and mix the order of the rubbers.
 9. Do all dry runs first, then dusty, then wet. For dust, weigh what we spread on a marked area and record it in g/m². For wet, spray the same amount before every run and record it.
 10. Look at the glass for marks after each rubber, with photos.
 
@@ -46,7 +46,9 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 
 **How exact is it?** An angle error of 0.5 deg changes the result by about 0.012 near 0.62. That is small compared with the differences between rubbers.
 
-**Pass (proposed):** the **lowest** of the 5 readings, on the worst surface, at 3600 Pa, is at least **0.621**. This is the need at steady speed with no help from the brush. Faster starts and stops need more (entry 02, Step 2).
+**Pass (proposed):** the **lowest** of the 5 readings, on the worst surface, at 3600 Pa, is at least **0.621**. This is the need at steady speed with the brush lifted.
+
+**The same lowest reading also sets the braking limit** $a_{max} = g (\mu_s \cos\theta / n - \sin\theta)$ for our controller (decision Q16; entry 02, Step 2). At 0.621 it is zero, at 0.65 it is 0.17 m/s², at 0.70 it is 0.48 and at 0.76 it is 0.84. So we write down this limit for every rubber that passes, and prefer the rubber with the most room for braking.
 
 | Run | Rubber and tread | Surface | Pressure (Pa) | Dust (g/m²) or water (ml) | Angle (deg) | $\tan\theta_{slip}$ | Marks on the glass |
 |---|---|---|---|---|---|---|---|
@@ -81,7 +83,7 @@ That is 3 depths x 2 surfaces x 2 directions = 12 settings per brush, with 5 rea
 6. Read the scale for $N_b$ (kg x 9.81) and the spring scale for $F_b$. Note the direction in which the plate is pulled, the speed, and the motor current and voltage.
 7. Lift the brush and repeat until there are 5 readings. Then change the direction, then the depth.
 8. Do all dry runs first, then wet, with the same amount of water each time.
-9. Measure the contact width: with the brush stopped, press it at each depth onto inked paper.
+9. Measure the contact width: with the brush stopped, press it at each depth onto inked paper, without moving it sideways.
 10. Read the motor power once with the brush turning in the air. The difference is the power used at the glass.
 
 **Grit check for L8** (decision Q10: the brush sits at the downhill end and sweeps down the slope)
@@ -118,11 +120,11 @@ That is 3 depths x 2 surfaces x 2 directions = 12 settings per brush, with 5 rea
 - Brush force: the lowest and the highest usable setting from test 2.
 - Surface: dry with dust, and wet with dust.
 
-**Samples:** a spare ASTRO N5 590 W module is best, because it has the real coating. We never cut a module, because tempered glass shatters. If we use separate glass, it must be solar glass with an anti-reflective coating, and we note the maker. Each brush gets 3 marked areas for dry and 3 for wet. One area is never brushed. One more area is cleaned by hand, with water and a soft cloth, to show what the cleaning before each inspection does by itself.
+**Samples:** a spare ASTRO N5 590 W module is best, because it has the real coating. We never cut a module, because tempered glass shatters. If we use separate glass, it must be solar glass with an anti-reflective coating, and we note the maker. Each brush gets 3 marked areas for dry and 3 for wet **at each of the two brush forces**, so 12 areas per brush. One area is never brushed. One more area is cleaned by hand, with water and a soft cloth, to show what the cleaning before each inspection does by itself.
 
 **Dust:** we collect it from the panels and the roof next to them, dry it, remove leaves and stones with a sieve, mix it into one batch and keep it closed. We use only this batch, and estimate its particle sizes (test 4, part A). If we can, we ask a laboratory for its quartz content.
 
-**Passes:** we inspect at 0, 100, 500, 1000 and 2300 passes. One pass means the brush crosses the area once. 2300 passes are about 25 years of cleaning every 4 days. Many coatings in published tests were damaged much earlier, within 10 to 100 cycles, so the early inspections matter most.
+**Passes:** we inspect at 0, 100, 500, 1000, 2300 and 4600 passes. One pass means the brush crosses the area once. 25 years of cleaning every 4 days are about 2280 cleanings. Where two lanes overlap, the glass gets two passes per cleaning, so we go on to **4600 passes** (decision Q17). The stop at 2300 stands for glass outside the overlap. Many coatings in published tests were damaged much earlier, within 10 to 100 cycles, so the early inspections matter most.
 
 **Procedure**
 
@@ -148,9 +150,9 @@ That is 3 depths x 2 surfaces x 2 directions = 12 settings per brush, with 5 rea
 | Microscope or macro photo | no more new scratches than on the hand-cleaned area, and no place where the coating is gone | more scratches, or coating missing anywhere |
 | Transmittance or haze, if we have a meter | the change is within the spread of repeated readings on the area never brushed | the change is larger |
 | Isc ratio, if we have it | the change against the reference is within the spread of repeated readings | the change is larger |
-| **Whole brush setting** | all 3 areas pass every check at 2300 passes | any area fails any check |
+| **Whole brush setting** | all 3 areas pass every check at 4600 passes | any area fails any check |
 
-A setting that fails late is not useless: we record the passes it survived. The highest force per metre of brush that passes becomes our limit L2 in entry 03.
+A setting that fails late is not useless: we record the passes it survived. One that lasts 2300 passes but not 4600 could still work with less overlap. The highest force per metre of brush that passes becomes our limit L2 in entry 03.
 
 | Area | Brush | Force per metre (N/m) | Dry or wet | Dust (g/m²) | Passes | New lines by eye | Scratches in photos | Coating gone? | Photo No. |
 |---|---|---|---|---|---|---|---|---|---|
@@ -164,25 +166,25 @@ A setting that fails late is not useless: we record the passes it survived. The 
 
 The brush test above is the main part of test 3. We call this one part D so that nobody mixes it up with parts A to C of test 4.
 
-**Question:** does a track harm the glass when it rolls over dust that is not brushed yet (decision [Q11](../notebook/decisions.md)), and when it skids in a turn ([entry 05](../notebook/entry_05_coverage_and_kinematics.md), Step 3)?
+**Question:** does a track harm the glass when it rolls over dust that is not brushed yet (decision [Q11](../notebook/decisions.md)), and when it skids by accident? By decision Q14 our tracks never turn on the glass, so a skid is a fault. [Entry 05](../notebook/entry_05_coverage_and_kinematics.md), Step 3, gives its size.
 
 **What we vary**
 
 - Rubber: the best one or two from test 1.
-- Pressure: **2278 Pa and 7347 Pa**, the highest track pressures of entry 03 for the 6.2 kg and the 20 kg example robot, heading along the slope.
-- Movement: *rolled*, or *dragged* over 10, 40 or 110 mm (our choice). In entry 05, one 90 deg turn slides over the glass by 39 mm on average and 106 mm at the worst spot.
+- Pressure: **3600 Pa and 7200 Pa**. The first is limit L4, the highest pressure under our example tracks at every robot mass (entry 03). The second is twice that, for peaks under road wheels and for faults (our choice). Test 1 uses the same two values.
+- Movement: *rolled*, or *dragged* over 10, 40 or 110 mm (our choice). In entry 05, one 90 deg turn would slide over the glass by 28 to 63 mm on average, and by 66 to 148 mm at the worst spot, depending on the track width.
 - Surface: dry with dust, and wet with dust, with the dust batch and the amounts of the brush test.
 
 For each rubber, with 3 repeats, that is 2 pressures x 2 surfaces x 3 = 12 rolled areas, and 2 pressures x 3 distances x 2 surfaces x 3 = 36 drag marks. All of them lie on the same kind of glass as the brush areas, next to one area that is never touched and one that is only cleaned by hand.
 
-**What we need:** as for the brush test, and a flat track piece of 100 x 50 mm on a stiff holder, weights, a guide rail, and a spring scale for the drag force. On level glass, 5000 mm² of rubber needs **1.16 kg** for 2278 Pa and **3.74 kg** for 7347 Pa, holder included. For a tread, we use the area that really touches (test 1, step 3) and change the mass to match.
+**What we need:** as for the brush test, and a flat track piece of 100 x 50 mm on a stiff holder, weights, a guide rail, and a spring scale for the drag force. On level glass, 5000 mm² of rubber needs **1.83 kg** for 3600 Pa and **3.67 kg** for 7200 Pa, holder included. For a tread, we use the area that really touches (test 1, step 3) and change the mass to match.
 
 **Procedure**
 
 1. **Write down the pass rule below and sign the date before the first pass.** Do part D after test 1 and after the dust estimate (test 4, part A).
 2. Clean, mark and inspect all areas at 0 passes, exactly as in the brush test.
 3. Spread the weighed dust. Renew it every 100 rolled passes, and before every new drag mark.
-4. **Rolled:** push a short loaded track loop along the rail without slipping. If we do not have a loop yet, set the loaded piece down and lift it straight up again, because that is what a rolling track does to the glass (entry 03, Step 4). Record which of the two we used. Inspect at 100, 500, 1000 and 2300 passes.
+4. **Rolled:** push a short loaded track loop along the rail without slipping. If we do not have a loop yet, set the loaded piece down and lift it straight up again, because that is what a rolling track does to the glass (entry 03, Step 4). Record which of the two we used. Inspect at 100, 500, 1000, 2300 and 4600 passes. Each cleaning rolls twice over the same strip, once down and once back up, so 4600 passes stand for 25 years here too.
 5. **Dragged:** set the loaded piece down and pull it sideways over the chosen distance with the spring scale. Record the force. Lift it, bring it back through the air, and repeat on the same mark. Inspect after 1, 10 and 100 drags.
 6. Inspect like the brush areas: rinse, clean with a wet soft cloth without pressing, let it dry, then lamp from the side and microscope or macro photos at the same spots.
 7. Look at the rubber too: grit that is pressed into it.
@@ -191,10 +193,10 @@ For each rubber, with 3 repeats, that is 2 pressures x 2 surfaces x 3 = 12 rolle
 
 | Result | What it means |
 |---|---|
-| Rolled passes at 2300 passes, dry and wet, at both pressures | Rolling over unbrushed dust does not harm the glass. The reason for Q11 that concerns scratches falls away, and we look at the faster lane order again. |
+| Rolled passes at 4600 passes, dry and wet, at both pressures | Rolling over unbrushed dust does not harm the glass. The reason for Q11 that concerns scratches falls away, and we look at the faster lane order again. |
 | Rolled fails | Q11 stands. We must also protect the strip at the upper edge, where the tracks still roll on dust. |
-| Dragged fails at any distance | Limit L1 stays: no skid turns on dusty glass. We record the shortest distance and the fewest drags that left a mark. |
-| Dragged passes at 110 mm and 100 drags, dry and wet, at both pressures | We may look at L1 again in a new dated decision. |
+| Dragged fails at any distance | One accidental skid can already harm the glass. We record the shortest distance and the fewest drags that left a mark, and the robot must report every skid. |
+| Dragged passes at 110 mm and 100 drags, dry and wet, at both pressures | A single accidental skid is not a disaster. Limit L1 and Q14 stay all the same: the tracks never turn on the glass. |
 
 The drag force divided by the load also gives the sideways friction coefficient, which is NULL in entry 05.
 
@@ -282,5 +284,5 @@ This small part gives the dust numbers for our choice between dry and wet cleani
 
 1. We save every single reading in `data/raw/`, not only the averages, with the date and the instrument. We do not write people's names.
 2. The summary goes into `data/raw/mist_site_panel.csv`: row 68 for the slide test and row 69 for the scratch test. The dust, droppings and track piece results get new rows.
-3. We update entries 02 to 05, and add a dated decision that confirms or replaces Q9, Q10 and Q11.
+3. We update entries 02 to 05, and add a dated decision that confirms or replaces Q9 to Q17 where the results touch them.
 4. We run `python notebook/checks/run_all.py`.

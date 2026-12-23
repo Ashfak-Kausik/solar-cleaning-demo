@@ -195,7 +195,7 @@ Every value is NULL until test 4. The last column gives where our test starts, n
 | 7. Give up safely | It reports the spot for cleaning by hand. It does not press harder. | none | | |
 <!-- sequence end -->
 
-Step 3 is the key to a short mission. If the robot waited beside each dropping, ten droppings with 5 minutes each would cost 50 minutes. If it wets them all first and comes back, it pays the soak time about once.
+Step 3 is the key to a short mission. If the robot waited beside each dropping, ten droppings with 5 minutes each would cost 50 minutes. If it wets them all first and comes back, it pays the soak time about once. Entry 05 (Step 1) adds the drive back to the lane plan. The brush stays lifted during the soak (Q12).
 
 Spot wetting is also cheap. A dropping of 50 cm² at 0.5 ml/cm² needs 25 ml, so ten of them need 0.25 L.
 
@@ -227,7 +227,7 @@ $$m_w = \frac{\rho_w q_w A_b}{n_f}$$
 | $m_w$ | mass of water in a full tank | kg | calculated |
 | $\rho_w$ | density of water | kg/L | 1 |
 | $q_w$ | specific water consumption | L/m² | parameter, see below |
-| $A_b$ | glass area of the 2 x 2 block | m² | 10.33 (site file row 63) |
+| $A_b$ | area of the four modules in the 2 x 2 block, frames included | m² | 10.33 (site file row 63). The glass alone is slightly smaller (row 19 is NULL), so the water is slightly overestimated |
 | $n_f$ | number of tank fills per cleaning | none | 1 for Phase 1 (one run on one fill, from our project brief) |
 
 <!-- water start -->
@@ -247,7 +247,7 @@ $$m_w = \frac{\rho_w q_w A_b}{n_f}$$
 What we learn:
 
 - **A full wash needs a tank as heavy as the robot.** At 2 L/m² the water for our small block weighs 20.7 kg. Even the lowest value weighs 5.2 kg.
-- This mass does not change the friction that we need (entry 02), but it raises the track pressure, and measured wet friction falls with pressure (#16). It also loads the UAV in Phase 2.
+- This mass does not change the friction that we need (entry 02), but it raises the track pressure, and measured wet friction falls with pressure (#16). So the track area must be sized for the robot with a full tank (Q15). It also loads the UAV in Phase 2.
 - **If the tank holds 1 L, we may use only 0.097 L/m².** That is about a fifth of the lowest published value here. We have no source that shows clean glass at this level.
 - Wetting only the droppings changes the picture: 0.25 L for ten of them, about 20 times less than the lightest wash.
 
@@ -290,7 +290,7 @@ Our photos from test 4 can become the first training and test pictures.
 - How fast dust cements on our roof, and measured humidity and dew there.
 - Which water we use, and what it leaves behind when it dries.
 - How the robot finds a dropping.
-- Soiling loss on our arrays now (site file row 58).
+- Soiling loss on our arrays now (site file row 58). The MIST study with an I-V scanner (#30) offers a method for this reading. We keep it for that measurement and take no value from it here.
 
 ## References
 

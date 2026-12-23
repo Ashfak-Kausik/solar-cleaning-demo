@@ -123,13 +123,29 @@ def main():
     need_num = sp.lambdify((G, g, n, th, Fb, Fd, ay), sp.Abs(need), "math")
     across_num = sp.lambdify((G, g, n, th, Fb, Fd, ax), across, "math")
     wrong = []
-    for name, accel, brush, one, safe in table(entry, "cases"):
+    for name, brush, one, safe in table(entry, "cases"):
         f = across_num if "across" in name else need_num
         for factor, shown in ((1.0, one), (1.5, safe)):
-            value = f(80.0, G_ACC, factor, tilt, 80.0 * float(brush), 0.0, float(accel))
+            value = f(80.0, G_ACC, factor, tilt, 80.0 * float(brush), 0.0, 0.0)
             if abs(value - float(shown)) > 0.0005:
                 wrong.append((name, factor, round(value, 4)))
-    r.claim("every value in the table of cases is right", not wrong, str(wrong or "10 cases"))
+    r.claim("every value in the table of cases is right", not wrong, str(wrong or f"{len(table(entry, 'cases'))} cases"))
+    limit = sp.solve(sp.Eq(mu * N_sol.subs(Fd, 0), n * T_sol.subs(Fb, 0)), ay)[0]
+    r.claim("largest acceleration is g (mu cos / n - sin)",
+            sp.simplify(limit - g * (mu * sp.cos(th) / n - sp.sin(th))) == 0)
+    r.claim("at a_max the friction needed is exactly the friction there is",
+            sp.simplify(need.subs({Fb: 0, Fd: 0, ay: limit}) - mu) == 0)
+    wrong = []
+    for m, along_, across_ in table(entry, "accel"):
+        grip = float(m) * cos / 1.5
+        values = G_ACC * (grip - sin), G_ACC * math.sqrt(max(0, grip ** 2 - sin ** 2))
+        # 0.621 is tan(22.5 deg) x 1.5 rounded down, so its limit is zero within 0.01
+        wrong += [(m, v, s) for v, s in zip(values, (along_, across_)) if abs(v - float(s)) > 0.005]
+    r.claim("every value in the acceleration table is right", not wrong and len(table(entry, "accel")) == 4, str(wrong or ""))
+    r.claim("no fixed acceleration is left in the entry", "0.5 m/s" not in entry and "0.704" not in entry)
+    steep = math.radians(25)
+    r.claim("25 deg needs 0.699 and leaves 0.36 m/s2 at 0.76", abs(1.5 * math.tan(steep) - 0.699) < 0.0005
+            and abs(G_ACC * (0.76 * math.cos(steep) / 1.5 - math.sin(steep)) - 0.36) < 0.005)
     r.close("friction target in site file row 65", 1.5 * tan, float(site[65]["Value"]), 0.0005)
 
     text = catalogue[16]["Why it matters for us"]
@@ -203,9 +219,12 @@ def main():
     r.close("tan 25 deg", math.tan(math.radians(25)), 0.466, 0.0005)
     load = float(site[23]["Value"])
     r.claim("the derived design load lies below the measured pressures", load < density[0] * 1000 * G_ACC)
-    areas = [m * G_ACC * cos / load * 1e4 for m in masses]
-    r.claim("track areas for 3600 Pa are 156, 320 and 504 cm2", [round(a) for a in areas] == [156, 320, 504]
-            and entry.count("156") == entry.count("320") == entry.count("504") == 2, str([round(a, 1) for a in areas]))
+    areas = [m * G_ACC * cos / load * (1 + 6 * height * tan / length) * 1e4 for m in masses]
+    r.claim("track areas for a highest pressure of 3600 Pa are 253, 518 and 816 cm2", [round(a) for a in areas] == [253, 518, 816]
+            and entry.count("253") == entry.count("518") == entry.count("816") == 2, str([round(a, 1) for a in areas]))
+
+    r.claim("0.76 is used only below the pressure at which it was measured", load <= density[0] * 1000 * G_ACC
+            and "at or below the pressure at which it was measured" in entry)
 
     # Slide test
     r.claim("slide test masses are 0.50, 0.99 and 1.98 kg",
@@ -218,7 +237,7 @@ def main():
     # --- Figures ---------------------------------------------------------------
     with open(ROOT / "data/processed/entry_02_plot_data.csv", encoding="utf-8", newline="") as f:
         points = [(p["figure"], p["curve"], float(p["x"]), float(p["y"])) for p in csv.DictReader(f)]
-    options = {"limit": (1.0, 0.0, 0.0), "steady": (1.5, 0.0, 0.0), "n = 1.5, speeding": (1.5, 0.0, 0.5),
+    options = {"limit": (1.0, 0.0, 0.0), "steady": (1.5, 0.0, 0.0),
                "n = 1.5, brush": (1.5, 0.1, 0.0)}
     down_num = sp.lambdify((G, n, th, Fb, mu), down, "math")
     worst, counted = {}, {}

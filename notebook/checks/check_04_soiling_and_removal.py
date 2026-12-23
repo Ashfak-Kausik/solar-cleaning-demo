@@ -102,7 +102,7 @@ def main():
     strip = 2 * math.sqrt(2 * 0.05 * 0.005 - 0.005 ** 2)
     r.close("contact width of entry 03, in mm", strip * 1000, 43.6, 0.05)
     longest = [int(x) for x in re.findall(r"\d+", site[57]["Value"])][1]
-    r.claim("1520 passes is the smaller count of entry 03", "1520 to 2280 passes" in entry03
+    r.claim("1520 passes is the smaller count of entry 03", "1520 to 2280 **cleanings**" in entry03
             and abs(25 * 365.25 / longest - 1520) < 5)
     wrong = []
     for row in table(entry, "dwell"):

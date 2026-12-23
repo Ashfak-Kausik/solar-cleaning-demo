@@ -8,6 +8,8 @@ We record here every choice that shapes the design. We do not rewrite an old dec
 
 ### Q1. Where does our design reasoning live?
 
+Status: **decided**, except the part on the Google Sheet, which Q5 replaced. (Status line added on 2026-12-24, after the status review.)
+
 **Decision.** This notebook is the single source of truth. Every design value used in simulation, CAD or firmware must trace back to an entry here. Measured site and panel facts are entered in our Google Sheet and exported to `data/raw/mist_site_panel.csv`, which the entries read.
 
 **Alternatives rejected.** Keeping the reasoning in slides, chat or separate documents. Keeping it only in code comments.
@@ -17,6 +19,8 @@ We record here every choice that shapes the design. We do not rewrite an old dec
 **Affects.** All entries, and everything in `sim/`, `cad/` and `firmware/`.
 
 ### Q2. What is the Phase 1 target?
+
+Status: **decided**. (Status line added on 2026-12-24, after the status review.)
 
 **Decision.** One 2 x 2 block of MIST Site A modules: two along the row and two up the slope, 10.33 m² of module area. A person places the robot and takes it away.
 
@@ -28,6 +32,8 @@ We record here every choice that shapes the design. We do not rewrite an old dec
 
 ### Q3. Do we design for one panel or for many?
 
+Status: **decided**. (Status line added on 2026-12-24, after the status review.)
+
 **Decision.** We design a parametric, adaptable system. Panel size, gap, tilt, frame height and brush width are inputs to our calculations, not fixed numbers inside them. The MIST panels are the first case, not the only case.
 
 **Alternatives rejected.** A robot shaped only around the ASTRO N5 module. A universal robot meant to fit every site from the start.
@@ -38,6 +44,8 @@ We record here every choice that shapes the design. We do not rewrite an old dec
 
 ### Q4. How do we weigh the criteria for reference designs?
 
+Status: **decided**, can be revised. (Status line added on 2026-12-24, after the status review.)
+
 **Decision.** Fit to our case 0.30, evidence 0.25, buildability 0.20, scratch and fall safety 0.15, open material 0.10. **We can revise these weights** with a new dated entry.
 
 **Alternatives rejected.** Equal weights, which would let open code count as much as working on our slope. Ranking by impression, without scores.
@@ -47,6 +55,8 @@ We record here every choice that shapes the design. We do not rewrite an old dec
 **Affects.** Entry 00, `data/processed/reference_scores.csv` and the shortlists. In entry 00, moving 0.05 of weight between any two criteria never lets an outside example overtake a shortlisted one. In the servicing interface, two examples draw level in 2 of the 20 cases.
 
 ### Q5. Where are the master copies of our data?
+
+Status: **decided**. (Status line added on 2026-12-24, after the status review.)
 
 **Decision.** `data/raw/mist_site_panel.csv` and `data/raw/catalogue.csv` in this repo are now the master copies. We edit them here, not in the Google Sheet. **This replaces the part of Q1** that said we enter facts in the Google Sheet and export them. The rest of Q1 stands.
 
@@ -62,6 +72,8 @@ We record here every choice that shapes the design. We do not rewrite an old dec
 
 ### Q6. Which coordinate frames do we use?
 
+Status: **decided**. (Status line added on 2026-12-24, after the status review.)
+
 **Decision.** The panel frame has its origin at the lower-left corner of the 2 x 2 block, x along the row to the right, y up the slope, and z out of the glass. The world frame shares the origin and the x axis, and has z straight up. The tilt is a positive rotation about x. Entry 01 gives the full definition.
 
 **Alternatives rejected.** z pointing into the glass, which gives the robot a negative height. An origin at the centre of the block, which makes lane and edge positions harder to read. y pointing down the slope.
@@ -71,6 +83,8 @@ We record here every choice that shapes the design. We do not rewrite an old dec
 **Affects.** Every later entry, simulation, CAD and firmware.
 
 ### Q7. What range of panels must the robot handle? (OPEN)
+
+Status: **open**. (Status line added on 2026-12-24, after the status review.)
 
 **Open decision.** Nothing is fixed yet. Entry 01 proposes these design ranges as a starting point, all "proposed, to be decided":
 
@@ -86,11 +100,15 @@ We record here every choice that shapes the design. We do not rewrite an old dec
 
 **Why it is open.** The slope gap, frame lip height and height mismatch are still NULL at MIST, and the ranges for module size are assumed. Wide ranges also cost size and weight.
 
+**Note added 2026-12-24 (status review, no. 14).** A tilt of 30 deg needs a friction coefficient of **0.866** with our safety factor. The best wet value we have is 0.76, so wet cleaning at 30 deg would need downforce. **Open option, not decided:** an upper tilt of 25 deg for wet cleaning without downforce. It needs 0.699 at steady speed, and at 0.76 it still leaves 0.36 m/s² for braking (entry 02). At 26.9 deg nothing would be left for braking. The slide test on our own glass decides.
+
 **What will settle it.** The next roof visit (`docs/measurement_plan.md`), datasheets of other common modules, and the friction limits from entry 02. We then add a new dated decision that replaces this one.
 
 **Affects.** Track length, ground clearance, brush width and the holding force on the slope.
 
 ### Q8. How do we count stability, and how do we answer slip?
+
+Status: **decided**, except the brush-sign part, which Q9 replaced. (Status line added on 2026-12-24, after the status review.)
 
 **Decision.** We check every design against sliding and tipping with a safety factor of 1.5 as the target. The brush reaction is positive when it pushes the robot down the slope, and we design for that sign until the brush direction is chosen. If a track slips, we first change contact area, rubber or tread. Downforce is the backup. We do not add weight to gain grip.
 
@@ -120,6 +138,12 @@ Status: **proposed**, to be confirmed by the brush force test (`docs/test_plan.m
 - When the robot drives **across** the slope, the bristles sweep along the row, so this rule does not apply there.
 - The help is not a safety feature. The tracks must hold without it, because the brush can stop or be lifted.
 
+**Notes added 2026-12-24 (status review, nos. 10, 15 and 16).**
+
+- This decision applies to lanes **up and down the slope**. The lane direction itself is still open (entry 05).
+- The rejected line "keeping one motor direction" holds only for a robot that turns around. Q10 lets the robot reverse instead, so one motor direction is now what we propose.
+- The pass along the lower frame is now worked out in entry 05: 1.7 m and 9 s.
+
 **What will settle it.** The brush force test measures $N_b$ and $F_b$ in both directions. Entry 03 shows that the help is real only if the brush friction coefficient is above 0.414 at our tilt.
 
 **Affects.** Brush drive, track protection, coverage plan, entry 02 and entry 03.
@@ -144,6 +168,13 @@ Status: **proposed**, to be confirmed by the brush force test (`docs/test_plan.m
 - **Open:** at the upper edge, the brush is at the far end of the robot. The strip of glass under the body, about one robot length, is not brushed unless we find a way to reach it. This matters for "full coverage", and goes to the same entry.
 - **Open:** if a lane starts with the uphill drive, the tracks roll over dust that is not brushed yet. Starting each lane from the top avoids this. The same entry decides the order.
 
+**Notes added 2026-12-24 (status review, nos. 5, 10, 15 and 16).**
+
+- This decision applies to lanes **up and down the slope**. The lane direction itself is still open (entry 05).
+- It adopts "one motor direction", which Q9 had rejected for a robot that turns around.
+- The coverage and kinematics entry is entry 05. It compares the ways to change lanes and to reach the upper edge, and leaves both open for entry 06. Q11 answers the point on lane order.
+- Q13 narrows the rejected "second brush at the uphill end".
+
 **What will settle it.** Test 2 shows on which side of the brush the grit lands. The coverage and kinematics entry must solve the three open points.
 
 **Affects.** Brush mounting and motor, mass layout, lane order, entry 02 and entry 03.
@@ -166,6 +197,132 @@ Status: **proposed**, to be confirmed by the upper edge height (site file row 48
 
 **Still open, and not decided here.** Lane direction, the mechanism for the sideways move, and the way to reach the upper edge. Q10 alone covers only 88.5% of the glass, so "full coverage" needs one more part or move. Entry 05 compares the options.
 
+**Notes added 2026-12-24 (status review, nos. 1, 8, 9 and 10).**
+
+- This decision applies to lanes **up and down the slope**. The lane direction itself is still open (entry 05).
+- Q12 replaces "lifted or stopped": the brush is lifted.
+- After the last lane comes the pass along the **lower edge** that Q9 asks for (1.7 m, 9 s). If droppings were wetted, the robot first returns to them, brushes them briefly, and then does the lower-edge pass.
+- The numbers above were worked out without the lower-edge pass and with tracks 50 mm wide. With the pass, and with tracks that fit the robot mass (Q15), entry 05 now gives: 118 s against 198 s, 68% more driving, and 8.1% to 8.9% of the glass rolled on before it is brushed, against 10.7% to 27.0%. Coverage over glass area stays at 88.5%.
+
 **What will settle it.** The height of the upper edge, and a loaded track piece rolled over dusty glass ([test 3, part D](../docs/test_plan.md#part-d-a-loaded-track-piece)).
 
 **Affects.** Coverage plan, brush lift, placement in both phases, entry 07 and entry 10.
+
+### Q12. Where is the brush when it is not cleaning?
+
+Status: **proposed**, to be confirmed on the first test rig.
+
+**Decision.** Whenever the robot is not cleaning, the brush is **lifted off the glass**: while it climbs, changes lanes, waits for a dropping to soak, or stops because of a fault. A stopped brush that touches the glass is a **fault case only**. **This replaces "lifted or stopped" in Q11**, in its decision and in its consequences. The rest of Q11 stands.
+
+**Alternatives rejected.** Stopping the brush but leaving it down: it is dragged up the slope, pushes the robot down (entry 02), takes load off the tracks, and slides grit over the glass (entry 03). Letting it turn all the time: every extra pass wears the coating.
+
+**Why.** Entries 02 and 03 already treat a stopped brush on the glass as a fault. Our friction target of 0.621 counts no brush force, so it is true only with the brush lifted.
+
+**Consequences.**
+
+- The robot needs a brush lift, with its own drive and a sensor that shows whether the brush is up.
+- The lift must also work when power fails, for example with a spring that raises the brush. How is open (entry 06).
+- The pass along the lower edge is cleaning, so the brush is down and turning there.
+- Limit L1 of entry 03 now covers the brush too: a stopped brush that is dragged counts as sliding.
+
+**What will settle it.** A lift on the test rig, checked for clearance with a feeler gauge, also with the power cut.
+
+**Affects.** Brush mounting, mass, energy budget, entries 02, 03, 05 and 06.
+
+### Q13. Is every second brush at the uphill end ruled out?
+
+Status: **proposed**. Entry 06 chooses how we reach the upper edge.
+
+**Decision.** What we reject is a **full-length second brush** at the uphill end that works as a main brush on every lane. A **short, liftable top-edge brush**, used only on the last strip at the upper edge, stays an option. **This replaces the rejected line "a second brush at the uphill end" in Q10.** The rest of Q10 stands.
+
+**Alternatives rejected.** Rejecting every second brush: that would remove one of the few ways to reach the upper edge before we have compared them. Allowing the full-length one: it sweeps grit towards the tracks on every lane (limit L8) and adds the most mass.
+
+**Why.** With one brush at the downhill end, the robot covers 88.5% of the glass (entry 05). Something must reach the last strip.
+
+**Consequences.**
+
+- A top-edge brush also sweeps downhill, so it throws grit towards the tracks while it works. It must be tested for L8.
+- A brush of 430 mm that only follows the lanes reaches 99.2%, because it misses both upper corners. Full coverage needs it to reach 85 mm further out at each side, for example by moving sideways along the top edge. Entry 06 must show how.
+
+**What will settle it.** Entry 06, together with the sideways move, and the grit check in test 2.
+
+**Affects.** Entries 05 and 06, test 2.
+
+### Q14. May the tracks ever turn on the glass?
+
+Status: **proposed**.
+
+**Decision.** No. The tracks **never turn on the glass**, at any friction, dry or wet, clean or dusty. **This replaces the part of limit L1 in entry 03** that allowed turning on the spot on clean or wet glass.
+
+**Alternatives rejected.** Turning only on clean or wet glass: entry 05 shows that every turn of a two-track robot slides, whatever the friction. Wide curves: only the total angle counts, not the radius.
+
+**Why.** With example tracks of 400 mm, a turn of 90 deg slides them sideways by 157 mm on average. On the glass that they touch, this wears like 15 to 35 gentle brush passes, and like 37 to 82 at the worst spot (entry 05).
+
+**Consequences.**
+
+- Lane changes need a mechanism that rolls sideways, or that lifts the robot. The choice is open (entry 06).
+- The person or the UAV must set the robot down with the right heading.
+- Even if test 3, part D, shows no marks from dragging, this rule stays. Changing it needs a new dated decision.
+
+**What will settle it.** Test 3, part D, shows how much harm an accidental skid does. The rule itself follows from the geometry.
+
+**Affects.** Entries 03, 05 and 06, test 3.
+
+### Q15. How large are the tracks, and which friction value may we use?
+
+Status: **proposed**.
+
+**Decision.** Track area **follows the robot mass**: it must be large enough that the highest track pressure stays at or below 3600 Pa (limit L4). For our example masses of 6.2, 12.7 and 20 kg this gives **253, 518 and 816 cm²**. We use a friction value only at pressures **at or below the pressure at which it was measured**. **This replaces the fixed example tracks of 400 cm²** in entries 03 and 05.
+
+**Alternatives rejected.** One track size for every mass: at 20 kg it gave 7347 Pa, twice our own limit. Using a friction value at any pressure: paper #16 shows that wet friction falls as pressure rises.
+
+**Why.** Below its measured pressure a friction value is on the safe side, above it is not. The value 0.76 was measured at 4316 Pa, so it may be used for tracks that meet L4.
+
+**Consequences.**
+
+- Our examples keep the track length of 400 mm and change the width: 32, 65 and 102 mm. This is an example, not a choice.
+- Longer, narrower tracks also lower the pressure, but they slide more per turn and leave a wider unbrushed strip at the upper edge (entry 05).
+- The mass must include the water on board (entry 04).
+- For 0.5275 (#15) the paper gives no pressure. We use it only as a warning, never to pass a design.
+
+**What will settle it.** The slide test at 1800, 3600 and 7200 Pa gives our own values.
+
+**Affects.** Entries 02, 03, 05 and 08, tests 1 and 3.
+
+### Q16. How hard may the robot speed up and brake?
+
+Status: **proposed**.
+
+**Decision.** The controller limits speeding up while driving up, and braking while driving down, to $a_{max} = g (\mu_s \cos\theta / n - \sin\theta)$, with the static friction coefficient that we **measure**. The stopping distance at an edge follows from it. **This replaces the fixed example of 0.5 m/s²** in entries 02 and 05, and adds a number to the "control of starts and stops" in Q8.
+
+**Alternatives rejected.** A fixed value: it could ask for more grip than the rubber has. Raising the pass value of test 1 to cover braking: the right value depends on how hard we need to brake, which we can choose by driving more slowly.
+
+**Why.** At 22.5 deg and $n$ = 1.5 the limit is 0.84 m/s² for a friction coefficient of 0.76, 0.48 for 0.70 and 0.17 for 0.65. At 0.621 it is zero.
+
+**Consequences.**
+
+- A rubber that only just passes test 1 can hold the robot, but it cannot brake or start uphill inside the safety factor. We either take a better rubber, or accept a smaller safety factor for short stops in a new decision. **This is open.**
+- Speed near an edge depends on the measured friction (entry 05, Step 6).
+
+**What will settle it.** Test 1, then a braking test on the rig.
+
+**Affects.** Entries 02, 05, 08 and 10, test 1, firmware.
+
+### Q17. How do we count coverage and passes?
+
+Status: **proposed**.
+
+**Decision.** *Coverage* is counted over the **glass area** that we can see between the frames, not over the module area. The frame face width $b_f$ is a parameter, still NULL (site file row 19). *Passes* are counted **with overlap**: a strip where two lanes overlap gets two passes per cleaning, so tests that stand for 25 years run to about **4600 passes**. **This replaces the end count of 2300 passes** in entry 03 and test 3, and answers the question that entry 01 left open.
+
+**Alternatives rejected.** Module area: the robot would get credit for brushing aluminium. One pass per cleaning: it is true only outside the overlap strips, which cover 29% of the block width in our example.
+
+**Why.** Cleaning every 4 days gives about 2280 cleanings in 25 years, and twice that number of passes in an overlap strip.
+
+**Consequences.**
+
+- The module area of 10.33 m² stays correct for the size of our target (Q2), and is slightly too high for the water budget (entry 04).
+- Less overlap, or fewer and wider lanes, also means less wear.
+
+**What will settle it.** The frame face width from the roof visit.
+
+**Affects.** Entries 01, 03, 04 and 05, test 3.

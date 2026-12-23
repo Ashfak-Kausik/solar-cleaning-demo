@@ -31,14 +31,18 @@ def pressure_against_area(masses, tilt, load):
         mean = mass * GRAVITY * math.cos(tilt) / (area * 1e-4) / 1000
         ax.plot(area, mean, color=color, label=f"{mass:g} kg, mean")
         ax.plot(area, peak * mean, color=color, ls=(0, (4, 2)), label=f"{mass:g} kg, highest")
+        enough = mass * GRAVITY * math.cos(tilt) / load * peak * 1e4
+        ax.plot([enough], [load / 1000], "o", color=color, ms=8, mec="white", mew=1.5, zorder=5)
+        ax.annotate(f"{enough:.0f} cm²", (enough, load / 1000), (enough + 8, load / 1000 + 0.35), fontsize=9,
+                    bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
         keep("pressure_vs_area_kPa", f"{mass:g} kg mean", area, mean)
         keep("pressure_vs_area_kPa", f"{mass:g} kg peak", area, peak * mean)
     ax.axhline(load / 1000, color=RED, lw=1.4)
-    ax.annotate("yardstick 3.6 kPa:\neven load on a whole module", (880, load / 1000), (880, 7.6), ha="center", fontsize=9,
+    ax.annotate("yardstick 3.6 kPa:\neven load on a whole module", (940, load / 1000), (900, 7.6), ha="center", fontsize=9,
                 arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.9))
     ax.set(xlabel="Contact area of both tracks together (cm²)", ylabel="Contact pressure (kPa)",
            xlim=(100, 1000), ylim=(0, 14))
-    ax.set_title("Track pressure falls with contact area")
+    ax.set_title("Track pressure falls with contact area. Dots: area that meets limit L4")
     ax.legend(fontsize=9, ncol=3, loc="upper right")
     fig.tight_layout()
     fig.savefig(HERE / "entry_03_pressure_vs_track_area.png")
