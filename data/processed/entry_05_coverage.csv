@@ -1,0 +1,11 @@
+plan,lanes,path_mm,time_s,coverage,rolled_before_brushing
+"slope lanes, snake from the bottom",5,21848.8,109.2,0.8847,0.1631
+"slope lanes, snake from the top",5,21848.8,109.2,0.8847,0.1271
+"slope lanes, each from the top",5,37952.8,189.8,0.8847,0.0818
+"slope lanes, each from the top, placed low",5,41978.8,209.9,0.8847,0.1198
+"row lanes, snake from the top",9,19895.2,99.5,0.7665,0.2466
+"row lanes, each from the right",9,34045.6,170.2,0.7665,0.1735
+second brush at the uphill end,5,37952.8,189.8,1.0000,0.0515
+side brushes during the lane change,5,37952.8,189.8,1.0000,0.0185
+"top pass, one heading",5,43847.6,219.2,0.9731,0.0832
+"top pass, two headings",5,45566.4,227.8,1.0000,0.0832

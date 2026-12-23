@@ -1,0 +1,489 @@
+figure,curve,x,y
+slide_vs_length,mean,0,0
+slide_vs_length,mean,10,3.92699
+slide_vs_length,mean,20,7.85398
+slide_vs_length,mean,30,11.781
+slide_vs_length,mean,40,15.708
+slide_vs_length,mean,50,19.635
+slide_vs_length,mean,60,23.5619
+slide_vs_length,mean,70,27.4889
+slide_vs_length,mean,80,31.4159
+slide_vs_length,mean,90,35.3429
+slide_vs_length,mean,100,39.2699
+slide_vs_length,mean,110,43.1969
+slide_vs_length,mean,120,47.1239
+slide_vs_length,mean,130,51.0509
+slide_vs_length,mean,140,54.9779
+slide_vs_length,mean,150,58.9049
+slide_vs_length,mean,160,62.8319
+slide_vs_length,mean,170,66.7588
+slide_vs_length,mean,180,70.6858
+slide_vs_length,mean,190,74.6128
+slide_vs_length,mean,200,78.5398
+slide_vs_length,mean,210,82.4668
+slide_vs_length,mean,220,86.3938
+slide_vs_length,mean,230,90.3208
+slide_vs_length,mean,240,94.2478
+slide_vs_length,mean,250,98.1748
+slide_vs_length,mean,260,102.102
+slide_vs_length,mean,270,106.029
+slide_vs_length,mean,280,109.956
+slide_vs_length,mean,290,113.883
+slide_vs_length,mean,300,117.81
+slide_vs_length,mean,310,121.737
+slide_vs_length,mean,320,125.664
+slide_vs_length,mean,330,129.591
+slide_vs_length,mean,340,133.518
+slide_vs_length,mean,350,137.445
+slide_vs_length,mean,360,141.372
+slide_vs_length,mean,370,145.299
+slide_vs_length,mean,380,149.226
+slide_vs_length,mean,390,153.153
+slide_vs_length,mean,400,157.08
+slide_vs_length,mean,410,161.007
+slide_vs_length,mean,420,164.934
+slide_vs_length,mean,430,168.861
+slide_vs_length,mean,440,172.788
+slide_vs_length,mean,450,176.715
+slide_vs_length,mean,460,180.642
+slide_vs_length,mean,470,184.569
+slide_vs_length,mean,480,188.496
+slide_vs_length,mean,490,192.423
+slide_vs_length,mean,500,196.35
+slide_vs_length,mean,510,200.277
+slide_vs_length,mean,520,204.204
+slide_vs_length,mean,530,208.131
+slide_vs_length,mean,540,212.058
+slide_vs_length,mean,550,215.984
+slide_vs_length,mean,560,219.911
+slide_vs_length,mean,570,223.838
+slide_vs_length,mean,580,227.765
+slide_vs_length,mean,590,231.692
+slide_vs_length,mean,600,235.619
+slide_vs_length,ends,0,0
+slide_vs_length,ends,10,7.85398
+slide_vs_length,ends,20,15.708
+slide_vs_length,ends,30,23.5619
+slide_vs_length,ends,40,31.4159
+slide_vs_length,ends,50,39.2699
+slide_vs_length,ends,60,47.1239
+slide_vs_length,ends,70,54.9779
+slide_vs_length,ends,80,62.8319
+slide_vs_length,ends,90,70.6858
+slide_vs_length,ends,100,78.5398
+slide_vs_length,ends,110,86.3938
+slide_vs_length,ends,120,94.2478
+slide_vs_length,ends,130,102.102
+slide_vs_length,ends,140,109.956
+slide_vs_length,ends,150,117.81
+slide_vs_length,ends,160,125.664
+slide_vs_length,ends,170,133.518
+slide_vs_length,ends,180,141.372
+slide_vs_length,ends,190,149.226
+slide_vs_length,ends,200,157.08
+slide_vs_length,ends,210,164.934
+slide_vs_length,ends,220,172.788
+slide_vs_length,ends,230,180.642
+slide_vs_length,ends,240,188.496
+slide_vs_length,ends,250,196.35
+slide_vs_length,ends,260,204.204
+slide_vs_length,ends,270,212.058
+slide_vs_length,ends,280,219.911
+slide_vs_length,ends,290,227.765
+slide_vs_length,ends,300,235.619
+slide_vs_length,ends,310,243.473
+slide_vs_length,ends,320,251.327
+slide_vs_length,ends,330,259.181
+slide_vs_length,ends,340,267.035
+slide_vs_length,ends,350,274.889
+slide_vs_length,ends,360,282.743
+slide_vs_length,ends,370,290.597
+slide_vs_length,ends,380,298.451
+slide_vs_length,ends,390,306.305
+slide_vs_length,ends,400,314.159
+slide_vs_length,ends,410,322.013
+slide_vs_length,ends,420,329.867
+slide_vs_length,ends,430,337.721
+slide_vs_length,ends,440,345.575
+slide_vs_length,ends,450,353.429
+slide_vs_length,ends,460,361.283
+slide_vs_length,ends,470,369.137
+slide_vs_length,ends,480,376.991
+slide_vs_length,ends,490,384.845
+slide_vs_length,ends,500,392.699
+slide_vs_length,ends,510,400.553
+slide_vs_length,ends,520,408.407
+slide_vs_length,ends,530,416.261
+slide_vs_length,ends,540,424.115
+slide_vs_length,ends,550,431.969
+slide_vs_length,ends,560,439.823
+slide_vs_length,ends,570,447.677
+slide_vs_length,ends,580,455.531
+slide_vs_length,ends,590,463.385
+slide_vs_length,ends,600,471.239
+slide_vs_gauge,200 driven,0,78.5398
+slide_vs_gauge,200 driven,10,78.5398
+slide_vs_gauge,200 driven,20,78.5398
+slide_vs_gauge,200 driven,30,78.5398
+slide_vs_gauge,200 driven,40,78.5398
+slide_vs_gauge,200 driven,50,78.5398
+slide_vs_gauge,200 driven,60,78.5398
+slide_vs_gauge,200 driven,70,78.5398
+slide_vs_gauge,200 driven,80,78.5398
+slide_vs_gauge,200 driven,90,78.5398
+slide_vs_gauge,200 driven,100,78.5398
+slide_vs_gauge,200 driven,110,78.5398
+slide_vs_gauge,200 driven,120,78.5398
+slide_vs_gauge,200 driven,130,78.5398
+slide_vs_gauge,200 driven,140,78.5398
+slide_vs_gauge,200 driven,150,78.5398
+slide_vs_gauge,200 driven,160,78.5398
+slide_vs_gauge,200 driven,170,78.5398
+slide_vs_gauge,200 driven,180,78.5398
+slide_vs_gauge,200 driven,190,78.5398
+slide_vs_gauge,200 driven,200,78.5398
+slide_vs_gauge,200 driven,210,78.5398
+slide_vs_gauge,200 driven,220,78.5398
+slide_vs_gauge,200 driven,230,78.5398
+slide_vs_gauge,200 driven,240,78.5398
+slide_vs_gauge,200 driven,250,78.5398
+slide_vs_gauge,200 driven,260,78.5398
+slide_vs_gauge,200 driven,270,78.5398
+slide_vs_gauge,200 driven,280,78.5398
+slide_vs_gauge,200 driven,290,78.5398
+slide_vs_gauge,200 driven,300,78.5398
+slide_vs_gauge,200 driven,310,78.5398
+slide_vs_gauge,200 driven,320,78.5398
+slide_vs_gauge,200 driven,330,78.5398
+slide_vs_gauge,200 driven,340,78.5398
+slide_vs_gauge,200 driven,350,78.5398
+slide_vs_gauge,200 driven,360,78.5398
+slide_vs_gauge,200 driven,370,78.5398
+slide_vs_gauge,200 driven,380,78.5398
+slide_vs_gauge,200 driven,390,78.5398
+slide_vs_gauge,200 driven,400,78.5398
+slide_vs_gauge,200 driven,410,78.5398
+slide_vs_gauge,200 driven,420,78.5398
+slide_vs_gauge,200 driven,430,78.5398
+slide_vs_gauge,200 driven,440,78.5398
+slide_vs_gauge,200 driven,450,78.5398
+slide_vs_gauge,200 driven,460,78.5398
+slide_vs_gauge,200 driven,470,78.5398
+slide_vs_gauge,200 driven,480,78.5398
+slide_vs_gauge,200 driven,490,78.5398
+slide_vs_gauge,200 driven,500,78.5398
+slide_vs_gauge,200 driven,510,78.5398
+slide_vs_gauge,200 driven,520,78.5398
+slide_vs_gauge,200 driven,530,78.5398
+slide_vs_gauge,200 driven,540,78.5398
+slide_vs_gauge,200 driven,550,78.5398
+slide_vs_gauge,200 driven,560,78.5398
+slide_vs_gauge,200 driven,570,78.5398
+slide_vs_gauge,200 driven,580,78.5398
+slide_vs_gauge,200 driven,590,78.5398
+slide_vs_gauge,200 driven,600,78.5398
+slide_vs_gauge,200 locked,0,78.5398
+slide_vs_gauge,200 locked,10,79.3622
+slide_vs_gauge,200 locked,20,81.2862
+slide_vs_gauge,200 locked,30,84.0055
+slide_vs_gauge,200 locked,40,87.3598
+slide_vs_gauge,200 locked,50,91.2392
+slide_vs_gauge,200 locked,60,95.5617
+slide_vs_gauge,200 locked,70,100.263
+slide_vs_gauge,200 locked,80,105.29
+slide_vs_gauge,200 locked,90,110.599
+slide_vs_gauge,200 locked,100,116.156
+slide_vs_gauge,200 locked,110,121.928
+slide_vs_gauge,200 locked,120,127.891
+slide_vs_gauge,200 locked,130,134.021
+slide_vs_gauge,200 locked,140,140.299
+slide_vs_gauge,200 locked,150,146.71
+slide_vs_gauge,200 locked,160,153.238
+slide_vs_gauge,200 locked,170,159.87
+slide_vs_gauge,200 locked,180,166.597
+slide_vs_gauge,200 locked,190,173.408
+slide_vs_gauge,200 locked,200,180.295
+slide_vs_gauge,200 locked,210,187.25
+slide_vs_gauge,200 locked,220,194.268
+slide_vs_gauge,200 locked,230,201.341
+slide_vs_gauge,200 locked,240,208.466
+slide_vs_gauge,200 locked,250,215.637
+slide_vs_gauge,200 locked,260,222.85
+slide_vs_gauge,200 locked,270,230.103
+slide_vs_gauge,200 locked,280,237.391
+slide_vs_gauge,200 locked,290,244.711
+slide_vs_gauge,200 locked,300,252.062
+slide_vs_gauge,200 locked,310,259.44
+slide_vs_gauge,200 locked,320,266.844
+slide_vs_gauge,200 locked,330,274.271
+slide_vs_gauge,200 locked,340,281.721
+slide_vs_gauge,200 locked,350,289.191
+slide_vs_gauge,200 locked,360,296.679
+slide_vs_gauge,200 locked,370,304.185
+slide_vs_gauge,200 locked,380,311.708
+slide_vs_gauge,200 locked,390,319.245
+slide_vs_gauge,200 locked,400,326.797
+slide_vs_gauge,200 locked,410,334.363
+slide_vs_gauge,200 locked,420,341.941
+slide_vs_gauge,200 locked,430,349.53
+slide_vs_gauge,200 locked,440,357.131
+slide_vs_gauge,200 locked,450,364.742
+slide_vs_gauge,200 locked,460,372.363
+slide_vs_gauge,200 locked,470,379.993
+slide_vs_gauge,200 locked,480,387.632
+slide_vs_gauge,200 locked,490,395.278
+slide_vs_gauge,200 locked,500,402.933
+slide_vs_gauge,200 locked,510,410.595
+slide_vs_gauge,200 locked,520,418.264
+slide_vs_gauge,200 locked,530,425.939
+slide_vs_gauge,200 locked,540,433.621
+slide_vs_gauge,200 locked,550,441.308
+slide_vs_gauge,200 locked,560,449.002
+slide_vs_gauge,200 locked,570,456.7
+slide_vs_gauge,200 locked,580,464.404
+slide_vs_gauge,200 locked,590,472.112
+slide_vs_gauge,200 locked,600,479.826
+slide_vs_gauge,400 driven,0,157.08
+slide_vs_gauge,400 driven,10,157.08
+slide_vs_gauge,400 driven,20,157.08
+slide_vs_gauge,400 driven,30,157.08
+slide_vs_gauge,400 driven,40,157.08
+slide_vs_gauge,400 driven,50,157.08
+slide_vs_gauge,400 driven,60,157.08
+slide_vs_gauge,400 driven,70,157.08
+slide_vs_gauge,400 driven,80,157.08
+slide_vs_gauge,400 driven,90,157.08
+slide_vs_gauge,400 driven,100,157.08
+slide_vs_gauge,400 driven,110,157.08
+slide_vs_gauge,400 driven,120,157.08
+slide_vs_gauge,400 driven,130,157.08
+slide_vs_gauge,400 driven,140,157.08
+slide_vs_gauge,400 driven,150,157.08
+slide_vs_gauge,400 driven,160,157.08
+slide_vs_gauge,400 driven,170,157.08
+slide_vs_gauge,400 driven,180,157.08
+slide_vs_gauge,400 driven,190,157.08
+slide_vs_gauge,400 driven,200,157.08
+slide_vs_gauge,400 driven,210,157.08
+slide_vs_gauge,400 driven,220,157.08
+slide_vs_gauge,400 driven,230,157.08
+slide_vs_gauge,400 driven,240,157.08
+slide_vs_gauge,400 driven,250,157.08
+slide_vs_gauge,400 driven,260,157.08
+slide_vs_gauge,400 driven,270,157.08
+slide_vs_gauge,400 driven,280,157.08
+slide_vs_gauge,400 driven,290,157.08
+slide_vs_gauge,400 driven,300,157.08
+slide_vs_gauge,400 driven,310,157.08
+slide_vs_gauge,400 driven,320,157.08
+slide_vs_gauge,400 driven,330,157.08
+slide_vs_gauge,400 driven,340,157.08
+slide_vs_gauge,400 driven,350,157.08
+slide_vs_gauge,400 driven,360,157.08
+slide_vs_gauge,400 driven,370,157.08
+slide_vs_gauge,400 driven,380,157.08
+slide_vs_gauge,400 driven,390,157.08
+slide_vs_gauge,400 driven,400,157.08
+slide_vs_gauge,400 driven,410,157.08
+slide_vs_gauge,400 driven,420,157.08
+slide_vs_gauge,400 driven,430,157.08
+slide_vs_gauge,400 driven,440,157.08
+slide_vs_gauge,400 driven,450,157.08
+slide_vs_gauge,400 driven,460,157.08
+slide_vs_gauge,400 driven,470,157.08
+slide_vs_gauge,400 driven,480,157.08
+slide_vs_gauge,400 driven,490,157.08
+slide_vs_gauge,400 driven,500,157.08
+slide_vs_gauge,400 driven,510,157.08
+slide_vs_gauge,400 driven,520,157.08
+slide_vs_gauge,400 driven,530,157.08
+slide_vs_gauge,400 driven,540,157.08
+slide_vs_gauge,400 driven,550,157.08
+slide_vs_gauge,400 driven,560,157.08
+slide_vs_gauge,400 driven,570,157.08
+slide_vs_gauge,400 driven,580,157.08
+slide_vs_gauge,400 driven,590,157.08
+slide_vs_gauge,400 driven,600,157.08
+slide_vs_gauge,400 locked,0,157.08
+slide_vs_gauge,400 locked,10,157.559
+slide_vs_gauge,400 locked,20,158.724
+slide_vs_gauge,400 locked,30,160.423
+slide_vs_gauge,400 locked,40,162.572
+slide_vs_gauge,400 locked,50,165.116
+slide_vs_gauge,400 locked,60,168.011
+slide_vs_gauge,400 locked,70,171.222
+slide_vs_gauge,400 locked,80,174.72
+slide_vs_gauge,400 locked,90,178.479
+slide_vs_gauge,400 locked,100,182.478
+slide_vs_gauge,400 locked,110,186.699
+slide_vs_gauge,400 locked,120,191.123
+slide_vs_gauge,400 locked,130,195.737
+slide_vs_gauge,400 locked,140,200.525
+slide_vs_gauge,400 locked,150,205.476
+slide_vs_gauge,400 locked,160,210.579
+slide_vs_gauge,400 locked,170,215.823
+slide_vs_gauge,400 locked,180,221.199
+slide_vs_gauge,400 locked,190,226.697
+slide_vs_gauge,400 locked,200,232.312
+slide_vs_gauge,400 locked,210,238.033
+slide_vs_gauge,400 locked,220,243.856
+slide_vs_gauge,400 locked,230,249.774
+slide_vs_gauge,400 locked,240,255.781
+slide_vs_gauge,400 locked,250,261.872
+slide_vs_gauge,400 locked,260,268.042
+slide_vs_gauge,400 locked,270,274.285
+slide_vs_gauge,400 locked,280,280.599
+slide_vs_gauge,400 locked,290,286.978
+slide_vs_gauge,400 locked,300,293.42
+slide_vs_gauge,400 locked,310,299.92
+slide_vs_gauge,400 locked,320,306.475
+slide_vs_gauge,400 locked,330,313.083
+slide_vs_gauge,400 locked,340,319.741
+slide_vs_gauge,400 locked,350,326.445
+slide_vs_gauge,400 locked,360,333.194
+slide_vs_gauge,400 locked,370,339.985
+slide_vs_gauge,400 locked,380,346.816
+slide_vs_gauge,400 locked,390,353.685
+slide_vs_gauge,400 locked,400,360.59
+slide_vs_gauge,400 locked,410,367.529
+slide_vs_gauge,400 locked,420,374.501
+slide_vs_gauge,400 locked,430,381.503
+slide_vs_gauge,400 locked,440,388.535
+slide_vs_gauge,400 locked,450,395.595
+slide_vs_gauge,400 locked,460,402.682
+slide_vs_gauge,400 locked,470,409.795
+slide_vs_gauge,400 locked,480,416.932
+slide_vs_gauge,400 locked,490,424.092
+slide_vs_gauge,400 locked,500,431.274
+slide_vs_gauge,400 locked,510,438.477
+slide_vs_gauge,400 locked,520,445.701
+slide_vs_gauge,400 locked,530,452.944
+slide_vs_gauge,400 locked,540,460.206
+slide_vs_gauge,400 locked,550,467.485
+slide_vs_gauge,400 locked,560,474.781
+slide_vs_gauge,400 locked,570,482.094
+slide_vs_gauge,400 locked,580,489.422
+slide_vs_gauge,400 locked,590,496.766
+slide_vs_gauge,400 locked,600,504.124
+slide_vs_gauge,600 driven,0,235.619
+slide_vs_gauge,600 driven,10,235.619
+slide_vs_gauge,600 driven,20,235.619
+slide_vs_gauge,600 driven,30,235.619
+slide_vs_gauge,600 driven,40,235.619
+slide_vs_gauge,600 driven,50,235.619
+slide_vs_gauge,600 driven,60,235.619
+slide_vs_gauge,600 driven,70,235.619
+slide_vs_gauge,600 driven,80,235.619
+slide_vs_gauge,600 driven,90,235.619
+slide_vs_gauge,600 driven,100,235.619
+slide_vs_gauge,600 driven,110,235.619
+slide_vs_gauge,600 driven,120,235.619
+slide_vs_gauge,600 driven,130,235.619
+slide_vs_gauge,600 driven,140,235.619
+slide_vs_gauge,600 driven,150,235.619
+slide_vs_gauge,600 driven,160,235.619
+slide_vs_gauge,600 driven,170,235.619
+slide_vs_gauge,600 driven,180,235.619
+slide_vs_gauge,600 driven,190,235.619
+slide_vs_gauge,600 driven,200,235.619
+slide_vs_gauge,600 driven,210,235.619
+slide_vs_gauge,600 driven,220,235.619
+slide_vs_gauge,600 driven,230,235.619
+slide_vs_gauge,600 driven,240,235.619
+slide_vs_gauge,600 driven,250,235.619
+slide_vs_gauge,600 driven,260,235.619
+slide_vs_gauge,600 driven,270,235.619
+slide_vs_gauge,600 driven,280,235.619
+slide_vs_gauge,600 driven,290,235.619
+slide_vs_gauge,600 driven,300,235.619
+slide_vs_gauge,600 driven,310,235.619
+slide_vs_gauge,600 driven,320,235.619
+slide_vs_gauge,600 driven,330,235.619
+slide_vs_gauge,600 driven,340,235.619
+slide_vs_gauge,600 driven,350,235.619
+slide_vs_gauge,600 driven,360,235.619
+slide_vs_gauge,600 driven,370,235.619
+slide_vs_gauge,600 driven,380,235.619
+slide_vs_gauge,600 driven,390,235.619
+slide_vs_gauge,600 driven,400,235.619
+slide_vs_gauge,600 driven,410,235.619
+slide_vs_gauge,600 driven,420,235.619
+slide_vs_gauge,600 driven,430,235.619
+slide_vs_gauge,600 driven,440,235.619
+slide_vs_gauge,600 driven,450,235.619
+slide_vs_gauge,600 driven,460,235.619
+slide_vs_gauge,600 driven,470,235.619
+slide_vs_gauge,600 driven,480,235.619
+slide_vs_gauge,600 driven,490,235.619
+slide_vs_gauge,600 driven,500,235.619
+slide_vs_gauge,600 driven,510,235.619
+slide_vs_gauge,600 driven,520,235.619
+slide_vs_gauge,600 driven,530,235.619
+slide_vs_gauge,600 driven,540,235.619
+slide_vs_gauge,600 driven,550,235.619
+slide_vs_gauge,600 driven,560,235.619
+slide_vs_gauge,600 driven,570,235.619
+slide_vs_gauge,600 driven,580,235.619
+slide_vs_gauge,600 driven,590,235.619
+slide_vs_gauge,600 driven,600,235.619
+slide_vs_gauge,600 locked,0,235.619
+slide_vs_gauge,600 locked,10,235.965
+slide_vs_gauge,600 locked,20,236.822
+slide_vs_gauge,600 locked,30,238.087
+slide_vs_gauge,600 locked,40,239.705
+slide_vs_gauge,600 locked,50,241.639
+slide_vs_gauge,600 locked,60,243.859
+slide_vs_gauge,600 locked,70,246.341
+slide_vs_gauge,600 locked,80,249.066
+slide_vs_gauge,600 locked,90,252.017
+slide_vs_gauge,600 locked,100,255.178
+slide_vs_gauge,600 locked,110,258.536
+slide_vs_gauge,600 locked,120,262.079
+slide_vs_gauge,600 locked,130,265.797
+slide_vs_gauge,600 locked,140,269.68
+slide_vs_gauge,600 locked,150,273.718
+slide_vs_gauge,600 locked,160,277.903
+slide_vs_gauge,600 locked,170,282.228
+slide_vs_gauge,600 locked,180,286.685
+slide_vs_gauge,600 locked,190,291.268
+slide_vs_gauge,600 locked,200,295.971
+slide_vs_gauge,600 locked,210,300.788
+slide_vs_gauge,600 locked,220,305.713
+slide_vs_gauge,600 locked,230,310.741
+slide_vs_gauge,600 locked,240,315.869
+slide_vs_gauge,600 locked,250,321.09
+slide_vs_gauge,600 locked,260,326.401
+slide_vs_gauge,600 locked,270,331.798
+slide_vs_gauge,600 locked,280,337.277
+slide_vs_gauge,600 locked,290,342.835
+slide_vs_gauge,600 locked,300,348.467
+slide_vs_gauge,600 locked,310,354.172
+slide_vs_gauge,600 locked,320,359.945
+slide_vs_gauge,600 locked,330,365.785
+slide_vs_gauge,600 locked,340,371.687
+slide_vs_gauge,600 locked,350,377.651
+slide_vs_gauge,600 locked,360,383.672
+slide_vs_gauge,600 locked,370,389.749
+slide_vs_gauge,600 locked,380,395.88
+slide_vs_gauge,600 locked,390,402.063
+slide_vs_gauge,600 locked,400,408.294
+slide_vs_gauge,600 locked,410,414.573
+slide_vs_gauge,600 locked,420,420.898
+slide_vs_gauge,600 locked,430,427.267
+slide_vs_gauge,600 locked,440,433.678
+slide_vs_gauge,600 locked,450,440.13
+slide_vs_gauge,600 locked,460,446.62
+slide_vs_gauge,600 locked,470,453.148
+slide_vs_gauge,600 locked,480,459.713
+slide_vs_gauge,600 locked,490,466.313
+slide_vs_gauge,600 locked,500,472.946
+slide_vs_gauge,600 locked,510,479.611
+slide_vs_gauge,600 locked,520,486.308
+slide_vs_gauge,600 locked,530,493.035
+slide_vs_gauge,600 locked,540,499.791
+slide_vs_gauge,600 locked,550,506.575
+slide_vs_gauge,600 locked,560,513.387
+slide_vs_gauge,600 locked,570,520.224
+slide_vs_gauge,600 locked,580,527.087
+slide_vs_gauge,600 locked,590,533.974
+slide_vs_gauge,600 locked,600,540.885

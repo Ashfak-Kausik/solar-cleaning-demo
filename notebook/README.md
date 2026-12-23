@@ -13,6 +13,9 @@ Measured facts about our site and panels are kept in `data/raw/mist_site_panel.c
 | 02 | Static stability on the inclined surface | [entry_02_static_stability_on_inclined_surface.md](entry_02_static_stability_on_inclined_surface.md) | checked |
 | 03 | Contact mechanics and abrasion | [entry_03_contact_mechanics_and_abrasion.md](entry_03_contact_mechanics_and_abrasion.md) | checked |
 | 04 | Soiling and removal | [entry_04_soiling_and_removal.md](entry_04_soiling_and_removal.md) | checked |
+| 05 | Coverage and kinematics | [entry_05_coverage_and_kinematics.md](entry_05_coverage_and_kinematics.md) | checked |
+
+Planned next: entry 06 is gap and step crossing, and entry 09 is edge sensing. Entries 07 and 08 have no title yet.
 
 What the status means:
 
