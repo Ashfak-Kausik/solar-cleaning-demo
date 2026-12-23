@@ -110,7 +110,7 @@ We compared E00 to E05, the decision log, the test plan and the measurement plan
 
 | No. | What disagrees | Where |
 |---|---|---|
-| 1 | Q11 and E05 climb with the brush "lifted **or stopped**" and count no brush force. E02 and E03 treat a stopped brush on the glass as a fault, because it pushes a climbing robot down. | Q11, E05, E02, E03 |
+| 1 | Q11 and E05 climb with the brush "lifted **or stopped**" and count no brush force. E02 and E03 treat a stopped brush on the glass as a fault, because it pushes a climbing robot down. E02 also uses "lifted or stopped" for its 0.621 target. | Q11, E05, E02, E03 |
 | 2 | Our example tracks (400 cm²) break our own limit L4 of 3600 Pa: 4665 Pa at 12.7 kg, 7347 Pa at 20 kg. E05 uses them at 20 kg without saying so. Water on board adds more. | E03, E04, E05 |
 | 3 | Test 1 passes a rubber at 0.621, for steady driving. E05 plans to brake at 0.5 m/s², which needs 0.704. | test 1, E02, E05 |
 | 4 | The friction value 0.76 was measured at 4316 Pa. We also use it at 20 kg (4532 Pa mean, 7347 Pa highest), although #16 shows friction falling with pressure. | E00, E02, E03, E05 |
