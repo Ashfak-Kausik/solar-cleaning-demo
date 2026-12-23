@@ -1,0 +1,32 @@
+ref,quantity,value,unit,quote,how_read,source
+R1,Hamaker constant of fused quartz in vacuum,6.5,1e-20 J,Quartz (Fused) 6.5 0.83,full text,https://webspace.clarkson.edu/projects/crcd/public_html/me437/downloads/5_vanderWaals.pdf
+R1,Hamaker constant of fused quartz in water,0.83,1e-20 J,Quartz (Fused) 6.5 0.83,full text,https://webspace.clarkson.edu/projects/crcd/public_html/me437/downloads/5_vanderWaals.pdf
+R1,Usual closest distance,4,1e-10 m,= 4 A is used,full text,https://webspace.clarkson.edu/projects/crcd/public_html/me437/downloads/5_vanderWaals.pdf
+R2,Relative humidity below which the capillary force has no effect,50,%,"When the relative humidity (RH) is below 50%, the capillary force has no effect on the adhesion force.",passage,https://doi.org/10.3390/nano12203677
+R2,Relative humidity above which the capillary force dominates,65,%,"when the RH exceeds 65%, the capillary force dominates",passage,https://doi.org/10.3390/nano12203677
+R3,"Measured van der Waals force, silica sphere of 20 micrometres",1.5,1e-6 N,Fvw (~1.5 µN [7]) and water capillary force (Fcp ~2 µN [8]) with Vs > 150 V,passage,https://www.osti.gov/servlets/purl/1572273
+R3,Measured capillary force used for comparison,2,1e-6 N,Fvw (~1.5 µN [7]) and water capillary force (Fcp ~2 µN [8]) with Vs > 150 V,passage,https://www.osti.gov/servlets/purl/1572273
+R3,Measured electrostatic force at 350 V,11,1e-6 N,5 times (~11 µN) larger with Vs = 350 V,passage,https://www.osti.gov/servlets/purl/1572273
+R4,Surface tension of water at 25 deg C,72,1e-3 N/m,The surface tension of water is 72 dynes/cm at 25°C,passage,http://hyperphysics.phy-astr.gsu.edu/hbase/surten.html
+R5,Density of quartz,2.65,g/cm3,D(meas.) = 2.65,passage,https://www.handbookofmineralogy.org/pdfs/quartz.pdf
+R6,Particle size that wind cannot remove,20,micrometre,smaller than 10 to 20,passage,https://doi.org/10.1016/j.joule.2019.08.019
+R8,"Relative humidity in Dhaka, January to December",59 50 47 60 73 85 88 88 87 82 74 68,%,Relative humidity (%) 59 50 47 60 73 85 88 88 87 82 74 68,passage,https://www.climate-zone.com/climate/bd/dhaka
+R9,Uric acid in avian urine spheres,65,%,composed 65% uric acid and 5% protein,passage,"Journal of Experimental Zoology 301A, 579 to 587, 2004"
+R11,Quartz in dried droppings from modules,40,%,composed of 40% quartz (SiO2),passage,https://www.researchsquare.com/article/rs-3179348/latest.pdf
+R11,"pH of droppings, lowest",3,,"ranged between 3 to 4.5, which is quite acidic",passage,https://www.researchsquare.com/article/rs-3179348/latest.pdf
+R11,"pH of droppings, highest",4.5,,"ranged between 3 to 4.5, which is quite acidic",passage,https://www.researchsquare.com/article/rs-3179348/latest.pdf
+R11,Area of one dropping,50,cm2,with an area of approximately 50 cm2,passage,https://www.researchsquare.com/article/rs-3179348/latest.pdf
+R12,Solubility of uric acid in distilled water,6.23,mg per 100 ml,uric acid(6.23 mg/100 m L),abstract,"Determination of Solubility of Uric Acid and Purine in Water and Phosphate Buffer, 2014"
+R13,"Uric acid in fresh chicken waste, lowest",5,%,fresh chicken waste will actually contain as high as 5 to 12% uric acid,passage,https://patents.google.com/patent/US4045582A/en
+R13,"Uric acid in fresh chicken waste, highest",12,%,fresh chicken waste will actually contain as high as 5 to 12% uric acid,passage,https://patents.google.com/patent/US4045582A/en
+R14,"Share of the lost output that rain gives back, lowest",20,%,an average reduction of 20 to 30 % of the accumulated losses,abstract,https://doi.org/10.1016/j.solener.2026.115344
+R14,"Share of the lost output that rain gives back, highest",30,%,an average reduction of 20 to 30 % of the accumulated losses,abstract,https://doi.org/10.1016/j.solener.2026.115344
+R15,Average soiling ratio in Split,0.941,,an average soiling ratio of 0.941,press report,https://www.pv-magazine.com/2026/11/24/rainfall-alone-cannot-eliminate-bird-dropping-soiling-on-solar-panels-study-finds/
+R16,"Water for tractor cleaning, lowest",2.50,m3 per MWp,Between 2.50 to 6.00 m3 of water are needed to clean an area equivalent to 1 MWp of PV panels.,passage,https://doi.org/10.3390/en16020904
+R16,"Water for tractor cleaning, highest",6.00,m3 per MWp,Between 2.50 to 6.00 m3 of water are needed to clean an area equivalent to 1 MWp of PV panels.,passage,https://doi.org/10.3390/en16020904
+R17,Water for semi-automated cleaning,2,L/m2,approximately 2 liters/m2 per cleaning cycle,passage,https://www.osti.gov/servlets/purl/1644255
+R18,Water of a low-water brush robot,0.5,L/m2,Chemical-free cleaning with low water use (~0.5 L/m²),full text,https://shopmtn.eu/blogs/news/hylceaner-solarrobot-pro
+R19,Water of a spraying UAV,0.578,L/m2,2600 ÷ 4500 ≈ 0.578 L/,full text,https://f.foxtech.com/manual/S2-for-T50-Operating-Efficiency.pdf
+R20,Efficiency loss after about six months in Dhaka,27,%,the measured efficiency loss is above 27% for that day,passage,https://www.researchsquare.com/article/rs-3850574/latest.pdf
+#31,Average detection precision,93.91,%,an average detection precision (AP) of 93.91%,abstract,https://doi.org/10.1109/TSMC.2024.3506533
+#31,Average position error,0.149,m,an average error of 0.149 m,abstract,https://doi.org/10.1109/TSMC.2024.3506533

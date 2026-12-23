@@ -29,7 +29,7 @@ For sharing: [video of our Phase 2 mission at 4x speed](docs/demo_phase2.mp4) an
 | sim/ | simulation models and results |
 | cad/ | SOLIDWORKS files and exported STEP/STL |
 | firmware/ | robot control code |
-| tests/ | lab and roof test protocols; the slide, brush force and scratch tests are in [docs/test_plan.md](docs/test_plan.md) |
+| tests/ | lab and roof test protocols; the slide, brush force, scratch and droppings tests are in [docs/test_plan.md](docs/test_plan.md) |
 | data/ | raw and processed measurements |
 | archive/arm-concept/ | our earlier arm + crawler concept, demo console and contact study (not active) |
 

@@ -372,6 +372,6 @@ Pages opened on 2026-12-24 unless a note says otherwise.
 - [R12] #20, ICRAS 2022, 138 to 143. https://pure.kfupm.edu.sa/en/publications/design-and-implementation-of-an-autonomous-mobility-algorithm-for/ (search summary of the abstract; the page did not open for us)
 - [R13] #25, arXiv 2509.10979, version 3. https://arxiv.org/abs/2509.10979 (preprint, searched for the relevant passages)
 - [R14] #3, product page. https://circle-bird-kl6j.squarespace.com/ifbot-uav
-- [R15] Solar Energy 321, 115344. https://doi.org/10.1016/j.solener.2026.115344 (read only through a search summary of https://www.pv-magazine.com/2026/11/24/rainfall-alone-cannot-eliminate-bird-dropping-soiling-on-solar-panels-study-finds/)
+- [R15] Solar Energy 321, 115344. https://doi.org/10.1016/j.solener.2026.115344 (abstract read; the statement on manual cleaning is from the press report https://www.pv-magazine.com/2026/11/24/rainfall-alone-cannot-eliminate-bird-dropping-soiling-on-solar-panels-study-finds/)
 - [R16] #31, "UAV-Based Automatic Detection, Localization, and Cleaning of Bird Excrement on Solar Panels", IEEE Transactions on Systems, Man, and Cybernetics: Systems 55(3), 1657 to 1670, 2025. https://doi.org/10.1109/TSMC.2024.3506533 (bibliographic record only)
 - [R17] #9, press video page. https://interestingengineering.com/videos/this-little-tank-drives-over-solar-panels-to-scrub-them-clean

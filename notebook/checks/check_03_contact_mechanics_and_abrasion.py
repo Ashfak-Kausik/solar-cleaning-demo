@@ -198,13 +198,20 @@ def main():
 
     # --- Step 5, decision Q9 and test plan ------------------------------------------------
     limits = table(entry, "limits")
-    r.claim("all limits are numbered and marked proposed",
-            [x[0] for x in limits] == [f"L{i}" for i in range(1, 9)] and all(x[-1] == "proposed" for x in limits))
-    q9 = decisions.split("### Q9.")[1]
+    r.claim("all limits are numbered, L1 to L7 are proposed and L8 is addressed by Q10",
+            [x[0] for x in limits] == [f"L{i}" for i in range(1, 9)] and all(x[-1] == "proposed" for x in limits[:7])
+            and limits[7][-1] == "addressed by Q10, to be confirmed in test 2")
+    q9, q10 = decisions.split("### Q9.")[1].split("### Q10.")
+    r.claim("Q10 is marked proposed and names what it replaces",
+            "**proposed**" in q10 and "replaces the motor-reversal consequence of Q9" in q10 and "motor keeps one direction" in q10)
+    r.claim("entries 02 and 03 follow Q10 and no longer ask the motor to reverse", all(
+        "Q10" in x and "motor keeps one direction" in x and not re.search("motor must reverse|slow to reverse", x)
+        for x in (entry, entry02)))
+    r.claim("test 2 has a grit check that can confirm L8", "Grit check for L8" in plan and "L8 is confirmed if" in plan)
     r.claim("Q9 is marked proposed and names what it replaces", "**proposed**" in q9 and "replaces the brush-sign part of Q8" in q9)
     for share, shown in ((-0.05, "0.540"), (-0.1, "0.459"), (0.1, "0.784")):
         r.claim(f"Q9 quotes the right need for F_b = {share:g} G", same(1.5 * (sin + share) / cos, shown) and shown in q9)
-    r.claim("the test plan holds the three tests", all(f"## Test {i}:" in plan for i in (1, 2, 3)))
+    r.claim("the test plan holds the four tests", all(f"## Test {i}:" in plan for i in (1, 2, 3, 4)))
     r.claim("the slide test moved: entry 02 links to it and no longer holds the steps",
             "docs/test_plan.md" in entry02 and "Raise the frame slowly" in plan and "Raise the frame slowly" not in entry02)
     r.claim("slide test numbers agree in both places",

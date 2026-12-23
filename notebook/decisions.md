@@ -123,3 +123,27 @@ Status: **proposed**, to be confirmed by the brush force test (`docs/test_plan.m
 **What will settle it.** The brush force test measures $N_b$ and $F_b$ in both directions. Entry 03 shows that the help is real only if the brush friction coefficient is above 0.414 at our tilt.
 
 **Affects.** Brush drive, track protection, coverage plan, entry 02 and entry 03.
+
+### Q10. How do we keep one brush direction on every lane?
+
+Status: **proposed**, to be confirmed by the brush force test (`docs/test_plan.md`, test 2) and by the coverage and kinematics entry.
+
+**Decision.** The brush is fixed at the **downhill end** of the robot, and always sweeps down the slope where it touches the glass. The robot does not turn around between up and down lanes. It **reverses**. **This replaces the motor-reversal consequence of Q9**, which said that the brush motor reverses when the robot turns around. The rest of Q9 stands.
+
+- **Going up,** the brush trails. It sweeps grit downhill, away from the tracks. This is what limit L8 of entry 03 asks for.
+- **Going down,** the brush leads. It pushes grit ahead of the robot, downhill.
+
+**Alternatives rejected.** Turning the robot around at each end: the motor must then reverse, the brush throws grit at the tracks on every uphill lane, and turning tracks on glass skid. A second brush at the uphill end: more mass, power and parts. A wiper in front of the tracks: one more part that slides on the glass with grit under it.
+
+**Why.** One heading and one motor direction give the same sign of $F_b$ on every lane (entry 02), and grit moves away from the tracks both ways.
+
+**Consequences.**
+
+- The brush motor keeps one direction. A brush that stops, or turns the wrong way, is now a pure fault case.
+- **Open:** changing lanes needs a sideways move, and turning tracks on glass skid (limit L1). This goes to the coverage and kinematics entry.
+- **Open:** at the upper edge, the brush is at the far end of the robot. The strip of glass under the body, about one robot length, is not brushed unless we find a way to reach it. This matters for "full coverage", and goes to the same entry.
+- **Open:** if a lane starts with the uphill drive, the tracks roll over dust that is not brushed yet. Starting each lane from the top avoids this. The same entry decides the order.
+
+**What will settle it.** Test 2 shows on which side of the brush the grit lands. The coverage and kinematics entry must solve the three open points.
+
+**Affects.** Brush mounting and motor, mass layout, lane order, entry 02 and entry 03.

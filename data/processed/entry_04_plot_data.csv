@@ -1,0 +1,235 @@
+figure,curve,x,y
+forces_nN,capillary force,1,452.389
+forces_nN,capillary force,1.12202,507.589
+forces_nN,capillary force,1.25893,569.524
+forces_nN,capillary force,1.41254,639.017
+forces_nN,capillary force,1.58489,716.989
+forces_nN,capillary force,1.77828,804.475
+forces_nN,capillary force,1.99526,902.635
+forces_nN,capillary force,2.23872,1012.77
+forces_nN,capillary force,2.51189,1136.35
+forces_nN,capillary force,2.81838,1275.01
+forces_nN,capillary force,3.16228,1430.58
+forces_nN,capillary force,3.54813,1605.14
+forces_nN,capillary force,3.98107,1800.99
+forces_nN,capillary force,4.46684,2020.75
+forces_nN,capillary force,5.01187,2267.32
+forces_nN,capillary force,5.62341,2543.97
+forces_nN,capillary force,6.30957,2854.38
+forces_nN,capillary force,7.07946,3202.67
+forces_nN,capillary force,7.94328,3593.46
+forces_nN,capillary force,8.91251,4031.92
+forces_nN,capillary force,10,4523.89
+forces_nN,capillary force,11.2202,5075.89
+forces_nN,capillary force,12.5893,5695.24
+forces_nN,capillary force,14.1254,6390.17
+forces_nN,capillary force,15.8489,7169.89
+forces_nN,capillary force,17.7828,8044.75
+forces_nN,capillary force,19.9526,9026.35
+forces_nN,capillary force,22.3872,10127.7
+forces_nN,capillary force,25.1189,11363.5
+forces_nN,capillary force,28.1838,12750.1
+forces_nN,capillary force,31.6228,14305.8
+forces_nN,capillary force,35.4813,16051.4
+forces_nN,capillary force,39.8107,18009.9
+forces_nN,capillary force,44.6684,20207.5
+forces_nN,capillary force,50.1187,22673.2
+forces_nN,capillary force,56.2341,25439.7
+forces_nN,capillary force,63.0957,28543.8
+forces_nN,capillary force,70.7946,32026.7
+forces_nN,capillary force,79.4328,35934.6
+forces_nN,capillary force,89.1251,40319.2
+forces_nN,capillary force,100,45238.9
+forces_nN,capillary force,112.202,50758.9
+forces_nN,capillary force,125.893,56952.4
+forces_nN,capillary force,141.254,63901.7
+forces_nN,capillary force,158.489,71698.9
+forces_nN,capillary force,177.828,80447.5
+forces_nN,capillary force,199.526,90263.5
+forces_nN,capillary force,223.872,101277
+forces_nN,capillary force,251.189,113635
+forces_nN,capillary force,281.838,127501
+forces_nN,capillary force,316.228,143058
+forces_nN,capillary force,354.813,160514
+forces_nN,capillary force,398.107,180099
+forces_nN,capillary force,446.684,202075
+forces_nN,capillary force,501.187,226732
+forces_nN,capillary force,562.341,254397
+forces_nN,capillary force,630.957,285438
+forces_nN,capillary force,707.946,320267
+forces_nN,capillary force,794.328,359346
+forces_nN,capillary force,891.251,403192
+forces_nN,capillary force,1000,452389
+forces_nN,van der Waals force,1,33.8542
+forces_nN,van der Waals force,1.12202,37.985
+forces_nN,van der Waals force,1.25893,42.6199
+forces_nN,van der Waals force,1.41254,47.8203
+forces_nN,van der Waals force,1.58489,53.6552
+forces_nN,van der Waals force,1.77828,60.2022
+forces_nN,van der Waals force,1.99526,67.5479
+forces_nN,van der Waals force,2.23872,75.79
+forces_nN,van der Waals force,2.51189,85.0378
+forces_nN,van der Waals force,2.81838,95.414
+forces_nN,van der Waals force,3.16228,107.056
+forces_nN,van der Waals force,3.54813,120.119
+forces_nN,van der Waals force,3.98107,134.776
+forces_nN,van der Waals force,4.46684,151.221
+forces_nN,van der Waals force,5.01187,169.673
+forces_nN,van der Waals force,5.62341,190.376
+forces_nN,van der Waals force,6.30957,213.605
+forces_nN,van der Waals force,7.07946,239.669
+forces_nN,van der Waals force,7.94328,268.913
+forces_nN,van der Waals force,8.91251,301.726
+forces_nN,van der Waals force,10,338.542
+forces_nN,van der Waals force,11.2202,379.85
+forces_nN,van der Waals force,12.5893,426.199
+forces_nN,van der Waals force,14.1254,478.203
+forces_nN,van der Waals force,15.8489,536.552
+forces_nN,van der Waals force,17.7828,602.022
+forces_nN,van der Waals force,19.9526,675.479
+forces_nN,van der Waals force,22.3872,757.9
+forces_nN,van der Waals force,25.1189,850.378
+forces_nN,van der Waals force,28.1838,954.14
+forces_nN,van der Waals force,31.6228,1070.56
+forces_nN,van der Waals force,35.4813,1201.19
+forces_nN,van der Waals force,39.8107,1347.76
+forces_nN,van der Waals force,44.6684,1512.21
+forces_nN,van der Waals force,50.1187,1696.73
+forces_nN,van der Waals force,56.2341,1903.76
+forces_nN,van der Waals force,63.0957,2136.05
+forces_nN,van der Waals force,70.7946,2396.69
+forces_nN,van der Waals force,79.4328,2689.13
+forces_nN,van der Waals force,89.1251,3017.26
+forces_nN,van der Waals force,100,3385.42
+forces_nN,van der Waals force,112.202,3798.5
+forces_nN,van der Waals force,125.893,4261.99
+forces_nN,van der Waals force,141.254,4782.03
+forces_nN,van der Waals force,158.489,5365.52
+forces_nN,van der Waals force,177.828,6020.22
+forces_nN,van der Waals force,199.526,6754.79
+forces_nN,van der Waals force,223.872,7579
+forces_nN,van der Waals force,251.189,8503.78
+forces_nN,van der Waals force,281.838,9541.4
+forces_nN,van der Waals force,316.228,10705.6
+forces_nN,van der Waals force,354.813,12011.9
+forces_nN,van der Waals force,398.107,13477.6
+forces_nN,van der Waals force,446.684,15122.1
+forces_nN,van der Waals force,501.187,16967.3
+forces_nN,van der Waals force,562.341,19037.6
+forces_nN,van der Waals force,630.957,21360.5
+forces_nN,van der Waals force,707.946,23966.9
+forces_nN,van der Waals force,794.328,26891.3
+forces_nN,van der Waals force,891.251,30172.6
+forces_nN,van der Waals force,1000,33854.2
+forces_nN,weight,1,1.36117e-05
+forces_nN,weight,1.12202,1.92271e-05
+forces_nN,weight,1.25893,2.7159e-05
+forces_nN,weight,1.41254,3.83631e-05
+forces_nN,weight,1.58489,5.41893e-05
+forces_nN,weight,1.77828,7.65444e-05
+forces_nN,weight,1.99526,0.000108122
+forces_nN,weight,2.23872,0.000152726
+forces_nN,weight,2.51189,0.000215731
+forces_nN,weight,2.81838,0.000304729
+forces_nN,weight,3.16228,0.000430441
+forces_nN,weight,3.54813,0.000608014
+forces_nN,weight,3.98107,0.000858842
+forces_nN,weight,4.46684,0.00121315
+forces_nN,weight,5.01187,0.00171362
+forces_nN,weight,5.62341,0.00242055
+forces_nN,weight,6.30957,0.00341911
+forces_nN,weight,7.07946,0.00482963
+forces_nN,weight,7.94328,0.00682203
+forces_nN,weight,8.91251,0.00963637
+forces_nN,weight,10,0.0136117
+forces_nN,weight,11.2202,0.0192271
+forces_nN,weight,12.5893,0.027159
+forces_nN,weight,14.1254,0.0383631
+forces_nN,weight,15.8489,0.0541893
+forces_nN,weight,17.7828,0.0765444
+forces_nN,weight,19.9526,0.108122
+forces_nN,weight,22.3872,0.152726
+forces_nN,weight,25.1189,0.215731
+forces_nN,weight,28.1838,0.304729
+forces_nN,weight,31.6228,0.430441
+forces_nN,weight,35.4813,0.608014
+forces_nN,weight,39.8107,0.858842
+forces_nN,weight,44.6684,1.21315
+forces_nN,weight,50.1187,1.71362
+forces_nN,weight,56.2341,2.42055
+forces_nN,weight,63.0957,3.41911
+forces_nN,weight,70.7946,4.82963
+forces_nN,weight,79.4328,6.82203
+forces_nN,weight,89.1251,9.63637
+forces_nN,weight,100,13.6117
+forces_nN,weight,112.202,19.2271
+forces_nN,weight,125.893,27.159
+forces_nN,weight,141.254,38.3631
+forces_nN,weight,158.489,54.1893
+forces_nN,weight,177.828,76.5444
+forces_nN,weight,199.526,108.122
+forces_nN,weight,223.872,152.726
+forces_nN,weight,251.189,215.731
+forces_nN,weight,281.838,304.729
+forces_nN,weight,316.228,430.441
+forces_nN,weight,354.813,608.014
+forces_nN,weight,398.107,858.842
+forces_nN,weight,446.684,1213.15
+forces_nN,weight,501.187,1713.62
+forces_nN,weight,562.341,2420.55
+forces_nN,weight,630.957,3419.11
+forces_nN,weight,707.946,4829.63
+forces_nN,weight,794.328,6822.03
+forces_nN,weight,891.251,9636.37
+forces_nN,weight,1000,13611.7
+water_mass_kg,one fill,0,0
+water_mass_kg,one fill,0.05,0.5165
+water_mass_kg,one fill,0.1,1.033
+water_mass_kg,one fill,0.15,1.5495
+water_mass_kg,one fill,0.2,2.066
+water_mass_kg,one fill,0.25,2.5825
+water_mass_kg,one fill,0.3,3.099
+water_mass_kg,one fill,0.35,3.6155
+water_mass_kg,one fill,0.4,4.132
+water_mass_kg,one fill,0.45,4.6485
+water_mass_kg,one fill,0.5,5.165
+water_mass_kg,one fill,0.55,5.6815
+water_mass_kg,one fill,0.6,6.198
+water_mass_kg,one fill,0.65,6.7145
+water_mass_kg,one fill,0.7,7.231
+water_mass_kg,one fill,0.75,7.7475
+water_mass_kg,one fill,0.8,8.264
+water_mass_kg,one fill,0.85,8.7805
+water_mass_kg,one fill,0.9,9.297
+water_mass_kg,one fill,0.95,9.8135
+water_mass_kg,one fill,1,10.33
+water_mass_kg,one fill,1.05,10.8465
+water_mass_kg,one fill,1.1,11.363
+water_mass_kg,one fill,1.15,11.8795
+water_mass_kg,one fill,1.2,12.396
+water_mass_kg,one fill,1.25,12.9125
+water_mass_kg,one fill,1.3,13.429
+water_mass_kg,one fill,1.35,13.9455
+water_mass_kg,one fill,1.4,14.462
+water_mass_kg,one fill,1.45,14.9785
+water_mass_kg,one fill,1.5,15.495
+water_mass_kg,one fill,1.55,16.0115
+water_mass_kg,one fill,1.6,16.528
+water_mass_kg,one fill,1.65,17.0445
+water_mass_kg,one fill,1.7,17.561
+water_mass_kg,one fill,1.75,18.0775
+water_mass_kg,one fill,1.8,18.594
+water_mass_kg,one fill,1.85,19.1105
+water_mass_kg,one fill,1.9,19.627
+water_mass_kg,one fill,1.95,20.1435
+water_mass_kg,one fill,2,20.66
+water_mass_kg,one fill,2.05,21.1765
+water_mass_kg,one fill,2.1,21.693
+water_mass_kg,one fill,2.15,22.2095
+water_mass_kg,one fill,2.2,22.726
+water_mass_kg,one fill,2.25,23.2425
+water_mass_kg,one fill,2.3,23.759
+water_mass_kg,one fill,2.35,24.2755
+water_mass_kg,one fill,2.4,24.792
+water_mass_kg,one fill,2.45,25.3085
+water_mass_kg,one fill,2.5,25.825

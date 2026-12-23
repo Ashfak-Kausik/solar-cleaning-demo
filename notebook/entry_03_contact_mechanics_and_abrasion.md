@@ -196,7 +196,7 @@ A gentle brush needs very little force and power. If our test shows tens of newt
 
 ### How the brush feeds back into entry 02
 
-The brush does two things at once: it pushes along the slope, and it takes load off the tracks. With the direction of Q9, the friction that the tracks need is
+The brush does two things at once: it pushes along the slope, and it takes load off the tracks. With the direction of Q9, which Q10 (proposed) keeps on up and down lanes alike, the friction that the tracks need is
 
 $$\mu_{req} = n \frac{G \sin\theta - \mu_b N_b}{G \cos\theta - N_b}$$
 
@@ -307,7 +307,7 @@ The contact width has dropped out. **Wear depends on the force per metre, the sp
 
 ## Step 5: Design limits that we propose
 
-All limits are **proposed**. Each one can be tested.
+All limits are **proposed**. Each one can be tested. L8 already has an answer in decision Q10, which test 2 must confirm.
 
 <!-- limits start -->
 | Limit | Statement | As an inequality | How we test it | Status |
@@ -319,7 +319,7 @@ All limits are **proposed**. Each one can be tested.
 | L5 | The glass stress stays well below its strength. | $r_\sigma \le 1 / n_g$, with $n_g$ and $\sigma_k$ to be decided | answer from the maker; load test on a spare module | proposed |
 | L6 | No hard part of the robot can touch the glass, also with a worn brush or a failed part. | clearance of every hard part > 0 | feeler gauge on the test rig | proposed |
 | L7 | The brush never turns on one spot for longer than a set time. | dwell time $\le t_{lim}$, counted as passes at $v_r / w_b$ per second | scratch and wear test | proposed |
-| L8 | No brushed grit reaches the tracks. | no new dust under the tracks after an uphill lane | photo of the track path on the test rig | proposed |
+| L8 | No brushed grit reaches the tracks. | no new dust under the tracks after an uphill lane | grit check in the brush force test (test 2); photo of the track path on the test rig | addressed by Q10, to be confirmed in test 2 |
 <!-- limits end -->
 
 | Symbol | Meaning | Unit | Value or source |
@@ -329,7 +329,7 @@ All limits are **proposed**. Each one can be tested.
 | $t_{lim}$ | longest time the brush may turn on one spot | s | NULL, scratch and wear test |
 | others | as above | | |
 
-**A conflict between L8 and Q9.** When the robot drives up with the brush in front, a brush that sweeps down the slope throws the dirt towards its own tracks. The tracks then roll over fresh grit. We see three ways out: clean only on the way down, put a wiper or guard in front of the tracks, or put a second brush at the other end. We decide this with the coverage plan.
+**How L8 and Q9 fit together.** A brush in front of a robot that drives up would throw the dirt towards its own tracks. Decision Q10 (proposed) avoids this. The brush is fixed at the downhill end, and the robot reverses instead of turning around. Going up, the brush trails and sweeps grit away from the tracks. Going down, it leads and pushes grit ahead, so the tracks follow on brushed glass. The brush motor keeps one direction. Two things remain: on an uphill drive the tracks still roll over any dust that was there before, and the lane change must not skid (L1). Both go to the coverage and kinematics entry.
 
 ## Step 6: Our two lab tests
 
@@ -357,7 +357,7 @@ One point needs care: scratches of 1 to 2 micrometres cannot be seen by eye. So 
 - $N_b$, $F_b$ and $\mu_b$ of real brushes, and $q_{lim}$ and $K/H$ for our dust and coating.
 - How well the plastic layer couples the two panes, and the stress at large deflections. This needs a simulation or a load test.
 - How the robot changes lanes without skidding. Two tracks must slip a little in every turn.
-- How we keep grit away from the tracks on uphill lanes (L8).
+- Whether Q10 really keeps grit away from the tracks (L8), which test 2 shows, and how the brush reaches the strip at the upper edge.
 - How long we may scrub a bird dropping (L7), and whether we must soak it first.
 - Pressure peaks under road wheels, at frame lips and at gaps, and the impact when the UAV sets the robot down.
 - The book page of the plate formula.

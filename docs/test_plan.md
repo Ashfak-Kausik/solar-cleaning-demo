@@ -1,10 +1,10 @@
-# Test plan: slide, brush force, and scratch and wear
+# Test plan: slide, brush force, scratch and wear, and droppings removal
 
-These are our lab tests, for the team to print and follow. The reasons are in the notebook: [entry 02](../notebook/entry_02_static_stability_on_inclined_surface.md) for the slide test and [entry 03](../notebook/entry_03_contact_mechanics_and_abrasion.md) for the two brush tests. What we measure on the roof is in [measurement_plan.md](measurement_plan.md).
+These are our lab tests, for the team to print and follow. The reasons are in the notebook: [entry 02](../notebook/entry_02_static_stability_on_inclined_surface.md) for the slide test and [entry 03](../notebook/entry_03_contact_mechanics_and_abrasion.md) for the two brush tests, and [entry 04](../notebook/entry_04_soiling_and_removal.md) for the dust and droppings tests. What we measure on the roof is in [measurement_plan.md](measurement_plan.md).
 
 Numbers marked "our choice" are test settings that we picked. We name no test standard as the basis of these tests, because we have not read one at its source.
 
-**Order:** test 1 and test 2 can run side by side. Test 3 comes after test 2, because it uses the brush forces found there.
+**Order:** the dust size estimate (test 4, part A) comes first, because tests 3 and 4 use that dust. Test 1 and test 2 can run side by side. Tests 3 and 4 come after test 2, because they use the brush forces found there. The glass samples for test 4 need up to 7 days outdoors, so we put them out early.
 
 ## Stay safe
 
@@ -12,6 +12,7 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 - Water and electricity: during wet tests all mains devices stand away from the wet area, on a protected socket.
 - Glass can break. We wear safety glasses, and closed shoes and gloves when we carry a module, and we carry it with two people.
 - Dust contains quartz. We wear a dust mask when we collect, sieve or spread it.
+- Bird droppings can carry germs. We wear gloves and a mask, wet dry droppings before we move them, never sweep or scrape them dry outside the test, and wash our hands afterwards. The test 4 tools are not used for anything else.
 - We keep hair, sleeves and fingers away from the turning brush, and switch it off before we adjust it.
 
 ## Test 1: slide test
@@ -83,11 +84,19 @@ That is 3 depths x 2 surfaces x 2 directions = 12 settings per brush, with 5 rea
 9. Measure the contact width: with the brush stopped, press it at each depth onto inked paper.
 10. Read the motor power once with the brush turning in the air. The difference is the power used at the glass.
 
+**Grit check for L8** (decision Q10: the brush sits at the downhill end and sweeps down the slope)
+
+11. Tilt the plate to 22.5 deg, or to the tilt we measured. Mark the brush line, and tape a strip of white paper on the glass on the uphill side, where the tracks would be.
+12. Spread weighed dust in the brush path (10 g/m², our choice). Move the brush **up** the slope with the bristles sweeping down (brush trailing), at robot speed. Weigh or photograph the dust on the paper strip.
+13. Clean, spread new dust, and move the brush **down** the slope (brush leading). Look for dust that was thrown over the brush to the uphill side.
+14. Do steps 12 and 13 three times each, dry and wet. Then do them once with the wrong turning direction, as the fault case.
+
 **What we work out:** the brush friction coefficient $\mu_b = F_b / N_b$, the normal force per metre of brush, the mean contact pressure, and the torque.
 
 **Pass (proposed), fixed before the test**
 
 - Q9 is confirmed if the pull changes sign with the turning direction in every setting, and always acts against the sweep of the bristles.
+- L8 is confirmed if no dust from the brush lies on the uphill paper strip in any run with the right turning direction. Then Q10 has done its job on grit. If dust is found, we add a guard or change the brush speed, and test again.
 - The brush counts as a help for grip only if the lowest $\mu_b$, dry and wet, is above **0.414**. If it is lower, Q9 can still stand because it moves dirt downhill, but we say that it does not help grip.
 - A brush setting is allowed only if $N_b$ stays below the limit L3 of entry 03 for the mass of our robot.
 
@@ -111,7 +120,7 @@ That is 3 depths x 2 surfaces x 2 directions = 12 settings per brush, with 5 rea
 
 **Samples:** a spare ASTRO N5 590 W module is best, because it has the real coating. We never cut a module, because tempered glass shatters. If we use separate glass, it must be solar glass with an anti-reflective coating, and we note the maker. Each brush gets 3 marked areas for dry and 3 for wet. One area is never brushed. One more area is cleaned by hand, with water and a soft cloth, to show what the cleaning before each inspection does by itself.
 
-**Dust:** we collect it from the panels and the roof next to them, dry it, remove leaves and stones with a sieve, mix it into one batch and keep it closed. We use only this batch, and look at it under the microscope. If we can, we ask a laboratory for its quartz content.
+**Dust:** we collect it from the panels and the roof next to them, dry it, remove leaves and stones with a sieve, mix it into one batch and keep it closed. We use only this batch, and estimate its particle sizes (test 4, part A). If we can, we ask a laboratory for its quartz content.
 
 **Passes:** we inspect at 0, 100, 500, 1000 and 2300 passes. One pass means the brush crosses the area once. 2300 passes are about 25 years of cleaning every 4 days. Many coatings in published tests were damaged much earlier, within 10 to 100 cycles, so the early inspections matter most.
 
@@ -151,9 +160,83 @@ A setting that fails late is not useless: we record the passes it survived. The 
 |   |   |   |   |   |   |   |   |   |   |
 |   |   |   |   |   |   |   |   |   |   |
 
+## Test 4: droppings removal test
+
+**Question:** how long must a bird dropping soak, how much water does it need, and how short can the brushing be, so that nothing is left on the glass? We also need to know our dust, so part A comes first.
+
+### Part A: what is our dust made of?
+
+1. Mark a known area of dirty glass, for example 0.25 m². Collect all its dust with a soft brush into a closed bag. Weigh it on a scale that reads 0.01 g. Mass divided by area is the dust density in g/m². Do this at 3 places: upper, middle and lower edge of a module.
+2. Collect more dust the same way for the batch of tests 3 and 4. Dry it and take out leaves and stones.
+3. **Sieve**, if we can borrow a set: weigh what stays on each sieve (for example 250, 125 and 63 micrometres), and what falls through.
+4. **Microscope**, for the fine part: spread a little dust on a glass slide, photograph it next to a scale, and measure the width of at least 200 particles. Sort them into below 10, 10 to 20, 20 to 50, 50 to 100 and above 100 micrometres.
+5. Report the sieve result as a share of the **mass** and the microscope result as a share of the **number** of particles. The two are not the same, so we never mix them.
+
+| Sample | Place on the module | Area (m²) | Mass (g) | Dust (g/m²) | Days since the last cleaning or rain | Sizes, by mass or by number |
+|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |
+
+### Part B: droppings
+
+**What we vary**
+
+- Age outdoors: 1, 3 and 7 days.
+- Soak time: 1, 5 and 15 minutes (our choice), and no water at all as a control.
+
+That is 3 ages x 4 treatments x 3 repeats = 36 droppings.
+
+**What we need:** glass samples (solar glass with an anti-reflective coating if we can get it, and we note the maker), a frame at 22.5 deg, real droppings from the roof or from places with many birds, a spoon, a syringe or pipette (ml), a kitchen timer, a scale, a plastic strip that is softer than glass, a spring scale, the brush of test 2 at its **lowest usable setting**, a lamp, a camera, and a microscope if possible.
+
+**Procedure**
+
+1. **Write down the pass rule below and sign the date before the first run.**
+2. Collect fresh droppings. Mix them, and put about the same mass on each spot (record it, in g). Mark each spot by number at the edge of the glass.
+3. Put the samples outdoors at 22.5 deg for 1, 3 or 7 days. Record rain, dew in the morning, and the temperature and humidity if we can. If it rains on a sample, we note it and do not throw the result away.
+4. Photograph each spot next to a ruler. Measure its area in cm².
+5. **Wet** the spot with a measured amount of water. Start with 0.5 ml per cm² of dropping, which is a layer 5 mm deep. Much of it will run off, so we record what we used. If the spot dries during the soak, add water and record that too.
+6. **Softening:** every minute, pull the plastic strip across a small corner of the dropping with the spring scale. The dropping counts as soft when the strip goes through it to the glass at half of the dry pull or less (our choice). Record the time.
+7. At the end of the soak time, **brush** in steps of 1 s, with the brush turning at robot speed and sweeping down the slope. After each step, lift the brush and look. Stop when nothing is left, or after 10 s.
+8. Rinse with a measured amount of water, let it dry, and photograph again with the lamp from the side.
+9. Look for **residue** (a film or crust that is left) and for a **mark** (a dull or etched spot that stays after cleaning by hand with water and a soft cloth).
+10. Do the controls without water last, on their own glass, because dry droppings may scratch it. Clean the brush after every spot.
+
+**What we work out:** soak time to softening, water used per dropping and per cm², brush time to full removal, and the same brush time counted in passes (entry 04, Step 2).
+
+**Pass (proposed), fixed before the test**
+
+| Check | Pass | Fail |
+|---|---|---|
+| Removal | nothing left by eye and in the photo, in all 3 repeats | anything left in one repeat |
+| Brush time | shorter than the limit L7 from test 3 | longer |
+| Glass | no mark after cleaning by hand, and no new scratch under the lamp | any mark or scratch |
+
+The shortest soak time that passes for 7 days of age becomes our first value for the robot. If no soak time passes, plain water and a soft brush are not enough, and we must rethink the method. We try no cleaning agent before the maker tells us what the coating allows.
+
+| Spot | Age (days) | Rain or dew? | Area (cm²) | Soak time (min) | Soft after (min) | Water for soaking (ml) | Brush time (s) | Water for rinsing (ml) | Residue? | Mark or scratch? | Photo No. |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |   |   |
+
+### Part C: one pass on dust, dry and wet
+
+This small part gives the dust numbers for our choice between dry and wet cleaning.
+
+1. Spread weighed dust from part A on glass samples (10 g/m², our choice). Test half of them the same day. Leave the other half outdoors for 7 days, so that dew can cement the dust.
+2. Brush once at the lowest usable setting: 3 samples dry and 3 wet for each half, so 12 samples. For wet, use 0.5 L/m² and record it.
+3. Collect and weigh the dust that is left. The removal efficiency is 1 minus the mass left divided by the mass before.
+
+| Sample | Fresh or 7 days | Dry or wet | Dust before (g/m²) | Dust after (g/m²) | Removal efficiency | Water (L/m²) |
+|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |
+
 ## After the tests
 
 1. We save every single reading in `data/raw/`, not only the averages, with the date and the instrument. We do not write people's names.
-2. The summary goes into `data/raw/mist_site_panel.csv`: row 68 for the slide test and row 69 for the scratch test.
-3. We update entry 02 and entry 03, and add a dated decision that confirms or replaces Q9.
+2. The summary goes into `data/raw/mist_site_panel.csv`: row 68 for the slide test and row 69 for the scratch test. The dust and droppings results get new rows.
+3. We update entries 02, 03 and 04, and add a dated decision that confirms or replaces Q9 and Q10.
 4. We run `python notebook/checks/run_all.py`.

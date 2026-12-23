@@ -37,7 +37,7 @@ A *free-body diagram* shows one body alone with every force that acts on it.
 - **Brush reaction** $F_b$ is the push of the glass on the robot through the brush. We count it **positive when it pushes the robot down the slope**.
 - **Downforce** $F_d$ is an optional push onto the glass, from a fan or suction.
 
-**The sign of $F_b$ depends on how the brush turns.** The glass always pushes against the way the bristles sweep. By decision Q9 (proposed) the bristles sweep **down the slope** where they touch the glass. The glass then pushes the robot **up** the slope, so $F_b$ is **negative** and helps to hold the robot. For this the brush motor must reverse whenever the robot turns around. If the robot only reverses its driving direction without turning, the motor keeps its direction.
+**The sign of $F_b$ depends on how the brush turns.** The glass always pushes against the way the bristles sweep. By decision Q9 (proposed) the bristles sweep **down the slope** where they touch the glass. The glass then pushes the robot **up** the slope, so $F_b$ is **negative** and helps to hold the robot. By decision Q10 (proposed) the brush sits at the downhill end, and the robot reverses between up and down lanes instead of turning around. So the brush motor keeps one direction, and $F_b$ keeps its sign on every lane.
 
 The figure draws $F_b$ in its positive direction, which is the bad case. That case stays in our calculations, because a brush that turns the wrong way pushes the robot down the slope. A brush that has stopped does the same while the robot drives up, because it is dragged along.
 
@@ -344,7 +344,7 @@ For three pads of 900 mm² this gives 0.50, 0.99 and 1.98 kg. On the tilted glas
 
 **The procedure** is in our test plan, [docs/test_plan.md](../docs/test_plan.md), under "Test 1: slide test", with the material list, the record sheet and the pass rule.
 
-**When does a rubber pass?** The lowest of 5 readings, on the worst surface, at 3600 Pa, must reach at least 0.621. That is the value for steady driving **without any help from the brush**. The brush may be lifted, stopped or slow to reverse, so we do not lower this target because of Q9.
+**When does a rubber pass?** The lowest of 5 readings, on the worst surface, at 3600 Pa, must reach at least 0.621. That is the value for steady driving **without any help from the brush**. The brush may be lifted or stopped, so we do not lower this target because of Q9.
 
 We do not name a test standard, because we have not checked one at its source.
 
@@ -353,7 +353,7 @@ We do not name a test standard, because we have not checked one at its source.
 **Commits us to:**
 
 - Checking every design against both conditions, sliding and tipping, with $n = 1.5$ as the target.
-- Counting $F_b$ as positive down the slope. The brush sweeps down the slope (Q9, proposed), so in normal cleaning $F_b$ is negative. We still design the tracks to hold without this help, and we check the wrong direction as a fault case.
+- Counting $F_b$ as positive down the slope. The brush sweeps down the slope on every lane (Q9 and Q10, proposed), so in normal cleaning $F_b$ is negative. We still design the tracks to hold without this help, and we check the wrong direction as a fault case.
 - Answering slip with contact area, rubber and tread first. We do not add weight for grip.
 - Choosing slow starts uphill and gentle braking downhill in the control software.
 - Running the slide test before we choose a track.
@@ -361,7 +361,7 @@ We do not name a test standard, because we have not checked one at its source.
 **Still open:**
 
 - $\mu_s$ on our glass, dry, dusty and wet (site file row 68).
-- $F_b$ and $N_b$ of a real brush, and whether Q9 is confirmed. The 0.05 $G$ and 0.1 $G$ used here are only examples.
+- $F_b$ and $N_b$ of a real brush, and whether Q9 and Q10 are confirmed. The 0.05 $G$ and 0.1 $G$ used here are only examples.
 - The real acceleration and braking of the robot. The 0.5 m/s² used here is only an example.
 - Robot mass, track length, track gauge and centre of mass height.
 - The tilt itself, which is not measured yet (site file row 42).
