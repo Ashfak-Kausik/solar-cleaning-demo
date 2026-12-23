@@ -1,8 +1,8 @@
 # Status review, 24 December 2026
 
-For our team and our supervisors, built only from this repository. "E02" is notebook entry 02, "row 18" is a row of `data/raw/mist_site_panel.csv`, "#16" is an example in our catalogue. NULL means not known yet.
+For our team and our supervisors, built only from this repository. "E02" is notebook entry 02, "row 18" is a row of `data/raw/mist_site_panel.csv`, "#16" is an example in our catalogue. NULL means not known yet. Updated the same day, after we fixed the findings of section 9.
 
-**In short:** six of eleven planned entries are written, and nothing has been tested yet. Our current brush layout covers only 88.5% of the glass, so it does not meet "full coverage". The coating of our glass is unknown. The roof visit, a letter to the maker and the slide test come next.
+**In short:** six of eleven planned entries are written, and nothing has been tested yet. Our main brush alone covers only 88.5% of the glass, so we still need a way to reach the upper edge. The coating of our glass is unknown. The roof visit, a letter to the maker and the slide test come next.
 
 ## 1. The project
 
@@ -19,14 +19,14 @@ For our team and our supervisors, built only from this repository. "E02" is note
 | Catalogue, 31 examples | `data/raw/catalogue.csv` |
 | Site and panel file, 69 rows | `data/raw/mist_site_panel.csv` |
 | Glossary | `docs/glossary.md` |
-| Notebook, E00 to E05, and decisions Q1 to Q11 | `notebook/` |
+| Notebook, E00 to E05, and decisions Q1 to Q17 | `notebook/` |
 | Measurement plan, 28 items | `docs/measurement_plan.md` |
 | Test plan, 4 lab tests | `docs/test_plan.md` |
 
 ## 3. How we work
 
 - **Rules:** every entry states its assumptions, gives a source for each number or marks it "assumed", and lists what is open. Unknown values stay NULL.
-- **Checks:** scripts recompute the numbers (356 claims, all pass). For E01 to E05 we also planted errors in copies by hand, and the scripts found them; the repo holds no record of that. Checks prove arithmetic, not judgement. No entry is "audited" by a second person yet.
+- **Checks:** scripts recompute the numbers (377 claims, all pass). `notebook/checks/mutation_test.py` plants one error per entry in a copy of the repo, and all six are caught. Checks prove arithmetic, not judgement. No entry is "audited" by a second person yet.
 - **Sources:** each states how much we read. "Abstract only" means we know the claim but not the method, so it may guide us but not settle a design value.
 - **Master data:** the two files in `data/raw/`, edited only there (Q5).
 
@@ -36,10 +36,10 @@ For our team and our supervisors, built only from this repository. "E02" is note
 |---|---|
 | **E00** Reference designs | No example does our whole job. Best sources: #15 for drive (3.85 of 5) and grip (4.30), #14 and #24 for the brush (3.75 each). **Nine gaps**, for example droppings on 2.0 mm glass, and 50 mm gaps at 22.5 deg. |
 | **E01** Site and panel | The block is 2318.8 mm wide and 4556 mm long, plus the unknown slope gap. 38.3% of the weight pulls down the slope. **The tilt is not measured:** 1 deg more raises that pull by about 4.2%. |
-| **E02** Stability | The tracks need a friction coefficient of **0.621** (safety factor 1.5), or 0.704 when braking downhill at 0.5 m/s². Our best wet value is 0.76, on other glass. **Weight does not add grip:** at four times the pressure, wet friction fell from 0.58 to 0.40 (#16). |
-| **E03** Contact and abrasion | A 20 kg robot presses with 1.9% of the module's safe load. **Sliding grit is the danger:** 1 mm of skid at 20 kg wears like one gentle brush pass. Some published coatings were damaged within 10 to 100 cycles; we need 1520 to 2280 passes in 25 years. |
+| **E02** Stability | The tracks need a friction coefficient of **0.621** (safety factor 1.5), with the brush lifted. Friction above that sets how hard we may brake: 0.84 m/s² at 0.76, nothing at 0.621. Our best wet value is 0.76, on other glass. **Weight does not add grip:** at four times the pressure, wet friction fell from 0.58 to 0.40 (#16). |
+| **E03** Contact and abrasion | A 20 kg robot presses with 1.9% of the module's safe load. **Sliding grit is the danger:** 2 mm of skid wears like one gentle brush pass. Tracks of 253, 518 and 816 cm² keep 6.2, 12.7 and 20 kg at 3600 Pa. Some published coatings were damaged within 10 to 100 cycles; we need 1520 to 2280 cleanings in 25 years, and up to about 4600 passes where lanes overlap. |
 | **E04** Soiling | A 20 micrometre grain is held by about 6200 times its weight. **Droppings need soaking, not force:** each second of brushing on one spot costs 4.6 passes of wear. Washing the block needs 5.2 to 20.7 kg of water; wetting ten droppings needs 0.25 L. |
-| **E05** Coverage | With the brush at the downhill end (Q10), the top **528 mm** stay unbrushed: **88.5%** coverage. Three additions reach 100% in simulation. Tracks always slide in a turn, 157 mm on average per 90 deg. At 20 kg this wears the glass like 44 gentle brush passes. |
+| **E05** Coverage | With the brush at the downhill end (Q10), the top **528 mm** stay unbrushed: **88.5%** of the glass. Four additions reach 100% in our calculation, one of them a short top-edge brush that also reaches the corners. Tracks always slide in a turn, 157 mm on average per 90 deg. This wears the glass like 15, 26 and 35 gentle brush passes at 6.2, 12.7 and 20 kg. |
 
 ## 5. Decisions
 
@@ -55,7 +55,13 @@ For our team and our supervisors, built only from this repository. "E02" is note
 | Q8 | Safety factor 1.5; no added weight for grip | decided, brush-sign part replaced by Q9 | |
 | Q9 | Bristles sweep down the slope | **proposed**, motor-reversal part replaced by Q10 | test 2 |
 | Q10 | Brush at the downhill end; robot reverses, never turns around | **proposed** | test 2; a way to change lanes and reach the upper edge |
-| Q11 | Brush each lane from the top down; start at an upper corner | **proposed** | test 3 part D; upper edge height (row 48) |
+| Q11 | Brush each lane from the top down; start at an upper corner | **proposed**, "lifted or stopped" replaced by Q12 | test 3 part D; upper edge height (row 48) |
+| Q12 | Brush lifted off the glass when not cleaning | **proposed** | a lifting mechanism (E06); test 2 |
+| Q13 | Only a full-length second uphill brush is ruled out; a short top-edge brush stays an option | **proposed** | E06 |
+| Q14 | Tracks never turn on the glass, at any friction | **proposed** | a sideways mechanism (E06); test 3 part D |
+| Q15 | Track area follows the robot mass; friction values only at or below their measured pressure | **proposed** | robot mass (E06); test 1 |
+| Q16 | Speeding up and braking limited by measured friction | **proposed** | test 1 |
+| Q17 | Coverage counted over the glass; passes counted with overlap | **proposed** | frame face width (row 19); test 3 |
 
 **Open, without a number yet:** dry or wet cleaning (tests 1, 3, 4), downforce (test 1), lane direction, sideways mechanism and upper edge option (E06, E07).
 
@@ -63,10 +69,10 @@ For our team and our supervisors, built only from this repository. "E02" is note
 
 | Limit | Meaning | Status |
 |---|---|---|
-| L1 | Tracks roll, never skid under load | proposed; mechanism open; test 1, test 3 part D |
+| L1 | Tracks roll, never skid, and never turn on the glass | proposed, tightened by Q14; mechanism open; test 1, test 3 part D |
 | L2 | Brush force per metre below what passes the scratch test | proposed; value NULL, test 3 |
 | L3 | Brush cannot make the robot slide | proposed; 4.0 to 23.7 N in our examples; tests 1, 2 |
-| L4 | Highest track pressure at most 3600 Pa | proposed; only our 6.2 kg example meets it |
+| L4 | Highest track pressure at most 3600 Pa | proposed; our example tracks now meet it for every mass (Q15) |
 | L5 | Glass stress well below its strength | proposed; strength NULL, maker |
 | L6 | No hard part can touch the glass | proposed; test rig |
 | L7 | Limited brush time on one spot | proposed; value NULL, test 3 |
@@ -76,15 +82,15 @@ For our team and our supervisors, built only from this repository. "E02" is note
 
 | Settled by | Site file (row) | Entries: assumed or NULL |
 |---|---|---|
-| **Roof visit** | tilt (42, stated only), row gap (45, approximate), slope gap (46), frame lip and face (18, 19), height mismatch (51), edge heights (47, 48), aisle (50), glass temperature (30), layout and clamps (43, 49), soiling loss (58) | slope gap 20 mm; level rows |
+| **Roof visit** | tilt (42, stated only), row gap (45, approximate), slope gap (46), frame lip and face (18, 19), height mismatch (51), edge heights (47, 48), aisle (50), glass temperature (30), layout and clamps (43, 49), soiling loss (58) | slope gap 20 mm; frame face 10 mm; level rows |
 | **Lab, measured** | frame profile (17), mounting holes (20), spare modules (67) | |
 | **Test 1** | track friction (68) | 0.76 until then |
 | **Test 2** | | brush force and friction (0.5), brush reaction (0.05 and 0.1 of the weight), interference 5 mm, contact width 43.6 mm |
 | **Test 3** | scratch result (69) | L2 and L7 values, wear coefficient; part D: sideways friction (0.76), harm from rolling on dust |
 | **Test 4** | | dust sizes and amount; soak time, water, brush time and tries per dropping |
 | **Maker** | glass type and coating (15) | glass strength and its safety factor |
-| **Our own design** (E06 to E10) | | robot mass; track 400 x 50 mm, gauge 300 mm, centre of mass 100 mm high; brush 600 mm long, radius 50 mm, offset 100 mm; margin and overlap 50 mm; speed 0.2 m/s |
-| **First prototype** | | acceleration and braking 0.5 m/s², reaction time 0.1 s |
+| **Our own design** (E06 to E10) | | robot mass; track length 400 mm (width follows the mass), gauge 300 mm, centre of mass 100 mm high; brush 600 mm long, radius 50 mm, offset 100 mm; margin and overlap 50 mm; speed 0.2 m/s |
+| **First prototype** | | reaction time 0.1 s (braking now follows from test 1) |
 
 E03 also assumes a glass stiffness of 70 GPa and two comparison loads. No entry uses the other NULL rows yet (6, 12, 41, 44, and 52 to 54).
 
@@ -94,56 +100,42 @@ The ranking is our judgement.
 
 | Rank | Risk | Evidence | How we reduce it |
 |---|---|---|---|
-| 1 | **We wear or scratch the coating** | Coating unknown (row 15). Some published coatings were damaged within 10 to 100 cycles; we need 1520 to 2280 passes (E03). | Ask the maker. Test 3 before choosing a brush. Soft brush, low force, no skids. |
+| 1 | **We wear or scratch the coating** | Coating unknown (row 15). Some published coatings were damaged within 10 to 100 cycles; we need up to about 4600 passes where lanes overlap (E03). | Ask the maker. Test 3 before choosing a brush. Soft brush, low force, no skids. |
 | 2 | **We miss full coverage** | 88.5% with Q10, and two tracks cannot change lanes without sliding (E05). | Choose the sideways move and the upper edge option together (E06). |
 | 3 | **We slide on wet or dusty glass** | Need 0.621. Wet values are 0.76 (#16) and 0.5275 (#15); none for dusty glass (E02). | Test 1. More contact area, softer rubber, better tread; downforce as backup. |
-| 4 | **We drive off an edge or stick at a gap** | 60 mm to stop at 0.2 m/s (E05). Lip and mismatch NULL. No reference shows our gap at our tilt (E00). | Roof visit, E07, E10. Slow down near edges. |
+| 4 | **We drive off an edge or stick at a gap** | 44 mm to stop at 0.2 m/s with friction 0.76, but 135 mm at 0.65, and no safe braking at 0.621 (E05). Lip and mismatch NULL. No reference shows our gap at our tilt (E00). | Roof visit, E07, E10. Slow down near edges. |
 | 5 | **Droppings stay on the glass** | No controlled soaking study found. Droppings in one study held 40% quartz (E04). | Test 4. Soak, brush briefly, report what stays. |
 | 6 | **One run needs too much water** | 5.2 to 20.7 kg, against robots of 6.2 to 20 kg (E04). | Test 4 part C. Wet only droppings. Budget in E09. |
 | 7 | **The glass breaks** | The load is small, but another module type with 2.0 mm panes broke at 4020 Pa on average (E03). | Maker's answer, larger tracks, load test on a spare module. |
 
-## 9. Consistency check
+## 9. Consistency check: resolved
 
-We compared E00 to E05, the decision log, the test plan and the measurement plan. **We only report here. Nothing is fixed yet.**
+We compared all entries and plans and found 22 points. **All are resolved in the text by commit `3b7357f`.** The original list is in commit `420f376`. The new decisions are still proposed.
 
-**A. Contradictions that affect the design**
-
-| No. | What disagrees | Where |
+| No. | Finding | How we resolved it |
 |---|---|---|
-| 1 | Q11 and E05 climb with the brush "lifted **or stopped**" and count no brush force. E02 and E03 treat a stopped brush on the glass as a fault, because it pushes a climbing robot down. E02 also uses "lifted or stopped" for its 0.621 target. | Q11, E05, E02, E03 |
-| 2 | Our example tracks (400 cm²) break our own limit L4 of 3600 Pa: 4665 Pa at 12.7 kg, 7347 Pa at 20 kg. E05 uses them at 20 kg without saying so. Water on board adds more. | E03, E04, E05 |
-| 3 | Test 1 passes a rubber at 0.621, for steady driving. E05 plans to brake at 0.5 m/s², which needs 0.704. | test 1, E02, E05 |
-| 4 | The friction value 0.76 was measured at 4316 Pa. We also use it at 20 kg (4532 Pa mean, 7347 Pa highest), although #16 shows friction falling with pressure. | E00, E02, E03, E05 |
-| 5 | Q10 rejects a second brush at the uphill end. E05 lists it as one of three ways to full coverage. | Q10, E05 |
-| 6 | L1 allows turning on the spot on clean or wet glass. E05 commits to never turning on the tracks, and shows that every turn slides, whatever the friction. | E03, E05 |
-| 7 | Test 3 varies two brush forces, but its 3 dry and 3 wet areas per brush are enough for one. | test 3, measurement plan no. 26, E01 |
+| 1 | Brush "lifted or stopped" while climbing | Lifted; a stopped brush on the glass is a fault (Q12) |
+| 2 | 400 cm² tracks broke limit L4 | Area follows mass: 253, 518 and 816 cm² (Q15) |
+| 3 | Fixed braking of 0.5 m/s² needed more friction than test 1 asks | Braking follows from the measured friction (Q16) |
+| 4 | Friction 0.76 used above its measured pressure | Used only at or below it, other places flagged (Q15) |
+| 5 | Q10 ruled out a brush that E05 lists | Only a full-length one is ruled out (Q13) |
+| 6 | L1 allowed some turns on the glass | No turns, at any friction (Q14) |
+| 7 | Too few areas in test 3 | 3 dry and 3 wet for each of the two forces |
+| 8, 9 | Lower-edge pass and droppings return missing from the lane plan | Both added with their time |
+| 10 | Lane direction assumed in Q9 to Q11 | Notes say they hold for lanes up and down; direction stays open |
+| 11 | Overlap passes not counted | Test 3 runs to 4600 passes (Q17) |
+| 12, 13 | Glass or module area; slope gap 20 mm | Glass area, frame face as a parameter; gaps of 0, 20 and 60 mm shown |
+| 14 | 30 deg needs 0.866 | Recorded in Q7, with a lower upper tilt for wet cleaning as an open option |
+| 15 to 22 | Stale text, cross-references, reading level of #31, reading counts, rounding, symbols, #30, status lines | Corrected; `run_all.py` now also looks for symbols with two meanings |
 
-**B. Consequences that were not carried through**
+**Demo, glossary and main README** are corrected too. The demo reaches 100% only with a top-edge brush, which it labels as one option; its main brush alone covers about 89%.
 
-| No. | What is missing | Where |
-|---|---|---|
-| 8 | Q9 ends with a pass along the lower edge. E05 describes it (1.7 m, 9 s), but its tables and Q11 leave it out. | Q9, E05, Q11 |
-| 9 | The droppings sequence cleans other lanes during the soak, then returns. The lane plan has no return and no time for it. | E04, E05 |
-| 10 | Q9 to Q11 assume lanes up and down the slope. E05 keeps the lane direction open. | Q9 to Q11, E05 |
-| 11 | Lanes overlap by 170 mm, so those strips get two passes per cleaning. Test 3 counts one (2300 passes as 25 years). | E05, E03, test 3 |
-| 12 | E01 asks us to say if coverage means glass or module area. E05 says "glass" but uses the full module, frame included. | E01, E05 |
-| 13 | E01 keeps NULL values as symbols. E05 calculates with a slope gap of 20 mm, marked as assumed. | E01, E05 |
-| 14 | 30 deg needs 0.866, more than any wet value we have. Q7 still proposes up to 30 deg, and E01 still waits for this result. | E02, E01, Q7 |
+**Still open after the fixes:**
 
-**C. Stale statements and small differences**
-
-| No. | What | Where |
-|---|---|---|
-| 15 | Lane changes, turning and coverage are still called open or left to "a later entry", although E05 now treats them. | E02, E03, Q9, Q10 |
-| 16 | Q9 rejects "keeping one motor direction", which Q10 adopts without naming that line. | Q9, Q10 |
-| 17 | Three files say we read only the record of #31. E04 uses its abstract. | E00, catalogue, paper list, E04 |
-| 18 | 5 slide readings per rubber and surface, or 5 at each of three pressures. | measurement plan no. 25, test 1 |
-| 19 | 88.5% covered (5 mm grid) and 11.6% missed (exact) do not add up to 100%. | E05 |
-| 20 | Symbols with two meanings: $\delta$ (height mismatch, brush interference), $H$ (rise, hardness), $T$ (score, tractive force, stroke). | E00 to E03, E05 |
-| 21 | E00 keeps #30 for the soiling entry, but E04 does not use it. | E00, E04 |
-| 22 | Q1 to Q6 and Q8 have no status line. We count them as decided. | `decisions.md` |
-
-**Also seen elsewhere:** the demo turns the cleaner around on the glass, starts at the lower-left corner and scrubs droppings longer, against Q10, Q11 and E04. The glossary says to stay "far below" 3600 Pa (L4 allows up to it) and describes a scratch test with sand, not roof dust. The main README places decisions in `docs/`, but they are in `notebook/`.
+- A rubber that only just passes test 1 (0.621) leaves no friction for braking inside our safety factor (Q16).
+- The sideways move and the upper edge need a mechanism (E06).
+- Droppings may need 5 minutes or more to soak, but cleaning the block takes only about 3 minutes, so the robot may have to wait (E04, E05).
+- In Phase 1, a person may not reach the upper corner where cleaning starts. Its height is NULL (row 48). The demo therefore places the robot low and lets it climb one lane over dust.
 
 ## 10. Sources we have only partly read
 
@@ -161,7 +153,7 @@ Less urgent: #17, #20, #22, #23, the rain and droppings study, dew, uric acid an
 
 | Order | Step | What it needs |
 |---|---|---|
-| 1 | Settle section 9, nos. 1 to 7 first | two people, one new to the entries |
+| 1 | Confirm or change the proposed decisions Q12 to Q17 | two people, one new to the entries |
 | 2 | Ask the maker about glass type, strength and coating | one letter |
 | 3 | Roof visit; also collect dust and droppings | permission, two people, tools in the measurement plan |
 | 4 | Read priorities 1 to 4 of section 10 | access to two journals and IEEE |
