@@ -380,7 +380,7 @@ A longer overhang at the **downhill** end makes $u_{top}$ larger, not smaller. A
 | Second robot position: a person or the UAV lifts the robot and sets it down turned around | 100.0% possible | **yes, but** not in one autonomous run | work for a person, or one more UAV flight |
 <!-- reach end -->
 
-So **three options that we keep satisfy "full coverage": the top pass in both headings, the side brushes, and a short top-edge brush that also reaches both corners.** The full-length second brush would do it too, but we reject it (Q13). All of them reach 100% only in this calculation, with perfect steering and without frame lips. Entry 06 chooses.
+So **three options that we keep satisfy "full coverage": the top pass in both headings, the side brushes, and a short top-edge brush that also reaches both corners.** The full-length second brush would do it too, but we reject it (Q13). All of them reach 100% only in this calculation, with perfect steering and without frame lips. Entry 06 proposes which to use (Q21).
 
 The top pass and the turntable belong together: a robot that is lifted and turned without skidding can also do the top pass. Side brushes belong with crossed drive sets, because both need the sideways move.
 

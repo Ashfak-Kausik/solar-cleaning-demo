@@ -361,7 +361,7 @@ One point needs care: scratches of 1 to 2 micrometres cannot be seen by eye. So 
 - Glass type, glass strength and coating (site file row 15). We ask the maker.
 - $N_b$, $F_b$ and $\mu_b$ of real brushes, and $q_{lim}$ and $K/H_v$ for our dust and coating.
 - How well the plastic layer couples the two panes, and the stress at large deflections. This needs a simulation or a load test.
-- Which mechanism changes lanes without skidding. Entry 05 compares them, and entry 06 chooses.
+- Which mechanism changes lanes without skidding. Entry 05 compares them, and entry 06 proposes crossed tracks (Q21).
 - Whether Q10 really keeps grit away from the tracks (L8), which test 2 shows, and which way we take to reach the strip at the upper edge (entries 05 and 06).
 - How long the brush may turn on a bird dropping (L7) after it has soaked (entry 04, test 4).
 - Pressure peaks under road wheels, at frame lips and at gaps, and the impact when the UAV sets the robot down.

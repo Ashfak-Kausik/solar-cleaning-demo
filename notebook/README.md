@@ -14,12 +14,12 @@ Measured facts about our site and panels are kept in `data/raw/mist_site_panel.c
 | 03 | Contact mechanics and abrasion | [entry_03_contact_mechanics_and_abrasion.md](entry_03_contact_mechanics_and_abrasion.md) | checked |
 | 04 | Soiling and removal | [entry_04_soiling_and_removal.md](entry_04_soiling_and_removal.md) | checked |
 | 05 | Coverage and kinematics | [entry_05_coverage_and_kinematics.md](entry_05_coverage_and_kinematics.md) | checked |
+| 06 | Candidate concepts | [entry_06_candidate_concepts.md](entry_06_candidate_concepts.md) | checked |
 
 Planned entries, not started yet:
 
 | No. | Title |
 |---|---|
-| 06 | Candidate concepts |
 | 07 | Gap and step crossing |
 | 08 | Traction and drive sizing (tracks and downforce for 0 to 30 deg; the controller reads the tilt with an IMU, Q19 and Q20) |
 | 09 | Energy and water budget |

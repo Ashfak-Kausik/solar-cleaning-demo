@@ -128,6 +128,7 @@ That is 3 depths x 2 surfaces x 2 directions = 12 settings per brush, with 5 rea
 **Pass (proposed), fixed before the test**
 
 - Q9 is confirmed if the pull changes sign with the turning direction in every setting, and always acts against the sweep of the bristles.
+- **Extra brushes of Q21 (proposed):** repeat the grit check with a short piece of the top-edge brush (concept B), which sweeps towards the tracks, and of a side brush (concept A), which sweeps along the row. Lay the paper strips where the tracks would stand. Same pass rule.
 - L8 is confirmed if no dust from the brush lies on the uphill paper strip in any run with the right turning direction. Then Q10 has done its job on grit. If dust is found, we add a guard or change the brush speed, and test again.
 - The brush counts as a help for grip only if the lowest $\mu_b$, dry and wet, is above **0.414**. If it is lower, Q9 can still stand because it moves dirt downhill, but we say that it does not help grip.
 - A brush setting is allowed only if $N_b$ stays below the limit L3 of entry 03 for the mass of our robot.
@@ -215,6 +216,7 @@ For each rubber, with 3 repeats, that is 2 pressures x 2 surfaces x 3 = 12 rolle
 2. Clean, mark and inspect all areas at 0 passes, exactly as in the brush test.
 3. Spread the weighed dust. Renew it every 100 rolled passes, and before every new drag mark.
 4. **Rolled:** push a short loaded track loop along the rail without slipping. If we do not have a loop yet, set the loaded piece down and lift it straight up again, because that is what a rolling track does to the glass (entry 03, Step 4). Record which of the two we used. Inspect at 100, 500, 1000, 2300 and 4600 passes. Each cleaning rolls twice over the same strip, once down and once back up, so 4600 passes stand for 25 years here too.
+   **Touch-down (Q21, proposed):** also set the loaded piece straight down and lift it 100 times on one mark, as the crossed tracks would do. Film it from the side: any sideways slip counts as a drag.
 5. **Dragged:** set the loaded piece down and pull it sideways over the chosen distance with the spring scale. Record the force. Lift it, bring it back through the air, and repeat on the same mark. Inspect after 1, 10 and 100 drags.
 6. Inspect like the brush areas: rinse, clean with a wet soft cloth without pressing, let it dry, then lamp from the side and microscope or macro photos at the same spots.
 7. Look at the rubber too: grit that is pressed into it.

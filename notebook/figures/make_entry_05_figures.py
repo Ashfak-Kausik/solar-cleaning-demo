@@ -35,8 +35,9 @@ def lanes(size, brush=BRUSH, overlap=OVERLAP):
 
 
 class Block:
-    def __init__(self, module_w, module_l, gap_x, gap_y=SLOPE_GAP, face=FACE, width=WIDTHS["12.7"]):
-        self.width = width
+    def __init__(self, module_w, module_l, gap_x, gap_y=SLOPE_GAP, face=FACE, width=WIDTHS["12.7"],
+                 brush=BRUSH, track=TRACK, gauge=GAUGE):
+        self.width, self.brush, self.track, self.gauge = width, brush, track, gauge  # entry 06 uses other robot sizes
         self.B, self.S = 2 * module_w + gap_x, 2 * module_l + gap_y
         self.x, self.y = (np.arange(int(self.B // CELL) + 1) + 0.5) * CELL, (np.arange(int(self.S // CELL) + 1) + 0.5) * CELL
         def visible(axis, size, gap):  # glass between the frame faces of the two modules
@@ -55,7 +56,8 @@ class Block:
 
     def pose(self, x, y, along="y", brush=True, second=False, side=False):
         """x, y is the middle of the tracks. The brush sits at the lower end (y) or the left end (x)."""
-        reach, WIDTH = TRACK / 2 + OFFSET, self.width
+        reach, WIDTH = self.track / 2 + OFFSET, self.width
+        BRUSH, TRACK, GAUGE = self.brush, self.track, self.gauge
         for s in (-1, 1):
             t = (x + s * GAUGE / 2 - WIDTH / 2, x + s * GAUGE / 2 + WIDTH / 2, y - TRACK / 2, y + TRACK / 2)
             if along == "x":
@@ -90,8 +92,8 @@ def slope_lanes(block, order="top", second=False, side=False, mirror=False):
 
     The brush reaches the lower edge, the tracks stop below the upper edge. The brush is
     lifted on every move that does not clean (Q12)."""
-    low, high = TRACK / 2 + OFFSET, block.S - MARGIN - TRACK / 2
-    path, xs = 0, lanes(block.B)[::-1] if mirror else lanes(block.B)
+    low, high = block.track / 2 + OFFSET, block.S - MARGIN - block.track / 2
+    path, xs = 0, lanes(block.B, block.brush)[::-1] if mirror else lanes(block.B, block.brush)
     y = low if order == "snake_bottom" else high
     if order == "top_placed_low":  # a person places the robot at the lower edge; it climbs with the brush lifted
         path += block.drive((xs[0], low), (xs[0], high), brush=False)

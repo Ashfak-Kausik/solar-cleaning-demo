@@ -1,0 +1,4 @@
+concept,lanes,mechanism_changes,turn_above_plate_deg,turn_on_glass_deg,path_mm,time_s,coverage_lanes,coverage,rolled_before_brushing,mass_low_kg,mass_high_kg
+A,5,5,0,0,39671.6,198.4,0.8859,1.0000,0.0194,8.585,29.445
+B,2,2,0,0,14345.6,71.7,0.8859,1.0000,0.0454,7.675,22.000
+C,5,13,1350,0,44609.2,223.0,0.8859,1.0000,0.0103,7.970,28.830

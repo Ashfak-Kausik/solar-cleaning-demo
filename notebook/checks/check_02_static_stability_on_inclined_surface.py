@@ -243,8 +243,8 @@ def main():
         list3(first, 2), list3(first, 5) + " N", list3(second, 5) + " N", list3(second, 1) + " deg",
         *(f"{q[1]}" for q in first), f"{first[0][6]} to {first[2][6]}")))
     q19 = everything.split("### Q19.")[1].split("### Q20.")[0]
-    r.claim("Q19 quotes 0.577 and 0.866 at 30 deg, and 1.21 at 39 deg", all(x in q19 for x in ("0.577", "0.866", "1.21"))
-            and abs(1.5 * math.tan(math.radians(39)) - 1.21) < 0.005)
+    r.claim("Q19 quotes 0.577 and 0.866 at 30 deg, 1.05 at 35 and 1.26 at 40 deg", all(x in q19 for x in ("0.577", "0.866", "1.05", "1.26"))
+            and abs(1.5 * math.tan(math.radians(35)) - 1.05) < 0.005 and abs(1.5 * math.tan(math.radians(40)) - 1.26) < 0.005)
     limits = table(plan_text, "limit")
     r.claim("test 1: slip angles and tilt limits are right, and the frame reaches them", len(limits) == 4 and all(
         abs(math.degrees(math.atan(float(m))) - float(slip)) < 0.051 and abs(math.degrees(math.atan(float(m) / 1.5)) - float(top)) < 0.051

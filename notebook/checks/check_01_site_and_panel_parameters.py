@@ -181,7 +181,9 @@ def main():
     r.claim("Q19 is decided, replaces the tilt part of Q7, and gives the range of the envelope",
             "Status: **decided**" in q19 and "replaces the tilt part of Q7" in q19 and "closed by Q19" in q7
             and f"**from {tilt_range} deg**" in q19)
-    r.claim("Q19 marks the tilts without a checked source", q19.count("*stated by our team, source to add*") == 2)
+    r.claim("Q19 rests on checked sources: 20.8 to 30 deg all year, 10 and 40 deg by season (abstract only), 24 deg not for Dhaka",
+            "source to add" not in q19 and "**between 20.8 and 30 deg** [T2, T3, #29]" in q19 and "[T1, abstract only]" in q19
+            and "belongs to the Sarishabari study [T4], not to Dhaka" in q19 and "35 deg as a possible later stretch goal, not decided" in q19)
 
     # Measurement plan
     items = cells(between(entry, "plan"))

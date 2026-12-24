@@ -246,6 +246,8 @@ Status: **proposed**. Entry 06 chooses how we reach the upper edge.
 - A top-edge brush also sweeps downhill, so it throws grit towards the tracks while it works. It must be tested for L8.
 - A brush of 430 mm that only follows the lanes reaches 99.2%, because it misses both upper corners. Full coverage needs it to reach 85 mm further out at each side, for example by moving sideways along the top edge. Entry 06 must show how.
 
+**Note added 2026-12-24.** Q21 (proposed) extends this decision for concept B: its top-edge brush is as long as the main brush, but still runs only on the last strip.
+
 **What will settle it.** Entry 06, together with the sideways move, and the grit check in test 2.
 
 **Affects.** Entries 05 and 06, test 2.
@@ -366,9 +368,9 @@ Status: **decided** (2026-12-24).
 
 **Decision.** We design, test and evaluate the robot for panel tilts **from 0 to 30 deg**. **This replaces the tilt part of Q7.** The other ranges in Q7 (module size, gaps, lip and height mismatch) stay open.
 
-**Alternatives rejected.** Only the tilt of MIST: the robot must be adaptable (Q3). Up to 25 deg: it avoids downforce with a good rubber, but leaves out rooftops at 30 deg. Up to about 39 deg: such tilts are a winter setting of adjustable mounts, and friction alone would need 1.21. We note it as a **possible extension**, out of scope for now.
+**Alternatives rejected.** Only the tilt of MIST: the robot must be adaptable (Q3). Up to 25 deg: it avoids downforce with a good rubber, but leaves out rooftops at 30 deg. Up to about 40 deg: such tilts are a winter setting of adjustable mounts, and friction alone would need 1.26. This is out of scope.
 
-**Why.** Fixed rooftop panels in Bangladesh usually stand near the best year-round tilt, about 24 deg (*stated by our team, source to add*). MIST has 22.5 deg (stated by the site technician, to be measured). Seasonal best tilts apply only to mounts that can be adjusted: about 9 deg in summer and about 39 deg in winter (*stated by our team, source to add*). This is what we could check:
+**Why.** We expect fixed rooftop panels to stand near the best year-round tilt (our assumption). For Dhaka, the checked sources put it **between 20.8 and 30 deg** [T2, T3, #29]. MIST has 22.5 deg (stated by the site technician, to be measured). Seasonal best tilts apply only to mounts that can be adjusted: **about 10 deg in summer and about 40 deg in winter** [T1, abstract only]. Our sources:
 
 | Source | Place | Best tilt | What we read |
 |---|---|---|---|
@@ -378,9 +380,9 @@ Status: **decided** (2026-12-24).
 | [T4] | Sarishabari solar plant, north of Dhaka | 24 deg, recommended as a fixed tilt | abstract and tilt sections |
 | #29 in our catalogue | Dhaka (MIST thesis) | 30 deg | abstract |
 
-So the checked year-round values for Dhaka run **from about 21 to 30 deg**. Our 24 deg lies between them, but no source that we read gives it for Dhaka. All of them fit into 0 to 30 deg. **Two of them sit exactly at the upper end,** so the range has no spare room there. The checked seasonal values, 10 and 40 deg, are close to ours.
+The value of 24 deg belongs to the Sarishabari study [T4], not to Dhaka. All year-round values fit into 0 to 30 deg. **Two Dhaka sources, [T3] and #29, put the best tilt at 30 deg, the top of our range,** so there is no spare room there. We list **35 deg as a possible later stretch goal, not decided**. Friction alone would need 1.05 there, against 0.866 at 30 deg.
 
-We also tried PVGIS, the solar calculator of the European Commission, on 2026-12-24. It was out of service until 4 January, so this check is still to do.
+We also tried PVGIS, the solar calculator of the European Commission, on 2026-12-24. It was out of service until 4 January, so we check again after that date.
 
 **Consequences.**
 
@@ -389,7 +391,9 @@ We also tried PVGIS, the solar calculator of the European Commission, on 2026-12
 - Test 1 gets holding runs at 30 deg.
 - The numbers of entries 03 and 05 stay valid for MIST. They are one case, not the limit.
 
-**What would reopen it.** A target roof above 30 deg, or adjustable mounts.
+**What would reopen it.** A target roof above 30 deg, adjustable mounts, or a PVGIS result above 30 deg.
+
+**Note added 2026-12-24 (basis).** The first version of this decision gave 24 deg for the whole year, and 9 and 39 deg for the seasons, as values stated by our team without a source. The checked sources above replace them. It also named 39 deg as a possible extension; 35 deg as a stretch goal, not decided, replaces that. The decided range of 0 to 30 deg does not change.
 
 **Affects.** Entries 01, 02, 08, 09 and 10, test 1, simulation.
 
@@ -422,6 +426,39 @@ Status: **proposed**.
 - If the module fails at 30 deg, the robot still holds, but with a safety factor of only 1.13 to 1.32. It must then stop gently, lift the brush and report.
 - The module adds mass, energy use and noise, and presses the tracks harder onto the glass. Air flow may also move dust.
 
+**Note added 2026-12-24.** Entry 06 proposes fans (Q21). Suction stays a fallback, because a wall robot in one study fell off when it crossed an open gap of 3 mm.
+
 **What will settle it.** Test 1 for the friction. Entry 06 for fan or suction, entry 08 for its size, entry 09 for its energy use, and entry 10 for the switching tilt with the error of the IMU.
 
 **Affects.** Entries 02, 06, 08, 09 and 10, firmware.
+
+### Q21. Which robot concepts do we carry on?
+
+Status: **proposed**.
+
+**Decision.** We carry two concepts through entries 07 to 10 (entry 06):
+
+- **B first:** a module-width robot. Brush of about 1185 mm, one lane per module column, a second set of tracks at right angles that is lowered for sideways moves, and a liftable top-edge brush for the last strip.
+- **A second:** a narrow robot. Brush of about 600 mm, the same kind of crossed tracks, and two side brushes for the last strip. It must stay below about 15 kg.
+
+Downforce comes from **fans**, not suction. **This extends Q13 for B:** its top-edge brush is as long as the main brush. It stays allowed because it is lifted and runs only on the last strip, not on every lane.
+
+**Alternatives rejected.** C, a narrow robot with a lifting turntable: at our example gauge the plate does not fit between the tracks at 3600 Pa, it needs 13 changes of mechanism against 2 for B, and its middle lane puts the plate on the row gap. Mecanum wheels (#18): too little contact area for limit L4. Suction for downforce: a wall robot fell off at an open gap of 3 mm, and ours is 50.8 mm. Only one concept: nothing is tested yet, and A and B fail for different reasons.
+
+**Why.** All three reach 100% of the glass in the simulation without turning on it. B needs 72 s of driving, A 198 s and C 223 s. B is the only one whose sideways mechanism fits at every mass in its range. A fits every module size without changes, and allows 2.4 deg of heading difference between lanes, where B allows only 0.7 deg.
+
+**Consequences.**
+
+- Entries 07 to 10 treat brush length and track gauge as parameters, so that they serve both concepts.
+- B must have a brush and frame that we can exchange, because wider modules or a wider row gap need a longer brush.
+- The masses are estimates. Nothing here fixes a design.
+
+**What could overturn it.**
+
+- Test 2: grit from the top-edge brush (B) or the side brushes (A) reaches the tracks.
+- Test 3, part D: the crossed tracks slide or mark the glass when they touch down.
+- Test 1: friction below 0.65, which raises downforce and energy.
+- The roof visit: a row gap wider than 52 mm.
+- The first prototype: B cannot keep its heading within 0.7 deg between lanes, or A weighs more than about 15 kg.
+
+**Affects.** Entries 07 to 10, Q13, Q20, tests 2 and 3, CAD.
