@@ -187,6 +187,26 @@ def main():
     r.claim("friction 0.76 instead of 0.65 takes away 73% of the fan power", same(100 * (1 - (push(0.76, 30) / down) ** 1.5), "73"))
     r.claim("suction needs 1.7 kPa for the heaviest A, over 0.05 m2", same(mass["A"][1] * G_ACC * down / 0.05 / 1000, "1.7"))
 
+    # Step 4, sources of downforce
+    bench = {15: ((830, 79.92), (1150, 130.98), (1430, 173.16), (1690, 224.22), (1920, 264.18), (1250, 126.54), (1630, 202.02), (1950, 266.4), (2370, 350.76), (2620, 415.14)),
+             16: ((950, 95.46), (1420, 155.4), (1750, 213.12), (2060, 277.5), (2390, 326.34), (1410, 142.08), (1920, 244.2), (2380, 324.12), (2790, 424.02), (3020, 499.5)),
+             17: ((1050, 104.34), (1580, 177.6), (1970, 237.54), (2300, 319.68), (2600, 377.4), (1530, 168.72), (2180, 284.16), (2550, 370.74), (3360, 570.54))}
+    share = [(g * G_ACC / 1000) ** 1.5 / math.sqrt(2 * 1.225 * math.pi * (d * 0.0254) ** 2 / 4) / w for d, rows_ in bench.items() for g, w in rows_]
+    r.claim("the maker's table [C14] gives 0.53 to 0.64 of the ideal power", same(min(share), "0.53") and same(max(share), "0.64"), f"{min(share):.3f} to {max(share):.3f}")
+
+    def rotors(m, c, k):
+        forces = [m * G_ACC * push(mu, 30) for mu in MU]
+        small = {(x[0], x[1]): x[3] for x in table(entry, "fans")}[(k, f"{m:.1f}")]
+        return c[0] == small and all(same(2 * (f / 2) ** 1.5 / math.sqrt(2 * 1.225 * math.pi * d * d / 4) / 0.53, s)
+                                     for d, cell in zip((0.2, 0.3, 0.4), c[1:], strict=True) for f, s in zip(forces, values(cell), strict=True))
+
+    r.claim("propeller table, for A and B", all(row[0] == k and same(m, row[1]) and rotors(m, row[2:], k) for (k, m), row in zip(pairs[:4], table(entry, "rotors"), strict=True)))
+    held = mass["B"][1] * G_ACC * down / 0.05
+    r.claim("two of four chambers lost: 1.2 kPa becomes 2.5 kPa, and an open one lets in 388 L/s", math.ceil(50.8 / 62.5) + 1 == 2 and same(held / 1000, "1.2")
+            and same(2 * held, "2485") and same(0.6 * 0.0508 * 0.2 * math.sqrt(2 * 2 * held / 1.225) * 1000, "388") and same(388 / 180, "2"))
+    r.claim("one block with B costs 5 to 73 Wh, and dry hexagon tread leaves 1 to 4 N", same(min(float(values(x[4])[2]) for x in table(entry, "fans") if x[0] == "B"), "5")
+            and "| 73, 44, 20 |" in entry and same(mass["B"][0] * G_ACC * push(0.85, 30), "1") and same(mass["B"][1] * G_ACC * push(0.85, 30), "4"))
+
     # Step 5
     ends = [(1700, 1000, 0), (1700, 1000, 60), (2400, 1310, 0), (2400, 1310, 60)]
     ok = True

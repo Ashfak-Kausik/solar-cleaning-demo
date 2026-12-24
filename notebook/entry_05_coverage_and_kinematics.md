@@ -14,7 +14,7 @@ The short answer: two tracks and one brush cannot do it. With our example sizes,
 
 ## Modelling assumptions made in this entry
 
-1. **The block is one flat rectangle.** The robot crosses both gaps without trouble. Entry 07 will check that.
+1. **The block is one flat rectangle.** The robot crosses both gaps without trouble. Entry 07 checks this: B can cross them with wider tracks, and A only with limits.
 2. **A spot counts as brushed when the brush has touched it once.** Whether one pass is enough is a question for tests 3 and 4.
 3. **The robot follows its path exactly.** Real position errors need more overlap.
 4. **Lane changes are pure sideways moves.** Step 3 asks which mechanisms can do that.
@@ -315,7 +315,7 @@ From 6.2 to 20 kg the track area grows 3.2 times, but the touched glass only 1.5
 | 20 | 686 x 50 | 686 | 2643 | 269 | 33 | 814 | 82.2% |
 <!-- length end -->
 
-**The trade-off:** a longer track lowers the pressure and spreads it more evenly, so it needs less area for a heavy robot. But it slides further in every turn, and it leaves a wider strip at the upper edge. Wear per turn on the glass is about the same both ways, because the load is the same. As we never turn on the glass (Q14), the upper strip is the stronger argument: **short and wide tracks fit our block better.** They must still be long enough to cross the gaps, which entry 07 will check.
+**The trade-off:** a longer track lowers the pressure and spreads it more evenly, so it needs less area for a heavy robot. But it slides further in every turn, and it leaves a wider strip at the upper edge. Wear per turn on the glass is about the same both ways, because the load is the same. As we never turn on the glass (Q14), the upper strip is the stronger argument: **short and wide tracks fit our block better.** They must still be long enough to cross the gaps: at least 293 mm (entry 07).
 
 One lane change by turning needs two turns of 90 deg. So **turning at the end of every lane would wear the coating there like dozens of cleanings, each time we clean.** An S-shaped lane change is gentler but does not remove the problem. To move over by one lane (430 mm) on a drive of 4 m, the robot turns by 25 deg in total, and the mean sliding of the track is still 43 mm. A paper on flat omnidirectional crawlers names the same problem: friction in turns can damage the floor [R6].
 

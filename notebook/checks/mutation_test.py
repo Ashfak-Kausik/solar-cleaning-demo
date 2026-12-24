@@ -7,7 +7,8 @@ Your own files are never changed.
 
 Where the errors come from: those for entries 01, 02, 04 and 05 repeat errors that we first
 planted by hand. For entry 03 we did not record which errors we had planted, and for entry 00
-we had planted none, so these two are new. The one for entry 06 was written with the entry.
+we had planted none, so these two are new. Those for entries 06 and 07 were written with
+the entry.
 
 Usage, from anywhere: python notebook/checks/mutation_test.py
 """
@@ -36,6 +37,8 @@ MUTATIONS = [
      "| 97.3% | **no**: a corner", "| 97.3% | **yes**: a corner", "full coverage"),
     ("06", "a turntable plate that is too wide is said to fit", "notebook/entry_06_candidate_concepts.md",
      "round plate, 347 across | **no** |", "round plate, 347 across | yes |", "fit table"),
+    ("07", "the peak pressure under the main tracks at a gap is changed from 6320 to 3620 Pa", "notebook/entry_07_gap_and_step_crossing.md",
+     "| 22.5 | 6320 |", "| 22.5 | 3620 |", "pressure table"),
 ]
 
 

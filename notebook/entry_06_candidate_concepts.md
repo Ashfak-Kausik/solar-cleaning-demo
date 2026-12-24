@@ -2,7 +2,7 @@
 
 *We put the results of entries 01 to 05 together into three whole robots, test each one in the same simulation, and propose which two we carry on.*
 
-Status: checked. Date: 2026-12-24. Check script: `checks/check_06_candidate_concepts.py`. Simulation and figures: `figures/make_entry_06_figures.py`, which imports the simulation of entry 05. Results: `data/processed/entry_06_concepts.csv` and `entry_06_adaptability.csv`.
+Status: checked. Date: 2026-12-24, Step 4 extended on 2026-12-25. Check script: `checks/check_06_candidate_concepts.py`. Simulation and figures: `figures/make_entry_06_figures.py`, which imports the simulation of entry 05. Results: `data/processed/entry_06_concepts.csv` and `entry_06_adaptability.csv`.
 
 ---
 
@@ -10,7 +10,7 @@ Status: checked. Date: 2026-12-24. Check script: `checks/check_06_candidate_conc
 
 Entry 05 left two choices open: how the robot moves sideways, and how it reaches the upper edge. They depend on each other, and on the size of the robot. So we compare whole robots, not parts: **which concepts can meet full coverage, no scratches and no falling on the 2 x 2 block, for tilts from 0 to 30 deg, using only what we have established so far?**
 
-The short answer: all three concepts reach 100% in the simulation without turning on the glass. They differ in what must fit under the robot. **We propose to carry on with B (module width) first and A (narrow, below about 15 kg) second** (Q21, proposed). C falls behind, mainly because its turntable plate does not fit between its tracks. Nothing here is tested.
+The short answer: all three concepts reach 100% in the simulation without turning on the glass. They differ in what must fit under the robot. **We propose to carry on with B (module width) first and A (narrow, below about 15 kg) second** (Q21, proposed). Entry 07 later found that A must be lighter still, or wider, to cross the row gap. C falls behind, mainly because its turntable plate does not fit between its tracks. Nothing here is tested.
 
 ## Modelling assumptions made in this entry
 
@@ -242,7 +242,76 @@ The exponent holds for a fan at rest with a constant efficiency, so these are or
 | Where fans sit | on both sides of the handle, above the middle of the tracks; little room beside it | same, with wide room between the tracks | one before and one behind the handle, above the plate |
 | Where suction would sit | between the tracks, where the crossed set must go | beside the crossed set | no room, the plate is there |
 
-**We propose fans for all concepts,** and keep suction as a fallback for robots that stay on one module. MIST at 22.5 deg needs no downforce to hold at these three friction values, and at most 20.8 N with room for braking.
+**In this first comparison we worked with fans for all concepts.** The next section widens it. MIST at 22.5 deg needs no downforce to hold at these three friction values, and at most 20.8 N with room for braking.
+
+### Three sources of downforce, side by side
+
+*Added 2026-12-25.* The fan power above, about 0.3 to 4.9 kW, is too much for a battery robot over a long run. One block with B costs 5 to 73 Wh, but one hour of cleaning would cost 0.25 to 4.9 kWh. So we compare three sources. **We do not choose here.**
+
+**Larger open propellers.** Momentum theory says that a large, slow rotor needs less power for the same thrust [C7, C13]:
+
+$$P_o = \frac{N_o}{\eta_o} \frac{(F_d / N_o)^{3/2}}{\sqrt{2 \rho_a A_o}}$$
+
+| Symbol | Meaning | Unit | Value or source |
+|---|---|---|---|
+| $P_o$ | electric power of all open propellers | W | calculated |
+| $N_o$ | number of propellers | none | 2, on both sides of the handle, our choice |
+| $\eta_o$ | ideal power divided by real electric power | none | 0.53, the lowest value that we work out from a motor maker's table for propellers of 0.38 to 0.43 m [C14]; the others reach up to 0.64. We assume the same for smaller ones |
+| $F_d$ | downforce, steady, at 30 deg | N | Step 3 |
+| $\rho_a$ | density of air | kg/m³ | 1.225, standard air at sea level. Hot air is thinner and needs more power |
+| $A_o$ | disc area of one propeller, $\pi d_o^2 / 4$ | m² | $d_o$ = 0.2, 0.3 and 0.4 m |
+
+Power in W at 30 deg, for friction 0.65, 0.70 and 0.76:
+
+<!-- rotors start -->
+| Concept | Mass (kg) | Small ducted fans, 70 mm (as above) | Two propellers, 0.2 m | Two propellers, 0.3 m | Two propellers, 0.4 m |
+|---|---|---|---|---|---|
+| A | 8.6 | 1098, 662, 299 | 574, 346, 156 | 383, 231, 104 | 287, 173, 78 |
+| A | 29.4 | 4934, 2975, 1342 | 3645, 2198, 991 | 2430, 1465, 661 | 1823, 1099, 496 |
+| B | 7.7 | 929, 560, 253 | 485, 292, 132 | 323, 195, 88 | 243, 146, 66 |
+| B | 22.0 | 3679, 2218, 1001 | 2354, 1419, 640 | 1570, 946, 427 | 1177, 710, 320 |
+<!-- rotors end -->
+
+![Power for downforce](figures/entry_06_downforce_sources.png)
+
+Two propellers of 0.4 m need about a quarter to two fifths of the power of the small fans. That is still 66 to 1823 W. The larger the rotor, the harder it is to place: two of 0.4 m are wider than A.
+
+**Suction with several separate chambers.** If one chamber opens over a gap, the others must carry the load. A chamber row of length $l_k$ each along the drive can have
+
+$$k_o = \left\lceil \frac{g_c}{l_k} \right\rceil + 1$$
+
+| Symbol | Meaning | Unit | Value or source |
+|---|---|---|---|
+| $k_o$ | largest number of chambers in a row that touch the gap at once | none | 2 for four chambers of 62.5 mm |
+| $g_c$ | width of the gap | mm | 50.8 |
+| $l_k$ | length of one chamber along the drive | mm | 62.5, an example: 250 mm [C9] divided by 4 |
+
+So two of four chambers are lost at the row gap, and the other two need twice the pressure: 2.5 instead of 1.2 kPa for the heavy B at friction 0.65, over the 0.05 m² of [C9]. The open ones must be shut off by valves. If one stayed connected, air would rush in from below with
+
+$$Q_o = C_o g_c l_o \sqrt{\frac{2 p_s}{\rho_a}}$$
+
+| Symbol | Meaning | Unit | Value or source |
+|---|---|---|---|
+| $Q_o$ | air flow through the open gap | L/s | 388 |
+| $C_o$ | discharge coefficient, the share of the ideal flow that gets through a sharp opening | none | 0.6, assumed |
+| $g_c$, $l_o$ | width of the gap, and width of the chamber across the drive | mm | 50.8, and 200 [C9] |
+| $p_s$ | suction pressure | Pa | 2485 |
+| $\rho_a$ | density of air | kg/m³ | 1.225 |
+
+That is twice what the three suction motors of a large wall robot move at most (180 L/s) [C15]. So sealing and valves decide, not motor size. Two robots show what is possible:
+
+- A wall robot of 80 cm and about 50 kg has **seven chambers**. Its makers say that it balances the loss of single ones [C15]. But their paper on cracked surfaces is about warning in time before the robot drops off, so deep cracks can still defeat it [C16]. Its power comes through a cable.
+- A glass-cleaning robot of 30 kg has **16 suction pads on moving feet**. It lifts the pads over frames up to 35 mm high and 80 mm wide, more than our gap [C17]. But it steps instead of rolling, at 3 m/min at most, and its vacuum comes from an air supply.
+
+<!-- sources start -->
+| Source | Mass | Power at 30 deg | At a gap of 50.8 mm | What decides |
+|---|---|---|---|---|
+| Small ducted fans | 240 g each, 2 to 4 needed [C3] | 253 to 4934 W | **no change**, the thrust does not depend on the ground | test 1 (friction), entry 09 (battery) |
+| Larger open propellers, 0.2 to 0.4 m | 171 g for one motor that gives up to 33 N [C14]; propeller, controller and guard not included | 66 to 3645 W | **no change** by this theory; the effect of glass and gap close to the rotor is not known | thrust and power near the glass on a rig, room beside the handle (entry 08), battery (entry 09), safety of open blades near people and the UAV |
+| Suction, several chambers | about 45 g for one motor and fan of 150 W [C11]; chambers, seals and valves not known | NULL for a gap like ours. A robot with one chamber set: 150 W [C11] | **loses part of its force**: two of four chambers in our example. A rolling robot with a pressure controller fell at 3 mm [C12] | a chamber on the rig of test 5: does it hold, and what does the seal do to dusty glass (L1, test 3)? |
+<!-- sources end -->
+
+**What helps all three is needing less downforce:** better rubber, a lighter robot, or dry glass (Q22, proposed). On dry, clean glass the hexagon tread needs only 0.016 of the weight at 30 deg, so 1 to 4 N for B. **Steps may take this away again:** climbing a 15 mm step up the slope needs far more than flat glass (entry 07, Step 3).
 
 ## Step 5: Other panels (Q3)
 
@@ -308,20 +377,22 @@ An error in heading is the hardest part for A and B. #25 reports a position erro
 
 - **B first:** it is the only concept whose sideways mechanism fits at every mass in its range. It also has the shortest run, the fewest changes of mechanism, the lowest fan energy and the least double brushing, which saves the coating.
 - **A second:** it adapts to every module size, it is easier to carry, and it allows more than three times the heading error of B. It must stay below about 15 kg.
-- **Both use crossed tracks and fans,** so entries 07 to 10 can work on the same parts and treat brush length and gauge as parameters.
+- **Both use crossed tracks and, in our numbers, fans,** so entries 07 to 10 can work on the same parts and treat brush length and gauge as parameters.
 - **C is not on the shortlist.** Its plate does not fit, it needs 13 changes, and its brush sweeps along the row at the upper and lower edges. We keep the turntable in mind as the only way to correct the heading.
 
 **What could overturn this:**
 
 | Result | What we would do |
 |---|---|
-| B cannot drive straighter than 0.7 deg between lanes (first prototype) | longer brush, or A first |
+| B cannot drive straighter than 0.7 deg between lanes (entry 10 for the sensing, then the first prototype) | longer brush, or A first |
 | Grit from the top-edge brush reaches the tracks (test 2) | side brushes, as in A. B then fits only modules near our width |
 | Side brushes throw grit under the tracks or mark the glass (tests 2 and 3) | A changes to a short top-edge brush that also reaches the corners |
 | Crossed tracks slide or mark the glass when they touch down (test 3, part D) | reopen the sideways move, including the turntable with a wider gauge |
 | Friction stays below 0.65 on the worst surface (test 1) | more downforce and energy: the lightest robot wins, or we limit the tilt |
 | The row gap is wider than 52 mm (roof visit) | B needs a longer brush |
 | The real mass of A is above about 15 kg | drop A, or widen its gauge |
+| Downforce at 30 deg takes more power than a battery can give for a full run (Step 4, entry 09) | clean dry above the wet limit (Q22), choose another source of downforce, or limit the tilt |
+| Short pressure peaks of up to 7200 Pa harm the glass or the frame (test 3 part D, test 5) | A cannot cross the row gap with its example gauge (entry 07): drop A or widen it |
 
 ## What this entry commits us to, and what is still open
 
@@ -329,16 +400,16 @@ An error in heading is the hardest part for A and B. #25 reports a position erro
 
 - Carrying two concepts through entries 07 to 10: B first, A second (Q21, proposed).
 - Treating the sideways mechanism, the upper edge and the mass as one problem. A mechanism counts only if it fits under the robot at 3600 Pa.
-- Fans as the first choice for downforce, and a brush length for B that can be changed.
+- Fans as the working assumption for downforce, not as a choice, and a brush length for B that can be changed.
 - Reusing one simulation for every concept, so that the numbers can be compared.
 
 **Still open:**
 
 - Real masses. Our ranges are estimates and leave out several parts.
 - The time $t_c$ for a change of mechanism, and whether the crossed set can touch down without sliding.
-- How the crossed tracks get over the 50.8 mm row gap and the frame lips (entry 07). In A, the middle lane changes right above that gap.
+- How the crossed tracks get over the 50.8 mm row gap and the frame lips. Entry 07 works this out: B can, and A only if short pressure peaks are allowed or its gauge grows.
 - Track length, gauge, centre of mass height, and the final brush length (entry 08).
-- Fan size, noise, battery mass, and whether the air flow moves dust (entries 08 and 09).
+- The source of downforce: small fans, larger propellers or suction with several chambers (Step 4). Then its size, noise and battery mass, and whether the air flow moves dust (entries 08 and 09).
 - How to keep and measure the heading (entry 10), and how a UAV sets it (Phase 2).
 - Dry or wet cleaning (tests 1, 3 and 4).
 
@@ -356,6 +427,11 @@ An error in heading is the hardest part for A and B. #25 reports a position erro
 - [C10] Theoretical and Simulation Study of Suction Force in Wall-Climbing Cleaning Robots with Negative Pressure Adsorption, Applied Sciences 15(1), 80, 2025. https://www.mdpi.com/2076-3417/15/1/80 (passages read)
 - [C11] Design of a Docking Wall-Climbing Robot, International Journal of Advanced Robotic Systems 10(2), 2013. https://doi.org/10.5772/53781 (passages read through a text copy of the page)
 - [C12] Design and Control of a Wall Cleaning Robot with Adhesion-Awareness, Symmetry 12(1), 122, 2020. https://doi.org/10.3390/sym12010122 (passages read)
+- [C13] Helicopter aerodynamics notes, momentum theory. https://kumar-sumeet.github.io/HeliAeroNotes/Lectures/1_MT/MT.html (read: the power formula for hover)
+- [C14] T-MOTOR, MN4014 motor. https://store.tmotor.com/goods.php?id=348 (maker's page, read: 171 g with cables, table of thrust and electric power with propellers of 15, 16 and 17 inches, up to 3360 g. One row for 17 inches is a misprint and we leave it out)
+- [C15] CROMSCI, technical data of the Robotics Research Lab. https://rrlab.cs.rptu.de/en/robots/more-robots/cromsci (page read: seven chambers, 80 cm, about 50 kg, 180 L/s for three motors, power from outside)
+- [C16] Risk Prediction of a Behavior-based Adhesion Control Network for Online Safety Analysis of Wall-climbing Robots, ICINCO 2012. https://www.scitepress.org/papers/2012/39747/39747.pdf (passages read: 31 runs over deep cracks. We could not tell how many were simulated)
+- [C17] A Climbing Robot for Cleaning Glass Surface with Motion Planning and Visual Sensing, book chapter. https://pdfs.semanticscholar.org/20a7/9cd5462d990e149ace76a7d375bbc0df8475.pdf (passages read)
 - #11 (7 kg, 600 x 400 x 150 mm, interchangeable tracks): https://www.pv-magazine.com/2025/11/03/french-startup-launches-cleaning-robots-for-solar-pv-shade-structures/ (press article, read)
 - #3 (30 kg payload): https://circle-bird-kl6j.squarespace.com/ifbot-uav (product page, read). #17, #18 and #25: `data/raw/catalogue.csv`, with sources in entry 00.
 - Forces, limits, water and coverage: entries 02 to 05. Panel and site values: `data/raw/mist_site_panel.csv`.

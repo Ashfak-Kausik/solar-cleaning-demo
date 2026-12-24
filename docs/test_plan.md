@@ -1,10 +1,10 @@
-# Test plan: slide, brush force, scratch and wear, and droppings removal
+# Test plan: slide, brush force, scratch and wear, droppings removal, and gap crossing
 
-These are our lab tests, for the team to print and follow. The reasons are in the notebook: [entry 02](../notebook/entry_02_static_stability_on_inclined_surface.md) for the slide test, [entry 03](../notebook/entry_03_contact_mechanics_and_abrasion.md) for the two brush tests, [entry 04](../notebook/entry_04_soiling_and_removal.md) for the dust and droppings tests, and [entry 05](../notebook/entry_05_coverage_and_kinematics.md) for the track piece in test 3, part D. What we measure on the roof is in [measurement_plan.md](measurement_plan.md).
+These are our lab tests, for the team to print and follow. The reasons are in the notebook: [entry 02](../notebook/entry_02_static_stability_on_inclined_surface.md) for the slide test, [entry 03](../notebook/entry_03_contact_mechanics_and_abrasion.md) for the two brush tests, [entry 04](../notebook/entry_04_soiling_and_removal.md) for the dust and droppings tests, and [entry 05](../notebook/entry_05_coverage_and_kinematics.md) for the track piece in test 3, part D, and [entry 07](../notebook/entry_07_gap_and_step_crossing.md) for the gap crossing. What we measure on the roof is in [measurement_plan.md](measurement_plan.md).
 
 Numbers marked "our choice" are test settings that we picked. We name no test standard as the basis of these tests, because we have not read one at its source.
 
-**Order:** the dust size estimate (test 4, part A) comes first, because tests 3 and 4 use that dust. Test 1 and test 2 can run side by side. Tests 3 and 4 come after test 2, because they use the brush forces found there. Test 3, part D, needs no brush. It comes after test 1, which picks the rubber. The glass samples for test 4 need up to 7 days outdoors, so we put them out early.
+**Order:** the dust size estimate (test 4, part A) comes first, because tests 3 and 4 use that dust. Test 1 and test 2 can run side by side. Tests 3 and 4 come after test 2, because they use the brush forces found there. Test 3, part D, needs no brush. It comes after test 1, which picks the rubber. The glass samples for test 4 need up to 7 days outdoors, so we put them out early. Test 5 comes after test 1, because it uses the best rubber, and after test 3, part D, because that test tells us which pressure the glass tolerates.
 
 ## Stay safe
 
@@ -67,6 +67,8 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 | 37.2 | 0.76 | 26.9 |
 | 40.9 | 0.866 | 30.0 |
 <!-- limit end -->
+
+**Two limits for each rubber (decision Q22, proposed).** We work out this tilt twice: the **wet limit** from the lowest wet reading, and the **dry limit** from the lowest of all dry **and dusty** readings. Between the two, the robot cleans dry and wets only droppings. If dusty glass grips less than wet glass, Q22 falls.
 
 Holding at 30 deg in this test does **not** mean that a rubber may work there without downforce. It only shows that the robot would not slide at once if the downforce failed.
 
@@ -312,9 +314,65 @@ This small part gives the dust numbers for our choice between dry and wet cleani
 |   |   |   |   |   |   |   |
 |   |   |   |   |   |   |   |
 
+## Test 5: gap and step crossing
+
+**Question:** does a loaded track cross a real 50.8 mm gap between two modules without dropping in, slipping or leaving marks, at 22.5 and 30 deg, flat and over steps? The reasons are in [entry 07](../notebook/entry_07_gap_and_step_crossing.md).
+
+**What we vary** (our choice)
+
+- Direction: **up and down the slope** (the main tracks over the slope gap), and **sideways** (the crossed tracks over the row gap).
+- Tilt: 22.5 and 30 deg.
+- Step at the far module: 0, 5, 10 and 15 mm higher.
+- Surface: dry and clean, dusty, and wet. We do all steps dry and clean first. We then repeat only the highest step that passed.
+
+That is 2 directions x 2 tilts x 4 steps = 16 settings dry, with 5 runs each, so 80 runs. The dusty and wet repeats add 2 directions x 2 tilts x 2 surfaces x 5 = 40 runs.
+
+**What we need:** **two** spare modules with their frames (how many we have is NULL, site file row 67), the tilting frame of test 1, widened so that it carries both, spacers of 50.8 mm, shims of 5, 10 and 15 mm, a loaded track piece on a guide with a winch, or the first prototype chassis, a safety rope, a spring scale or load cell, a camera on a tripod, a ruler with mm marks fixed beside the gap, feeler gauges, and washable ink.
+
+**The track piece:** contact length 400 mm for the main tracks. For the crossed tracks we use 244 mm (the lightest concept A) and, if the rig is wide enough, 657 mm (the heavy concept B). Road wheels are 60 mm apart, and one end is a 9 deg ramp. The load gives 3600 Pa at the highest point on flat glass. The load must sit 100 mm above the glass, as on our example robot, because its height moves the pressure.
+
+**Procedure**
+
+1. **Write down the pass rule below and sign the date before the first run.** Lock the frame, and hang the chassis on the safety rope. Nobody stands below it.
+2. Measure and write down the real gap, lip height, frame face width and height mismatch of the rig.
+3. Clean, mark and photograph the glass and the frames on both sides of the gap, as in test 3.
+4. Put paper with washable ink over both edges for one slow run at 0 mm step. The print shows which part of the track touches glass, and which part touches only the frame.
+5. Measure the friction of the track on the **frame** alone: rest the sample on a frame bar and raise it as in test 1. This value is NULL everywhere in our notebook.
+6. Drive or pull the track over the gap at 0.05 m/s, then at 0.2 m/s. Film from the side.
+7. **Slip:** compare the turn of the track (marks on the belt, or an encoder) with the distance on the ruler. For a pulled piece, record the force instead, and film any jump.
+8. **Dip:** read from the film how far the belt and the end wheel go below the glass surface, in mm.
+9. Stop once with the end of the track over the gap for 10 s, then move on. This is a fault case. Record if it slides.
+10. For the sideways direction, also lower the track piece straight onto the middle of the gap and lift it, 20 times. Concept A does this in its middle lane.
+11. After every setting, look at the glass, the frame edges and the rubber, with the lamp from the side and macro photos.
+12. Repeat the 5 mm step with a **round end wheel of 40 mm radius** in place of the ramp. Entry 07 expects it to slip going up the slope.
+
+At 30 deg the track may slide without downforce. We then add the missing push with weights that pull at right angles to the glass over a pulley, and record it.
+
+**Pass (proposed), fixed before the test**
+
+| Check | Pass | Fail |
+|---|---|---|
+| Dropping in | the track lands on the far module in all 5 runs | it drops in, or tips, once |
+| Slip | at most 2 mm per crossing (our choice), and never a slide | more, or any slide |
+| Dip | at most 2 mm (our choice) | more |
+| Marks | no new line on glass or frame by eye and in the photos, and no metal showing through the anodised layer | any |
+
+| Result | What it means |
+|---|---|
+| All steps pass with the ramp | Entry 07 holds, and entry 08 sizes the tracks with it. |
+| Flat gap passes, steps fail | We need a longer ramp, more friction or more downforce. The real mismatch on our roof decides how serious this is. |
+| Sideways 244 mm fails, 657 mm passes | Concept A drops out or needs a wider gauge, and B stays (Q21). |
+| Marks on the frame only | The track slipped on the edge. We make the ramp flatter and test again. |
+
+| Run | Direction | Tilt (deg) | Step (mm) | Surface | Track length (mm) and end | Speed (m/s) | Added push (N) | Slip (mm) | Dip (mm) | Slid or dropped? | Marks on glass or frame | Photo No. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |   |   |   |
+
 ## After the tests
 
 1. We save every single reading in `data/raw/`, not only the averages, with the date and the instrument. We do not write people's names.
-2. The summary goes into `data/raw/mist_site_panel.csv`: row 68 for the slide test and row 69 for the scratch test. The dust, droppings and track piece results get new rows.
-3. We update entries 02 to 05, and add a dated decision that confirms or replaces Q9 to Q17 where the results touch them.
+2. The summary goes into `data/raw/mist_site_panel.csv`: row 68 for the slide test and row 69 for the scratch test. The dust, droppings, track piece and gap crossing results get new rows.
+3. We update entries 02 to 07, and add a dated decision that confirms or replaces Q9 to Q18 and Q20 to Q22 where the results touch them.
 4. We run `python notebook/checks/run_all.py`.

@@ -18,6 +18,7 @@ G_ACC, N_SAFE, P_MAX, H_C = 9.81, 1.5, 3600, 100  # m/s2, Q8, limit L4 in Pa, mm
 MOTOR, ACTUATOR, ACTUATOR_LOAD = 0.205, 0.095, 50  # kg, kg, N: makers' pages, entry 06 [C1, C2]
 FAN, FAN_THRUST, FAN_POWER = 0.240, 2.52 * G_ACC, 25.0 * 64  # kg, N, W: seller's page [C3]
 FRICTIONS = (0.65, 0.70, 0.76)
+AIR, FIGURE_OF_MERIT = 1.225, 0.53  # kg/m3 (standard air at sea level), lowest value from [C14]
 # brush and gauge in mm; base = lightest and heaviest catalogue robot of the class, in kg; motors added to it
 CONCEPTS = {
     "A": dict(title="A: narrow, crossed drives,\nside brushes", brush=600, gauge=300, base=(7, 27), motors=4),
@@ -47,6 +48,12 @@ def fans_needed(force):
 def fan_power(force, n):
     """Electric power of n fans together. At a standstill, power grows with thrust to the power 1.5 (momentum theory)."""
     return n * FAN_POWER * (force / n / FAN_THRUST) ** 1.5
+
+
+def rotor_power(force, diameter, n=2):
+    """Electric power of n open propellers at a standstill. Momentum theory with the lowest efficiency in the maker's table [C14]."""
+    area = math.pi * diameter ** 2 / 4
+    return n * (force / n) ** 1.5 / math.sqrt(2 * AIR * area) / FIGURE_OF_MERIT
 
 
 def build(base, concept):
@@ -210,6 +217,24 @@ def comparison(runs, size):
     plt.close(fig)
 
 
+def downforce_sources():
+    fig, ax = plt.subplots(figsize=(9.5, 5.4))
+    force = np.linspace(8, 90, 83)
+    ax.axvspan(*(m * G_ACC * downforce_share(0.65, 30) for m in mass_range(CONCEPTS["B"])), color="#e9f7f3", lw=0)
+    ax.text(42, 4300, "concept B at friction 0.65", ha="center", fontsize=9, color=MUTED)
+    curves = [("small ducted fans, 70 mm", [fan_power(f, fans_needed(f)) for f in force], ORANGE)]
+    curves += [(f"two open propellers, {d} m", [rotor_power(f, d) for f in force], c) for d, c in ((0.2, "#6aabf1"), (0.3, BLUE), (0.4, "#0f4a96"))]
+    for name, power, color in curves:
+        ax.plot(force, power, color=color)
+        ax.text(91.5, power[-1], name, va="center", fontsize=9)
+    ax.annotate("one more fan", (74.5, 4500), (60, 5250), fontsize=9, color=MUTED, arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.9))
+    ax.set(xlabel="Downforce (N)", ylabel="Electric power (W)", xlim=(8, 118), ylim=(0, 5700), xticks=range(10, 91, 10))
+    ax.set_title("Power for downforce: larger rotors need less, but none is free")
+    fig.tight_layout()
+    fig.savefig(HERE / "entry_06_downforce_sources.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     site = read_csv("mist_site_panel.csv", 1)
     size = float(site[8]["Value"]), float(site[7]["Value"]), 50.8
@@ -230,6 +255,7 @@ def main():
                 out.writerow((length, width, gap, gap, key, n, f"{path / SPEED:.1f}", f"{b.coverage():.4f}"))
     coverage_maps(runs, size)
     comparison(runs, size)
+    downforce_sources()
 
 
 if __name__ == "__main__":

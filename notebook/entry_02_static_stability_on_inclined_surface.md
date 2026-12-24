@@ -248,6 +248,27 @@ $$a_{max} = g \left(\frac{\mu_s}{n} \left(\cos\theta + \frac{F_d}{G}\right) - \s
 - **Steep panels need larger tracks.** The last column keeps the highest pressure at 3600 Pa with the downforce of the first table (equation in Step 5). They are 16 to 27 percent larger than at 22.5 deg.
 - The masses do not include the downforce module or water. Both raise every force here.
 
+### How far does a dry surface take us?
+
+*Added 2026-12-25.* Entry 06 shows that downforce at 30 deg costs about 0.3 to 4.9 kW with small fans. That is far beyond what a battery robot can feed for a long run. So we ask how steep the robot can work **without** downforce if the glass stays dry. Paper #16 measured the same rubbers wet and dry:
+
+<!-- dry start -->
+| Rubber (#16) | Wet friction | Works wet up to (deg) | Dry friction | Works dry up to (deg) | Dry, with 0.48 m/s² for braking, up to (deg) | $F_d / G$ at 30 deg, dry | For 20 kg, steady (N) | For 20 kg, with 0.48 m/s² (N) |
+|---|---|---|---|---|---|---|---|---|
+| A20, flat | 0.62 | 22.5 | 0.72 | 25.6 | 23.1 | 0.176 | 34.5 | 54.5 |
+| zigzag | 0.73 | 26.0 | 0.81 | 28.4 | 25.9 | 0.060 | 11.8 | 29.5 |
+| hexagon | 0.76 | 26.9 | 0.85 | 29.5 | 27.0 | 0.016 | 3.2 | 20.1 |
+<!-- dry end -->
+
+All limits are $\arctan(\mu_s / n)$ with $n$ = 1.5.
+
+- **Dry, the hexagon tread nearly reaches the top of our range:** 29.5 deg instead of 26.9. The downforce for 20 kg at 30 deg falls from 23.7 N to 3.2 N.
+- **It does not quite reach 30 deg.** That needs 0.866. With room for braking the dry limits are 23.1, 25.9 and 27.0 deg, so a stop downhill still needs lower speed, some downforce or a smaller safety factor for short stops (open in Q18).
+- **"Dry" in the paper does not mean dusty.** It gives no value for dusty glass, and neither does any other source that we have. Dust between rubber and glass can lower the friction, and dust is what we drive on. Test 1 measures dry, dusty and wet, and the lowest value counts.
+- The values were measured on other glass, at about 4316 Pa (Q15).
+
+**What follows (Q22, proposed):** on panels steeper than the wet limit, the robot cleans dry and wets only the droppings. Downforce is then needed only above the dry limit, or as a fallback. Entry 04, Step 4, compares [dry and wet cleaning](entry_04_soiling_and_removal.md#step-4-dry-or-wet) on all other points. The main price is wear: dry dust did the fastest damage there.
+
 ## Step 4: Tipping
 
 *Overturning* (tipping) happens when the robot rotates about its downhill edge. Three moments about that edge matter, all taken at the glass:
@@ -418,18 +439,19 @@ We do not name a test standard, because we have not checked one at its source.
 - Track area that follows the robot mass, so that friction values are used only at pressures where they hold (Q15, proposed).
 - Answering slip with contact area, rubber and tread first. We do not add weight for grip.
 - A tilt range of 0 to 30 deg (Q19, decided), and downforce above the tilt where friction alone runs out (Q20, proposed).
+- Cleaning dry above the wet limit, with water only on droppings (Q22, proposed).
 - Limiting uphill starts and downhill braking to $a_{max}$ in the control software, from the friction that we measure (Q16, proposed).
 - Running the slide test before we choose a track.
 
 **Still open:**
 
-- $\mu_s$ on our glass, dry, dusty and wet (site file row 68).
+- $\mu_s$ on our glass, dry, dusty and wet (site file row 68). The dusty value decides whether Q22 works.
 - $F_b$ and $N_b$ of a real brush, and whether Q9 and Q10 are confirmed. The 0.05 $G$ and 0.1 $G$ used here are only examples.
 - What we do if the best rubber passes 0.621 but not the preferred 0.70 (Q16 and Q18).
 - Robot mass, track length, track gauge and centre of mass height.
 - The tilt itself, which is not measured yet (site file row 42).
-- At which tilt the downforce must switch on. That follows from the slide test. How we make it (fan or suction), its mass and its energy use are for entries 06, 08 and 09.
-- Crossing gaps (entry 07), wind, and vibration from the brush, which may lower the grip.
+- At which tilt the downforce must switch on. That follows from the slide test. How we make it (small fans, larger propellers or suction), its mass and its energy use are for entries 08 and 09. Entry 06, Step 4, compares them.
+- Crossing gaps and steps (entry 07: a step up the slope needs more friction than flat glass), wind, and vibration from the brush, which may lower the grip.
 - The track area for 30 deg, once we know the robot mass (entry 08).
 
 **What entry 03 (contact mechanics and abrasion) needs from here:**

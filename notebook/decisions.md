@@ -289,6 +289,8 @@ Status: **proposed**.
 - The mass must include the water on board (entry 04).
 - For 0.5275 (#15) the paper gives no pressure. We use it only as a warning, never to pass a design.
 
+**Note added 2026-12-25 (entry 07).** Tracks sized for 3600 Pa on flat glass reach 4800 to 7200 Pa while they cross a gap, and about 10,000 Pa under the crossed tracks of a light concept A. So the area must be sized for the crossing: 76 to 100 percent more for the main tracks. Smaller tracks are possible only if test 3 part D shows that short peaks are harmless.
+
 **What will settle it.** The slide test at 1800, 3600 and 7200 Pa gives our own values.
 
 **Affects.** Entries 02, 03, 05 and 08, tests 1 and 3.
@@ -428,6 +430,12 @@ Status: **proposed**.
 
 **Note added 2026-12-24.** Entry 06 proposes fans (Q21). Suction stays a fallback, because a wall robot in one study fell off when it crossed an open gap of 3 mm.
 
+**Note added 2026-12-25 (reality check).** With small fans, the steady downforce at 30 deg costs about **0.3 to 4.9 kW** (entry 06, Step 4). That is far beyond what a battery robot can feed for a long run: one hour would take 0.25 to 4.9 kWh. So downforce as it stands is a **top risk** (status review, section 8), and not a solved part. Three consequences:
+
+- Q22 (proposed) reduces the need: above the wet limit the robot cleans dry.
+- The source of downforce is open again. Entry 06 compares small fans, larger open propellers (about 0.07 to 3.6 kW) and suction with several chambers (power NULL for a gap like ours). We do not choose yet.
+- A step up the slope needs more downforce than flat glass: 0.331 instead of 0.121 of the weight at friction 0.76 (entry 07, Step 3).
+
 **What will settle it.** Test 1 for the friction. Entry 06 for fan or suction, entry 08 for its size, entry 09 for its energy use, and entry 10 for the switching tilt with the error of the IMU.
 
 **Affects.** Entries 02, 06, 08, 09 and 10, firmware.
@@ -461,4 +469,52 @@ Downforce comes from **fans**, not suction. **This extends Q13 for B:** its top-
 - The roof visit: a row gap wider than 52 mm.
 - The first prototype: B cannot keep its heading within 0.7 deg between lanes, or A weighs more than about 15 kg.
 
+- Downforce power: at 30 deg small fans draw about 0.3 to 4.9 kW (entry 06). If neither Q22 nor another source brings this down to what a battery can give (entry 09), both concepts lose the steep end of our range.
+- Heading: whether B can sense and hold 0.7 deg goes to **entry 10**.
+
+**Note added 2026-12-25 (confirmed as proposed).** We keep this decision as proposed: B first, A second. Three things changed:
+
+- **Fans are now only our working assumption** for the downforce, not a choice. Entry 06 compares them with larger propellers and with suction that has several chambers.
+- **Entry 07 widens the lead of B.** B can cross the 50.8 mm row gap at 3600 Pa with wider tracks. A with its example gauge cannot, at any mass in its range. If short peaks of 7200 Pa turn out to be harmless (test 3 part D, test 5), A works up to about 11 kg, not 15. With the widest gauge it is about 17 kg.
+- On modules 1000 mm wide, B needs another gauge too, not only another brush.
+
 **Affects.** Entries 07 to 10, Q13, Q20, tests 2 and 3, CAD.
+
+## 2026-12-25
+
+### Q22. How do we clean panels that are too steep for wet friction?
+
+Status: **proposed**.
+
+**Decision.** On panels steeper than the **wet-friction limit** of our rubber, the robot cleans **dry**, and wets **only the droppings** (spot wetting, entry 04, Step 3). Downforce is then needed only above the **dry limit**, or as a fallback. Both limits come from test 1: $\tan\theta = \mu_s / n$ with $n$ = 1.5.
+
+| Tilt | How we clean | Downforce |
+|---|---|---|
+| up to the wet limit | dry or wet, still open (tests 1, 3 and 4) | none |
+| between the wet and the dry limit | dry, water only on droppings | fallback |
+| above the dry limit, up to 30 deg | dry, water only on droppings | needed (Q20) |
+
+**This narrows Q20:** its switching tilt becomes the dry limit when the robot cleans dry. **It does not replace Q20.**
+
+**Alternatives rejected.** Wet cleaning with downforce up to 30 deg: small fans would draw about 0.3 to 4.9 kW. Dry cleaning everywhere: droppings need water, and wet cleaning may be gentler on the coating where grip allows it. A lower top tilt than 30 deg: Q19 has decided the range.
+
+**Why.** Paper #16 measured the same rubbers wet and dry. With $n$ = 1.5 they work without downforce up to these tilts (entry 02, Step 3):
+
+| Rubber | Wet | Dry |
+|---|---|---|
+| A20, flat | 0.62: 22.5 deg | 0.72: 25.6 deg |
+| zigzag | 0.73: 26.0 deg | 0.81: 28.4 deg |
+| hexagon | 0.76: 26.9 deg | 0.85: 29.5 deg |
+
+**Consequences.**
+
+- **Dry is not the same as dusty.** The paper's values are for dry glass, and we have none for dusty glass. If dusty glass grips less than wet glass, this decision falls. The lowest of dry and dusty in test 1 counts as the dry limit.
+- **More wear.** Dry dust did the fastest damage in the brush study (entry 03). So Q22 moves risk from grip to the coating, and test 3 must pass dry.
+- **Water runs down the slope** from a wetted dropping. The tracks must not stand on that streak. The robot wets a dropping only when its tracks are clear of the path below, and waits until it is dry or has been brushed off.
+- **No cleaning on dew or after rain** above the wet limit. The robot must be able to tell that the glass is wet, or we clean only at dry times of day.
+- The top of the range still needs a little downforce or a smaller safety factor: 30 deg asks for 0.866, more than the 0.85 of the best dry value. Steps at the frames need much more (entry 07).
+- MIST, at 22.5 deg, lies below the wet limit of the zigzag and hexagon treads, and right at that of the flat A20 (0.62 against the 0.621 we need). Wet cleaning stays possible there.
+
+**What will settle it.** Test 1 (dry, dusty and wet), test 3 (dry wear) and test 4 (does a dry pass remove our dust, and can we wet only the spot?).
+
+**Affects.** Entries 02, 04, 06, 08, 09 and 10, Q20, tests 1, 3 and 4, firmware.

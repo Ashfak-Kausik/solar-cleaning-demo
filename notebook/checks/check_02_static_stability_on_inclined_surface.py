@@ -242,6 +242,25 @@ def main():
     r.claim("Q20 is proposed and quotes these tables", "Status: **proposed**" in q20 and all(x in q20 for x in (
         list3(first, 2), list3(first, 5) + " N", list3(second, 5) + " N", list3(second, 1) + " deg",
         *(f"{q[1]}" for q in first), f"{first[0][6]} to {first[2][6]}")))
+    # Dry friction (Q22): limits by stepping the tilt up until the friction runs out
+    def highest(have, braking=0.0):
+        i = 0
+        while 1.5 * (math.sin(math.radians(i / 100)) + braking / G_ACC) <= have * math.cos(math.radians(i / 100)):
+            i += 1
+        return (i - 1) / 100
+
+    words, rows, good = catalogue[16]["Why it matters for us"], table(entry, "dry"), True
+    q22 = everything.split("### Q22.")[1].split("\n### ")[0]
+    for row, name in zip(rows, ("A20 ", "zigzag ", "hexagon grooves "), strict=True):
+        dry_mu, wet_mu = map(float, re.search(name + r"(\d\.\d+)/(\d\.\d+)", words).groups())
+        good &= dry_mu == float(row[3]) and wet_mu == float(row[1]) and dry_mu > wet_mu
+        good &= all(abs(highest(mu, a) - float(cell)) < 0.101 for mu, a, cell in ((wet_mu, 0, row[2]), (dry_mu, 0, row[4]), (dry_mu, 0.48, row[5])))
+        extra = [1.5 * (0.5 + a / G_ACC) / dry_mu - math.cos(math.pi / 6) for a in (0, 0.48)]
+        good &= abs(extra[0] - float(row[6])) < 0.0006 and all(abs(20 * G_ACC * x - float(c)) < 0.051 for x, c in zip(extra, row[7:], strict=True))
+        good &= f"{wet_mu:.2f}: {row[2]} deg" in q22 and f"{dry_mu:.2f}: {row[4]} deg" in q22
+    r.claim("dry friction table matches the catalogue and the equations, and Q22 quotes it", good)
+    r.claim("dry friction limits are 25.6, 28.4 and 29.5 deg", [row[4] for row in rows] == ["25.6", "28.4", "29.5"])
+    r.claim("Q22 is proposed and warns that dry is not dusty", "Status: **proposed**" in q22 and "Dry is not the same as dusty" in q22)
     q19 = everything.split("### Q19.")[1].split("### Q20.")[0]
     r.claim("Q19 quotes 0.577 and 0.866 at 30 deg, 1.05 at 35 and 1.26 at 40 deg", all(x in q19 for x in ("0.577", "0.866", "1.05", "1.26"))
             and abs(1.5 * math.tan(math.radians(35)) - 1.05) < 0.005 and abs(1.5 * math.tan(math.radians(40)) - 1.26) < 0.005)

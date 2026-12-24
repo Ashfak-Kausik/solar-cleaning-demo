@@ -214,7 +214,7 @@ We do not decide here. The table says what we know, and which result would settl
 | Safety near live panels | No water near connectors. Dry rubbing may charge the glass, which we have not checked. | A damaged module or connector can give a shock when wet. Cold water on hot glass can crack it [R6]. | Inspection of glass, cables and connectors, advice from an electrician, and the glass temperature at the time of cleaning (site file row 30). |
 <!-- drywet end -->
 
-A third way lies between them: **brush dry for loose dust, and wet only the droppings.** It needs very little water and keeps most of the glass dry for the tracks. It works only if test 4 shows that dry brushing removes our dust, and if test 3 shows that dry dust does not wear the coating too fast. That second condition is the hard one.
+A third way lies between them: **brush dry for loose dust, and wet only the droppings.** It needs very little water and keeps most of the glass dry for the tracks. It works only if test 4 shows that dry brushing removes our dust, and if test 3 shows that dry dust does not wear the coating too fast. That second condition is the hard one. *Added 2026-12-25:* on steep panels grip speaks for this way too. Decision Q22 (proposed) makes it the rule above the tilt where wet friction runs out ([entry 02, Step 3](entry_02_static_stability_on_inclined_surface.md#how-far-does-a-dry-surface-take-us)).
 
 ## Step 5: The water budget
 

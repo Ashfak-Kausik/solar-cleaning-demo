@@ -15,15 +15,15 @@ Measured facts about our site and panels are kept in `data/raw/mist_site_panel.c
 | 04 | Soiling and removal | [entry_04_soiling_and_removal.md](entry_04_soiling_and_removal.md) | checked |
 | 05 | Coverage and kinematics | [entry_05_coverage_and_kinematics.md](entry_05_coverage_and_kinematics.md) | checked |
 | 06 | Candidate concepts | [entry_06_candidate_concepts.md](entry_06_candidate_concepts.md) | checked |
+| 07 | Gap and step crossing | [entry_07_gap_and_step_crossing.md](entry_07_gap_and_step_crossing.md) | checked |
 
 Planned entries, not started yet:
 
 | No. | Title |
 |---|---|
-| 07 | Gap and step crossing |
-| 08 | Traction and drive sizing (tracks and downforce for 0 to 30 deg; the controller reads the tilt with an IMU, Q19 and Q20) |
-| 09 | Energy and water budget |
-| 10 | Edge sensing and fall prevention (speed, braking and downforce follow the measured tilt, Q16, Q18 and Q20) |
+| 08 | Traction and drive sizing (tracks sized for the crossing of entry 07, and downforce, for 0 to 30 deg; the controller reads the tilt with an IMU, Q19 and Q20) |
+| 09 | Energy and water budget (including the power for downforce, Q20 and Q22) |
+| 10 | Edge sensing and fall prevention (speed, braking and downforce follow the measured tilt, Q16, Q18 and Q20; telling a gap from an edge, entry 07; the heading of concept B within 0.7 deg, Q21) |
 
 What the status means:
 
