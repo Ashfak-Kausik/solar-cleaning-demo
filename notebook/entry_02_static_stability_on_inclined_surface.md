@@ -174,7 +174,7 @@ With $n = 1.5$ at 22.5 deg, the best wet tread in our catalogue (hexagon, 0.76, 
 
 ![Required friction against tilt](figures/entry_02_required_friction_vs_tilt.png)
 
-**Over the envelope of entry 01.** With $n = 1.5$, steady and without a brush force, and rounded to 0.1 deg, the hexagon tread works up to **26.9 deg** and zigzag up to **26.0 deg**. At 30 deg we would need **0.866**, more than any wet value we have. So the proposed 0 to 30 deg range is not reachable by wet friction alone with this safety factor. At those limits nothing is left for braking either. Decision Q7 stays open. It now lists an upper tilt of 25 deg for wet cleaning without downforce as an option: that needs 0.699, and at 0.76 it leaves 0.36 m/s² for braking.
+**Over the tilt range of 0 to 30 deg (Q19).** With $n = 1.5$, steady and without a brush force, and rounded to 0.1 deg, the hexagon tread works up to **26.9 deg** and zigzag up to **26.0 deg**. At 30 deg the tracks need **0.577** just to hold ($n$ = 1) and **0.866** with our safety factor, more than any wet value we have. So wet friction alone does not reach the top of the range. At those limits nothing is left for braking either: at 25 deg the need is 0.699, and 0.76 leaves 0.36 m/s². Step 3 shows how much downforce closes the gap.
 
 ## Step 3: Downforce when friction is not enough
 
@@ -212,6 +212,41 @@ $$F_d \ge \frac{n (G \sin\theta + F_b)}{\mu_s} - G \cos\theta + N_b$$
 | others | as above | | |
 
 So with a brush that pushes down the slope, pressing harder costs us twice: it raises $F_b$ and it unloads the tracks. With the direction of Q9 only the second cost remains. Entry 03 must limit $N_b$ for this reason as well as for scratches.
+
+### Downforce at 30 deg, the top of our tilt range
+
+The robot must work up to 30 deg (Q19, decided). For steady driving with the brush lifted and $n$ = 1.5:
+
+<!-- steep start -->
+| Friction $\mu_s$ | Works without downforce up to (deg) | $F_d / G$ at 30 deg | 6.2 kg (N) | 12.7 kg (N) | 20 kg (N) | Safety factor left at 30 deg if the downforce fails |
+|---|---|---|---|---|---|---|
+| 0.65 | 23.4 | 0.288 | 17.5 | 35.9 | 56.5 | 1.13 |
+| 0.70 | 25.0 | 0.205 | 12.5 | 25.6 | 40.3 | 1.21 |
+| 0.76 | 26.9 | 0.121 | 7.3 | 15.1 | 23.7 | 1.32 |
+<!-- steep end -->
+
+This is the least that we need, because it leaves nothing for braking. To keep the 0.48 m/s² that Q18 prefers, the tracks need more. With downforce, the braking limit of Step 2 becomes
+
+$$a_{max} = g \left(\frac{\mu_s}{n} \left(\cos\theta + \frac{F_d}{G}\right) - \sin\theta\right)$$
+
+| Symbol | Meaning | Unit | Value or source |
+|---|---|---|---|
+| $a_{max}$ | highest braking while driving down, now with downforce | m/s² | 0.48 in the next table |
+| others | as above | | |
+
+<!-- steepbrake start -->
+| Friction $\mu_s$ | Keeps 0.48 m/s² without downforce up to (deg) | $F_d / G$ at 30 deg | 6.2 kg (N) | 12.7 kg (N) | 20 kg (N) | Track area at 30 deg for the three masses, steady (cm²) |
+|---|---|---|---|---|---|---|
+| 0.65 | 20.9 | 0.401 | 24.4 | 49.9 | 78.6 | 322, 659, 1038 |
+| 0.70 | 22.5 | 0.310 | 18.9 | 38.7 | 60.9 | 308, 630, 993 |
+| 0.76 | 24.4 | 0.217 | 13.2 | 27.1 | 42.7 | 293, 601, 947 |
+<!-- steepbrake end -->
+
+- **Downforce is needed on steep panels with every friction value here.** Even 0.76 runs out at 26.9 deg, or at 24.4 deg if we want room for braking. So we propose downforce as a required module above that tilt (Q20).
+- **At MIST, 0.70 is just enough** without downforce: it keeps the braking room up to 22.5 deg. There is no margin, and that tilt is not measured yet.
+- **If the downforce fails at 30 deg, the robot does not slide at once.** All three values are above 0.577. But the safety factor falls to between 1.13 and 1.32, so the robot must stop gently and call for help.
+- **Steep panels need larger tracks.** The last column keeps the highest pressure at 3600 Pa with the downforce of the first table (equation in Step 5). They are 16 to 27 percent larger than at 22.5 deg.
+- The masses do not include the downforce module or water. Both raise every force here.
 
 ## Step 4: Tipping
 
@@ -325,7 +360,7 @@ The last column is the safety factor we would have at rest. With about four time
 
 **Track area.** To keep the highest pressure at or below a chosen value we need
 
-$$A_c \ge \frac{G \cos\theta + F_d}{p} \left(1 + \frac{6 h_c \tan\theta}{l_t}\right)$$
+$$A_c \ge \frac{1}{p} \left(G \cos\theta + F_d + \frac{6 h_c G \sin\theta}{l_t}\right)$$
 
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
@@ -369,7 +404,7 @@ For three pads of 900 mm² this gives 0.50, 0.99 and 1.98 kg. On the tilted glas
 
 **The procedure** is in our test plan, [docs/test_plan.md](../docs/test_plan.md), under "Test 1: slide test", with the material list, the record sheet and the pass rule.
 
-**When does a rubber pass?** The lowest of 5 readings, on the worst surface, at 3600 Pa, must reach at least **0.621**. This **minimum** holds the robot still, and at steady speed, **with the brush lifted**, so without any help from it. We **prefer** a rubber that reaches **0.70** in the same test, because that leaves 0.48 m/s² for braking (Q18, proposed). We do not lower this target because of Q9. The same lowest reading also sets $a_{max}$ (Step 2) and the highest speed downhill: 0.11, 0.17 and 0.21 m/s for friction 0.65, 0.70 and 0.76, if we allow 50 mm for stopping (entry 05, Step 6).
+**When does a rubber pass?** The lowest of 5 readings, on the worst surface, at 3600 Pa, must reach at least **0.621** at the tilt of MIST. This **minimum** holds the robot still, and at steady speed, **with the brush lifted**, so without any help from it. We **prefer** a rubber that reaches **0.70** in the same test, because that leaves 0.48 m/s² for braking (Q18, proposed). We do not lower this target because of Q9. The same lowest reading also sets $a_{max}$ (Step 2) and the highest speed downhill: 0.11, 0.17 and 0.21 m/s for friction 0.65, 0.70 and 0.76, if we allow 50 mm for stopping (entry 05, Step 6).
 
 We do not name a test standard, because we have not checked one at its source.
 
@@ -382,6 +417,7 @@ We do not name a test standard, because we have not checked one at its source.
 - Lifting the brush whenever it does not clean (Q12, proposed).
 - Track area that follows the robot mass, so that friction values are used only at pressures where they hold (Q15, proposed).
 - Answering slip with contact area, rubber and tread first. We do not add weight for grip.
+- A tilt range of 0 to 30 deg (Q19, decided), and downforce above the tilt where friction alone runs out (Q20, proposed).
 - Limiting uphill starts and downhill braking to $a_{max}$ in the control software, from the friction that we measure (Q16, proposed).
 - Running the slide test before we choose a track.
 
@@ -392,9 +428,9 @@ We do not name a test standard, because we have not checked one at its source.
 - What we do if the best rubber passes 0.621 but not the preferred 0.70 (Q16 and Q18).
 - Robot mass, track length, track gauge and centre of mass height.
 - The tilt itself, which is not measured yet (site file row 42).
-- Whether we need downforce. That follows from the slide test.
+- At which tilt the downforce must switch on. That follows from the slide test. How we make it (fan or suction), its mass and its energy use are for entries 06, 08 and 09.
 - Crossing gaps (entry 07), wind, and vibration from the brush, which may lower the grip.
-- The upper end of the tilt range (`decisions.md`, Q7).
+- The track area for 30 deg, once we know the robot mass (entry 08).
 
 **What entry 03 (contact mechanics and abrasion) needs from here:**
 

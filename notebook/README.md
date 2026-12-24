@@ -21,9 +21,9 @@ Planned entries, not started yet:
 |---|---|
 | 06 | Candidate concepts |
 | 07 | Gap and step crossing |
-| 08 | Traction and drive sizing |
+| 08 | Traction and drive sizing (tracks and downforce for 0 to 30 deg; the controller reads the tilt with an IMU, Q19 and Q20) |
 | 09 | Energy and water budget |
-| 10 | Edge sensing and fall prevention |
+| 10 | Edge sensing and fall prevention (speed, braking and downforce follow the measured tilt, Q16, Q18 and Q20) |
 
 What the status means:
 

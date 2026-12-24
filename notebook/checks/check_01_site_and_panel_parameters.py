@@ -157,8 +157,8 @@ def main():
 
     # Envelope
     envelope = cells(between(entry, "envelope"))
-    r.claim("the envelope has the seven parameters, all 'proposed, to be decided'",
-            len(envelope) == 7 and all(e[6] == "proposed, to be decided" for e in envelope))
+    r.claim("the envelope has seven parameters: the tilt is decided (Q19), the others are proposed",
+            len(envelope) == 7 and all(e[6] == ("decided (Q19)" if e[1] == "tilt" else "proposed, to be decided") for e in envelope))
     row_of = {"tilt": 42, "module length": 7, "module width": 8, "row gap": 45,
               "slope gap": 46, "frame lip height": 18, "height mismatch": 51}
     ok_value, ok_range = True, True
@@ -175,6 +175,13 @@ def main():
     q7 = decisions.split("### Q7.")[1].split("\n### ")[0]
     r.claim("decisions.md lists the same ranges as an open decision", "**Open decision.**" in q7
             and [[e[1], e[3], e[4]] for e in envelope] == cells(q7))
+
+    q19 = decisions.split("### Q19.")[1].split("\n### ")[0]
+    tilt_range = next(e[3] for e in envelope if e[1] == "tilt")
+    r.claim("Q19 is decided, replaces the tilt part of Q7, and gives the range of the envelope",
+            "Status: **decided**" in q19 and "replaces the tilt part of Q7" in q19 and "closed by Q19" in q7
+            and f"**from {tilt_range} deg**" in q19)
+    r.claim("Q19 marks the tilts without a checked source", q19.count("*stated by our team, source to add*") == 2)
 
     # Measurement plan
     items = cells(between(entry, "plan"))

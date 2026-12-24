@@ -102,6 +102,8 @@ Status: **open**. (Status line added on 2026-12-24, after the status review.)
 
 **Note added 2026-12-24 (status review, no. 14).** A tilt of 30 deg needs a friction coefficient of **0.866** with our safety factor. The best wet value we have is 0.76, so wet cleaning at 30 deg would need downforce. **Open option, not decided:** an upper tilt of 25 deg for wet cleaning without downforce. It needs 0.699 at steady speed, and at 0.76 it still leaves 0.36 m/s² for braking (entry 02). At 26.9 deg nothing would be left for braking. The slide test on our own glass decides.
 
+**Note added 2026-12-24 (tilt).** The tilt part of this question is **closed by Q19**: 0 to 30 deg, decided. The option of 25 deg as an upper tilt for wet cleaning is dropped; above the tilt where friction runs out, Q20 proposes downforce instead. All other ranges stay open.
+
 **What will settle it.** The next roof visit (`docs/measurement_plan.md`), datasheets of other common modules, and the friction limits from entry 02. We then add a new dated decision that replaces this one.
 
 **Affects.** Track length, ground clearance, brush width and the holding force on the slope.
@@ -289,6 +291,8 @@ Status: **proposed**.
 
 **Affects.** Entries 02, 03, 05 and 08, tests 1 and 3.
 
+**Note added 2026-12-24.** These areas are for 22.5 deg. The robot must work up to 30 deg (Q19), and there the tracks need 293 to 1038 cm² with downforce (entry 02, Step 3). Entry 08 sizes them.
+
 ### Q16. How hard may the robot speed up and brake?
 
 Status: **proposed**.
@@ -353,3 +357,71 @@ The measured friction also sets a **highest speed downhill**, $v_{max} = a_{max}
 **What will settle it.** Test 1 for the friction, a braking test on the rig for $t_r$, and entry 10 for $d_a$.
 
 **Affects.** Entries 02, 05, 08 and 10, test 1, firmware.
+
+**Note added 2026-12-24.** The values 0.621 and 0.70, and the speeds, are for the 22.5 deg of MIST. Q19 sets the range to 30 deg, where friction alone would need 0.866. Test 1 therefore also gives each rubber its own tilt limit, and Q20 covers steeper panels.
+
+### Q19. Which panel tilts must the robot handle?
+
+Status: **decided** (2026-12-24).
+
+**Decision.** We design, test and evaluate the robot for panel tilts **from 0 to 30 deg**. **This replaces the tilt part of Q7.** The other ranges in Q7 (module size, gaps, lip and height mismatch) stay open.
+
+**Alternatives rejected.** Only the tilt of MIST: the robot must be adaptable (Q3). Up to 25 deg: it avoids downforce with a good rubber, but leaves out rooftops at 30 deg. Up to about 39 deg: such tilts are a winter setting of adjustable mounts, and friction alone would need 1.21. We note it as a **possible extension**, out of scope for now.
+
+**Why.** Fixed rooftop panels in Bangladesh usually stand near the best year-round tilt, about 24 deg (*stated by our team, source to add*). MIST has 22.5 deg (stated by the site technician, to be measured). Seasonal best tilts apply only to mounts that can be adjusted: about 9 deg in summer and about 39 deg in winter (*stated by our team, source to add*). This is what we could check:
+
+| Source | Place | Best tilt | What we read |
+|---|---|---|---|
+| [T1] | Dhaka | 10 deg for March to September, 40 deg for October to February | abstract |
+| [T2] | Dhaka | 20.83 deg, fixed all year | abstract and results on the publisher's page |
+| [T3] | Dhaka | 30 deg (25 to 30 deg for eight places in Bangladesh) | abstract |
+| [T4] | Sarishabari solar plant, north of Dhaka | 24 deg, recommended as a fixed tilt | abstract and tilt sections |
+| #29 in our catalogue | Dhaka (MIST thesis) | 30 deg | abstract |
+
+So the checked year-round values for Dhaka run **from about 21 to 30 deg**. Our 24 deg lies between them, but no source that we read gives it for Dhaka. All of them fit into 0 to 30 deg. **Two of them sit exactly at the upper end,** so the range has no spare room there. The checked seasonal values, 10 and 40 deg, are close to ours.
+
+We also tried PVGIS, the solar calculator of the European Commission, on 2026-12-24. It was out of service until 4 January, so this check is still to do.
+
+**Consequences.**
+
+- At 30 deg the tracks need a friction coefficient of 0.577 to hold and 0.866 with our safety factor. Our best published wet value is 0.76, so friction alone is not enough at the top of the range (Q20).
+- Track area, centre of mass height and motors must be sized for 30 deg, not for 22.5 (entry 08).
+- Test 1 gets holding runs at 30 deg.
+- The numbers of entries 03 and 05 stay valid for MIST. They are one case, not the limit.
+
+**What would reopen it.** A target roof above 30 deg, or adjustable mounts.
+
+**Affects.** Entries 01, 02, 08, 09 and 10, test 1, simulation.
+
+**Sources.**
+
+- [T1] Determining seasonal optimum tilt angles, solar radiations on variously oriented, single and double axis tracking surfaces at Dhaka. Renewable Energy 35(6), 1292 to 1297, 2010. https://doi.org/10.1016/j.renene.2009.11.041
+- [T2] Estimation of Solar Radiation on Horizontal and Tilted Surface over Bangladesh. Computational Water, Energy, and Environmental Engineering 5(2), 54 to 69, 2016. https://doi.org/10.4236/cweee.2016.52006
+- [T3] Determining the optimum tilt angle and orientation for photovoltaic (PV) systems in Bangladesh. ICEEE 2017. https://doi.org/10.1109/ceee.2017.8412910
+- [T4] Enhancing Solar PV System Performance in Bangladesh: A Comprehensive Analysis of the Sarishabari Solar Plant and Strategic Recommendations. International Journal of Energy Production and Management 10(1), 1 to 11, 2025. https://doi.org/10.18280/ijepm.100101
+
+### Q20. How does the robot hold on where friction alone is not enough?
+
+Status: **proposed**.
+
+**Decision.** Downforce (a push onto the glass, from a fan or suction) becomes a **required module above the tilt where friction alone runs out**. That tilt follows from the lowest friction of test 1: $\tan\theta = \mu_s / n$, with $n$ = 1.5.
+
+- The robot measures the tilt with an *IMU* (inertial measurement unit, a sensor that shows the direction of gravity). It switches the downforce on by itself, before it starts to drive.
+- From the same tilt, the controller sets the highest speed, the braking limit (Q16 and Q18) and the amount of downforce.
+- On flatter panels the module stays off, or is left out to save weight.
+
+**This answers the point left open in Q7 and Q8** (better friction, downforce or a smaller safety factor for 30 deg).
+
+**Alternatives rejected.** More weight: it does not add grip (Q8). A smaller safety factor on steep panels: the margin would shrink where a fall is most likely. Friction alone: it would need 0.866 at 30 deg, above every wet value that we have read.
+
+**Why.** Without downforce, a friction of 0.65 works up to 23.4 deg, 0.70 up to 25.0 and 0.76 up to 26.9. At 30 deg the three friction values need 0.288, 0.205 and 0.121 of the robot weight as downforce. For 20 kg that is 56.5, 40.3 and 23.7 N (entry 02, Step 3).
+
+**Consequences.**
+
+- These are the least values, at steady speed. Keeping 0.48 m/s² for braking takes more: 78.6, 60.9 and 42.7 N for 20 kg. It also lowers the tilts at which the module must switch on to 20.9, 22.5 and 24.4 deg. **So MIST itself, at 22.5 deg, may need the module** if our rubber stays below 0.70.
+- If the module fails at 30 deg, the robot still holds, but with a safety factor of only 1.13 to 1.32. It must then stop gently, lift the brush and report.
+- The module adds mass, energy use and noise, and presses the tracks harder onto the glass. Air flow may also move dust.
+
+**What will settle it.** Test 1 for the friction. Entry 06 for fan or suction, entry 08 for its size, entry 09 for its energy use, and entry 10 for the switching tilt with the error of the IMU.
+
+**Affects.** Entries 02, 06, 08, 09 and 10, firmware.

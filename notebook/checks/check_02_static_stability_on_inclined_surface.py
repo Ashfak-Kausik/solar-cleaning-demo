@@ -186,6 +186,8 @@ def main():
     # Downforce table
     masses = [float(re.match(r"[\d.]+", catalogue[i]["Mass (kg)"])[0]) for i in (1, 2, 6)]
     r.claim("example masses are those of #1, #2 and #6", masses == [6.2, 12.7, 20.0], str(masses))
+    load = float(site[23]["Value"])
+    plan_text = (ROOT / "docs/test_plan.md").read_text(encoding="utf-8")
     wrong = []
     for row in table(entry, "downforce"):
         ratio = max(0.0, 1.5 * sin / float(row[0]) - cos)
@@ -195,6 +197,58 @@ def main():
         if float(row[0]) not in (hexagon[1], wet[0], a35, wet[-1]):
             wrong.append(f"{row[0]} is not in the catalogue")
     r.claim("every value in the downforce table is right", not wrong, str(wrong or ""))
+
+    # Downforce at 30 deg, the top of the tilt range (Q19 and Q20)
+    s30, c30 = 0.5, math.cos(math.radians(30))
+    height_, length_ = 100, 400  # example of Step 4, in mm
+
+    def highest_tilt(m, braking):
+        """Tilt at which exactly this much braking is left, by bisection."""
+        low, high = 0.0, 60.0
+        for _ in range(60):
+            middle = math.radians((low + high) / 2)
+            left = G_ACC * (m * math.cos(middle) / 1.5 - math.sin(middle))
+            low, high = (math.degrees(middle), high) if left > braking else (low, math.degrees(middle))
+        return low
+
+    wrong = []
+    for name, braking in (("steep", 0.0), ("steepbrake", 0.48)):
+        rows30 = table(entry, name)
+        wrong += [f"{name}: friction values"] if [q[0] for q in rows30] != ["0.65", "0.70", "0.76"] else []
+        for q in rows30:
+            m = float(q[0])
+            ratio = 1.5 * (s30 + braking / G_ACC) / m - c30
+            want = [highest_tilt(m, braking), ratio, *(ratio * x * G_ACC for x in masses)]
+            wrong += [(name, m, round(v, 3), x) for v, x, tol in zip(want, q[1:6], (0.051, 0.00051, 0.051, 0.051, 0.051)) if abs(v - float(x)) > tol]
+            steady = 1.5 * s30 / m - c30
+            tracks = [round(((c30 + steady) + 6 * height_ * s30 / length_) * x * G_ACC / load * 1e4) for x in masses] if braking else None
+            wrong += [(name, m, "last column", q[6])] if (q[6] != ", ".join(map(str, tracks)) if braking else abs(m / math.tan(math.radians(30)) - float(q[6])) > 0.005) else []
+    r.claim("downforce, tilt limits and track areas at 30 deg are right", not wrong, str(wrong or ""))
+    r.claim("without braking the tilt limit is the angle whose tangent is mu / n",
+            all(abs(highest_tilt(m, 0) - math.degrees(math.atan(m / 1.5))) < 1e-6 for m in (0.65, 0.70, 0.76)))
+    r.close("friction that just holds at 30 deg", math.tan(math.radians(30)), 0.577, 0.0005)
+    limit_down = sp.solve(sp.Eq(mu * N_sol, n * T_sol.subs(Fb, 0)), ay)[0]
+    r.claim("braking limit with downforce is g (mu (cos + F_d / G) / n - sin)",
+            sp.simplify(limit_down - g * (mu * (sp.cos(th) + Fd / G) / n - sp.sin(th))) == 0)
+    # Straight-line pressure under a rigid track: mean plus the moment of the pull along the slope
+    along, moment = sp.symbols("s M")
+    peak = N_sol / lt + sp.solve(sp.Eq(sp.integrate(moment * along ** 2, (along, -lt / 2, lt / 2)), G * sp.sin(th) * h), moment)[0] * lt / 2
+    r.claim("track area with downforce follows from the balance of moments",
+            sp.simplify(peak - (G * sp.cos(th) + Fd + 6 * h * G * sp.sin(th) / lt) / lt) == 0)
+    everything = (ROOT / "notebook/decisions.md").read_text(encoding="utf-8")
+    q20 = everything.split("### Q20.")[1]
+    first, second = table(entry, "steep"), table(entry, "steepbrake")
+    list3 = lambda rows_, i: "{}, {} and {}".format(*(q[i] for q in rows_))
+    r.claim("Q20 is proposed and quotes these tables", "Status: **proposed**" in q20 and all(x in q20 for x in (
+        list3(first, 2), list3(first, 5) + " N", list3(second, 5) + " N", list3(second, 1) + " deg",
+        *(f"{q[1]}" for q in first), f"{first[0][6]} to {first[2][6]}")))
+    q19 = everything.split("### Q19.")[1].split("### Q20.")[0]
+    r.claim("Q19 quotes 0.577 and 0.866 at 30 deg, and 1.21 at 39 deg", all(x in q19 for x in ("0.577", "0.866", "1.21"))
+            and abs(1.5 * math.tan(math.radians(39)) - 1.21) < 0.005)
+    limits = table(plan_text, "limit")
+    r.claim("test 1: slip angles and tilt limits are right, and the frame reaches them", len(limits) == 4 and all(
+        abs(math.degrees(math.atan(float(m))) - float(slip)) < 0.051 and abs(math.degrees(math.atan(float(m) / 1.5)) - float(top)) < 0.051
+        and float(slip) < 45 for slip, m, top in limits) and "at least 45 deg" in plan_text)
 
     # Tipping table
     length, gauge, height = [float(re.search(p + r"\$ = (\d+) mm", entry)[1]) for p in (r"\$l_t", r"\$b_t", r"\$h_c")]

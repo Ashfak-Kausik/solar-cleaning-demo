@@ -40,9 +40,10 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 7. Raise the frame slowly and evenly, without jerks. Stop when the sample starts to slide and keeps sliding. Read the angle.
 8. Do 5 runs per combination of rubber, surface and pressure. Move to a fresh strip of glass each time, and mix the order of the rubbers.
 9. Do all dry runs first, then dusty, then wet. For dust, weigh what we spread on a marked area and record it in g/m². For wet, spray the same amount before every run and record it.
-10. Look at the glass for marks after each rubber, with photos.
+10. **Holding runs at 30 deg,** the top of our tilt range (decision Q19): at 3600 Pa, set the frame to 30 deg, place the sample and wait 60 s (our choice). Note whether it holds. Do 5 runs per rubber and surface. A sample holds if its friction is above 0.577.
+11. Look at the glass for marks after each rubber, with photos.
 
-**What we record:** date, rubber, tread, hardness, contact area, mass, surface, amount of dust or water, glass temperature, and every single angle.
+**What we record:** date, rubber, tread, hardness, contact area, mass, surface, amount of dust or water, glass temperature, every single slip angle, and the result of every holding run.
 
 **How exact is it?** An angle error of 0.5 deg changes the result by about 0.012 near 0.62. That is small compared with the differences between rubbers.
 
@@ -56,6 +57,19 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 
 **The same lowest reading also sets the braking limit** $a_{max} = g (\mu_s \cos\theta / n - \sin\theta)$ for our controller (decision Q16; entry 02, Step 2). At 0.621 it is zero, at 0.65 it is 0.17 m/s², at 0.70 it is 0.48 and at 0.76 it is 0.84. So we write down this limit for every rubber that passes, and prefer the rubber with the most room for braking.
 
+**Each rubber gets its own tilt limit.** The pass values above are for the 22.5 deg of MIST. For other tilts we use the lowest slip angle: the rubber works without downforce up to the tilt whose tangent is $\tan\theta_{slip} / n$, with $n$ = 1.5. Above that tilt the robot needs downforce (decision Q20).
+
+<!-- limit start -->
+| Lowest slip angle (deg) | Friction | Works without downforce up to (deg) |
+|---|---|---|
+| 33.0 | 0.65 | 23.4 |
+| 35.0 | 0.70 | 25.0 |
+| 37.2 | 0.76 | 26.9 |
+| 40.9 | 0.866 | 30.0 |
+<!-- limit end -->
+
+Holding at 30 deg in this test does **not** mean that a rubber may work there without downforce. It only shows that the robot would not slide at once if the downforce failed.
+
 **It sets the highest speed downhill too** (entry 05, Step 6). With a reaction time of 0.1 s (assumed), the limits are:
 
 <!-- speed start -->
@@ -66,13 +80,13 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 | 0.76 | 0.21 | 0.33 |
 <!-- speed end -->
 
-| Run | Rubber and tread | Surface | Pressure (Pa) | Dust (g/m²) or water (ml) | Angle (deg) | $\tan\theta_{slip}$ | Marks on the glass |
-|---|---|---|---|---|---|---|---|
-|   |   |   |   |   |   |   |   |
-|   |   |   |   |   |   |   |   |
-|   |   |   |   |   |   |   |   |
-|   |   |   |   |   |   |   |   |
-|   |   |   |   |   |   |   |   |
+| Run | Rubber and tread | Surface | Pressure (Pa) | Dust (g/m²) or water (ml) | Slip angle (deg) | $\tan\theta_{slip}$ | Held 60 s at 30 deg (yes or no) | Marks on the glass |
+|---|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |
 
 ## Test 2: brush force test
 

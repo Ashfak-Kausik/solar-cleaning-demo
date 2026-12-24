@@ -227,12 +227,12 @@ $$\frac{G_n}{G} = \cos\theta$$
 
 We design for any panel, with MIST as the first case (`decisions.md`, Q3). A *design range* is the span of values that the robot should handle, by adjustment or by a change of parts.
 
-**All ranges below are proposed, to be decided.** They are an open decision in `decisions.md` (Q7), not requirements.
+**The tilt range is decided: 0 to 30 deg** (`decisions.md`, Q19). All other ranges below are proposed, to be decided. They are an open decision (Q7), not requirements.
 
 <!-- envelope start -->
-| Variable | Meaning | MIST value | Proposed design range | Unit | Why this range | Status |
+| Variable | Meaning | MIST value | Design range | Unit | Why this range | Status |
 |---|---|---|---|---|---|---|
-| $\theta$ | tilt | 22.5 (to be measured) | 0 to 30 | deg | 30 deg is the best tilt in the MIST thesis (#29) | proposed, to be decided |
+| $\theta$ | tilt | 22.5 (to be measured) | 0 to 30 | deg | fixed rooftop mounts; the best year-round tilts that we found for Dhaka lie between 20.83 and 30 deg (Q19) | decided (Q19) |
 | $L$ | module length | 2278 | 1700 to 2400 | mm | assumed, to be checked against datasheets of other common modules | proposed, to be decided |
 | $W$ | module width | 1134 | 1000 to 1310 | mm | assumed, to be checked against datasheets of other common modules | proposed, to be decided |
 | $g_x$ | row gap | 50.8 (approx) | 0 to 60 | mm | 60 mm is the limit stated for MR-T1 (#13), and leaves 9.2 mm above our value | proposed, to be decided |
@@ -241,7 +241,7 @@ We design for any panel, with MIST as the first case (`decisions.md`, Q3). A *de
 | $\delta_m$ | height mismatch | NULL | 0 to 10 | mm | assumed, to be measured | proposed, to be decided |
 <!-- envelope end -->
 
-A wide range has a price. A larger gap asks for longer tracks, and a higher lip asks for more ground clearance. Entry 02 now shows what the steeper tilts cost: 30 deg needs a wet friction coefficient of 0.866, and the best wet value we have is 0.76. Q7 therefore lists 25 deg as an open option for wet cleaning without downforce. We decide these ranges after the roof visit and the slide test.
+A wide range has a price. A larger gap asks for longer tracks, and a higher lip asks for more ground clearance. Entry 02 now shows what the steeper tilts cost: 30 deg needs a wet friction coefficient of 0.866, and the best wet value we have is 0.76. So the robot needs added downforce on steep panels (Q20, proposed). We decide the other ranges after the roof visit.
 
 ## Step 5: Measurement plan
 
@@ -286,7 +286,7 @@ There is one item for every value that is NULL or unconfirmed. The number of rea
 | 22 | 17 | Frame profile cross-section | 1 long and 1 short side, at the open end or from an offcut | calipers, and a drawing on squared paper | 3 per dimension | sketch with dimensions in mm, to 0.1 |
 | 23 | 20 | Mounting hole positions | back of 1 module | tape; calipers for hole size | 2 per hole | mm from the nearest frame corner, on a sketch |
 | 24 | 12 | Cell size | 1 module, through the glass | tape or ruler | 3 cells, both directions | mm, to 1 |
-| 25 | 68 | Friction of track rubbers on this glass | spare 590 W module on a tilting frame | inclinometer and rubber samples (slide test) | 5 per rubber, surface (dry, dusty, wet) and pressure (1800, 3600, 7200 Pa) | deg at which it starts to slide; rubber type, hardness and pressure |
+| 25 | 68 | Friction of track rubbers on this glass | spare 590 W module on a tilting frame | inclinometer and rubber samples (slide test) | 5 per rubber, surface (dry, dusty, wet) and pressure (1800, 3600, 7200 Pa), and 5 holding runs at 30 deg per rubber and surface | deg at which it starts to slide; holds at 30 deg, yes or no; rubber type, hardness and pressure |
 | 26 | 69 | Scratches from candidate brushes | spare 590 W module, marked test areas | brush samples, our own dust, microscope or macro photos (scratch test) | per brush, 3 areas for dry and 3 for wet at each of the 2 brush forces (12 areas), plus 1 area not brushed and 1 cleaned by hand | photos before and after; brush, force, number of passes |
 
 **Questions to the manufacturer or installer**
@@ -303,12 +303,13 @@ There is one item for every value that is NULL or unconfirmed. The number of rea
 
 - The panel frame P and the world frame W, as defined here, in every later entry, in simulation and in firmware.
 - The symbols in this entry. Later entries use $L$, $W$, $g_x$, $g_y$, $\theta$ and the others with the same meaning.
+- A tilt range of 0 to 30 deg (Q19, decided). MIST, at 22.5 deg, is one case in it.
 - Reading values from `data/raw/mist_site_panel.csv`, and keeping NULL values as symbols until we measure them.
 
 **Still open:**
 
 - Every NULL and unconfirmed value in the measurement plan. The most urgent are the tilt, both gaps, the frame lip height and the height mismatch.
-- The design ranges (`decisions.md`, Q7).
+- The design ranges except the tilt (`decisions.md`, Q7).
 - Whether the rows are really level (assumption 2) and the block really flat (assumption 1).
 - What small moving loads the 2.0 mm glass can take. The datasheet gives only even pressure.
 - Friction on our own glass (entry 02 and test 1).
@@ -316,4 +317,4 @@ There is one item for every value that is NULL or unconfirmed. The number of rea
 ## References
 
 - Panel and site values: `data/raw/mist_site_panel.csv`. Its "Source" column names the datasheet version, photo or visit behind each value.
-- Limits of MR-T1 (#13), tilt of the panels in #17, and the best tilt in the MIST thesis (#29): `data/raw/catalogue.csv`, with sources in entry 00.
+- Limits of MR-T1 (#13), tilt of the panels in #17, and the best tilt in the MIST thesis (#29): `data/raw/catalogue.csv`, with sources in entry 00. The other tilt studies are listed with Q19 in `decisions.md`.

@@ -19,14 +19,14 @@ For our team and our supervisors, built only from this repository. "E02" is note
 | Catalogue, 31 examples | `data/raw/catalogue.csv` |
 | Site and panel file, 69 rows in five purpose sections | `data/raw/mist_site_panel.csv` |
 | Glossary | `docs/glossary.md` |
-| Notebook, E00 to E05, and decisions Q1 to Q18 | `notebook/` |
+| Notebook, E00 to E05, and decisions Q1 to Q20 | `notebook/` |
 | Measurement plan, 28 items | `docs/measurement_plan.md` |
 | Test plan, 4 lab tests | `docs/test_plan.md` |
 
 ## 3. How we work
 
 - **Rules:** every entry states its assumptions, gives a source for each number or marks it "assumed", and lists what is open. Unknown values stay NULL.
-- **Checks:** scripts recompute the numbers (389 claims, all pass). `notebook/checks/mutation_test.py` plants one error per entry in a copy of the repo, and all six are caught. Checks prove arithmetic, not judgement. No entry is "audited" by a second person yet.
+- **Checks:** scripts recompute the numbers (399 claims, all pass). `notebook/checks/mutation_test.py` plants one error per entry in a copy of the repo, and all six are caught. Checks prove arithmetic, not judgement. No entry is "audited" by a second person yet.
 - **Sources:** each states how much we read. "Abstract only" means we know the claim but not the method, so it may guide us but not settle a design value.
 - **Master data:** the two files in `data/raw/`, edited only there (Q5).
 
@@ -36,7 +36,7 @@ For our team and our supervisors, built only from this repository. "E02" is note
 |---|---|
 | **E00** Reference designs | No example does our whole job. Best sources: #15 for drive (3.85 of 5) and grip (4.30), #14 and #24 for the brush (3.75 each). **Nine gaps**, for example droppings on 2.0 mm glass, and 50 mm gaps at 22.5 deg. |
 | **E01** Site and panel | The block is 2318.8 mm wide and 4556 mm long, plus the unknown slope gap. 38.3% of the weight pulls down the slope. **The tilt is not measured:** 1 deg more raises that pull by about 4.2%. |
-| **E02** Stability | The tracks need a friction coefficient of **0.621** (safety factor 1.5), with the brush lifted. Friction above that sets how hard we may brake: 0.84 m/s² at 0.76, nothing at 0.621. So test 1 prefers 0.70, which leaves 0.48 m/s² (Q18). Our best wet value is 0.76, on other glass. **Weight does not add grip:** at four times the pressure, wet friction fell from 0.58 to 0.40 (#16). |
+| **E02** Stability | The tracks need a friction coefficient of **0.621** (safety factor 1.5), with the brush lifted. Friction above that sets how hard we may brake: 0.84 m/s² at 0.76, nothing at 0.621. So test 1 prefers 0.70, which leaves 0.48 m/s² (Q18). Our best wet value is 0.76, on other glass. **At 30 deg, the top of our range (Q19), we need 0.866,** so downforce must help: 24 to 57 N for 20 kg at friction 0.76 to 0.65. **Weight does not add grip:** at four times the pressure, wet friction fell from 0.58 to 0.40 (#16). |
 | **E03** Contact and abrasion | A 20 kg robot presses with 1.9% of the module's safe load. **Sliding grit is the danger:** About 2 mm of skid wears like one gentle brush pass, at any of our example masses. Tracks of 253, 518 and 816 cm² keep 6.2, 12.7 and 20 kg at 3600 Pa. Some published coatings were damaged within 10 to 100 cycles; we need 1520 to 2280 cleanings in 25 years, and up to about 4600 passes where lanes overlap. |
 | **E04** Soiling | A 20 micrometre grain is held by about 6200 times its weight. **Droppings need soaking, not force:** each second of brushing on one spot costs 4.6 passes of wear. Washing the block needs 5.2 to 20.7 kg of water; wetting ten droppings needs 0.25 L. |
 | **E05** Coverage | With the brush at the downhill end (Q10), the top **528 mm** stay unbrushed: **88.5%** of the glass. Four additions reach 100% in our calculation, one of them a short top-edge brush that also reaches the corners. Tracks always slide in a turn, 157 mm on average per 90 deg. Each spot of glass feels 27, 46 and 63 mm of it at 6.2, 12.7 and 20 kg, which wears like 15, 26 and 35 gentle brush passes. It grows with mass because our heavier examples have wider tracks, which stay longer over the same spot; the pressure is the same. |
@@ -51,7 +51,7 @@ For our team and our supervisors, built only from this repository. "E02" is note
 | Q4 | Weights for scoring examples | decided, can be revised | |
 | Q5 | Master data lives in this repo | decided | |
 | Q6 | Coordinate frames | decided | |
-| Q7 | Range of panels, such as tilt 0 to 30 deg | **open** | roof visit, other datasheets, test 1 |
+| Q7 | Range of panels: module size, gaps, lip, height mismatch | **open**, tilt part replaced by Q19 | roof visit, other datasheets |
 | Q8 | Safety factor 1.5; no added weight for grip | decided, brush-sign part replaced by Q9 | |
 | Q9 | Bristles sweep down the slope | **proposed**, motor-reversal part replaced by Q10 | test 2 |
 | Q10 | Brush at the downhill end; robot reverses, never turns around | **proposed** | test 2; a way to change lanes and reach the upper edge |
@@ -63,8 +63,10 @@ For our team and our supervisors, built only from this repository. "E02" is note
 | Q16 | Speeding up and braking limited by measured friction | **proposed** | test 1 |
 | Q17 | Coverage counted over the glass; passes counted with overlap | **proposed** | frame face width (row 19); test 3 |
 | Q18 | Test 1: minimum friction 0.621, preferred 0.70; the measured friction sets the highest speed downhill | **proposed** | test 1; braking test; allowed stopping distance (E10) |
+| Q19 | Panel tilts from 0 to 30 deg | decided | |
+| Q20 | Downforce is required above the tilt where friction alone runs out; the robot measures the tilt itself | **proposed** | test 1; size and energy (E08, E09) |
 
-**Open, without a number yet:** dry or wet cleaning (tests 1, 3, 4), downforce (test 1), lane direction, sideways mechanism and upper edge option (E06, E07).
+**Open, without a number yet:** dry or wet cleaning (tests 1, 3, 4), fan or suction for the downforce (E06), lane direction, sideways mechanism and upper edge option (E06, E07).
 
 ## 6. Proposed design limits (E03)
 
@@ -103,7 +105,7 @@ The ranking is our judgement.
 |---|---|---|---|
 | 1 | **We wear or scratch the coating** | Coating unknown (row 15). Some published coatings were damaged within 10 to 100 cycles; we need up to about 4600 passes where lanes overlap (E03). | Ask the maker. Test 3 before choosing a brush. Soft brush, low force, no skids. |
 | 2 | **We miss full coverage** | 88.5% with Q10, and two tracks cannot change lanes without sliding (E05). | Choose the sideways move and the upper edge option together (E06). |
-| 3 | **We slide on wet or dusty glass** | Need 0.621, prefer 0.70. Wet values are 0.76 (#16) and 0.5275 (#15); none for dusty glass (E02). | Test 1. More contact area, softer rubber, better tread; downforce as backup. |
+| 3 | **We slide on wet or dusty glass** | At MIST we need 0.621 and prefer 0.70; at 30 deg we need 0.866. Wet values are 0.76 (#16) and 0.5275 (#15); none for dusty glass (E02). | Test 1. More contact area, softer rubber, better tread. Downforce above 23.4 to 26.9 deg, depending on the rubber (Q20). If it fails at 30 deg, the safety factor falls to 1.13 to 1.32. |
 | 4 | **We drive off an edge or stick at a gap** | 44 mm to stop at 0.2 m/s with friction 0.76, but 135 mm at 0.65, and no safe braking at 0.621 (E05). If we allow 50 mm, the highest speed is 0.21, 0.17 and 0.11 m/s at 0.76, 0.70 and 0.65. Lip and mismatch NULL. No reference shows our gap at our tilt (E00). | Roof visit, E07, E10. Slow down near edges. |
 | 5 | **Droppings stay on the glass** | No controlled soaking study found. Droppings in one study held 40% quartz (E04). | Test 4. Soak, brush briefly, report what stays. |
 | 6 | **One run needs too much water** | 5.2 to 20.7 kg, against robots of 6.2 to 20 kg (E04). | Test 4 part C. Wet only droppings. Budget in E09. |
@@ -126,7 +128,7 @@ We compared all entries and plans and found 22 points. **All are resolved in the
 | 10 | Lane direction assumed in Q9 to Q11 | Notes say they hold for lanes up and down; direction stays open |
 | 11 | Overlap passes not counted | Test 3 runs to 4600 passes (Q17) |
 | 12, 13 | Glass or module area; slope gap 20 mm | Glass area, frame face as a parameter; gaps of 0, 20 and 60 mm shown |
-| 14 | 30 deg needs 0.866 | Recorded in Q7, with a lower upper tilt for wet cleaning as an open option |
+| 14 | 30 deg needs 0.866 | Recorded in Q7, then settled by Q19 (0 to 30 deg) and Q20 (downforce, proposed) |
 | 15 to 22 | Stale text, cross-references, reading level of #31, reading counts, rounding, symbols, #30, status lines | Corrected; `run_all.py` now also looks for symbols with two meanings |
 
 **Demo, glossary and main README** are corrected too. The demo reaches 100% only with a top-edge brush, which it labels as one option; its main brush alone covers about 89%.
@@ -148,13 +150,13 @@ We compared all entries and plans and found 22 points. **All are resolved in the
 | 4 | #31, UAV cleaning of droppings | our largest gap (E00) | abstract |
 | 5 | Roark's Formulas, chapter 11 | plate formula (E03) | not opened; confirmed by our own solution |
 
-Less urgent: #17, #20, #22, #23, the rain and droppings study, dew, uric acid and bird urine (E04), Dhaka road dust (E03), and three sources of E05.
+Less urgent: the tilt studies of Q19, #17, #20, #22, #23, the rain and droppings study, dew, uric acid and bird urine (E04), Dhaka road dust (E03), and three sources of E05.
 
 ## 11. Next steps
 
 | Order | Step | What it needs |
 |---|---|---|
-| 1 | Confirm or change the proposed decisions Q12 to Q18 | two people, one new to the entries |
+| 1 | Confirm or change the proposed decisions Q12 to Q18 and Q20 | two people, one new to the entries |
 | 2 | Ask the maker about glass type, strength and coating | one letter |
 | 3 | Roof visit; also collect dust and droppings | permission, two people, tools in the measurement plan |
 | 4 | Read priorities 1 to 4 of section 10 | access to two journals and IEEE |
