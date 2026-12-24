@@ -17,7 +17,7 @@ For our team and our supervisors, built only from this repository. "E02" is note
 |---|---|
 | 3D demo of both phases (illustration, not a simulation) | `index.html` |
 | Catalogue, 31 examples | `data/raw/catalogue.csv` |
-| Site and panel file, 69 rows | `data/raw/mist_site_panel.csv` |
+| Site and panel file, 69 rows in five purpose sections | `data/raw/mist_site_panel.csv` |
 | Glossary | `docs/glossary.md` |
 | Notebook, E00 to E05, and decisions Q1 to Q18 | `notebook/` |
 | Measurement plan, 28 items | `docs/measurement_plan.md` |
@@ -26,7 +26,7 @@ For our team and our supervisors, built only from this repository. "E02" is note
 ## 3. How we work
 
 - **Rules:** every entry states its assumptions, gives a source for each number or marks it "assumed", and lists what is open. Unknown values stay NULL.
-- **Checks:** scripts recompute the numbers (386 claims, all pass). `notebook/checks/mutation_test.py` plants one error per entry in a copy of the repo, and all six are caught. Checks prove arithmetic, not judgement. No entry is "audited" by a second person yet.
+- **Checks:** scripts recompute the numbers (389 claims, all pass). `notebook/checks/mutation_test.py` plants one error per entry in a copy of the repo, and all six are caught. Checks prove arithmetic, not judgement. No entry is "audited" by a second person yet.
 - **Sources:** each states how much we read. "Abstract only" means we know the claim but not the method, so it may guide us but not settle a design value.
 - **Master data:** the two files in `data/raw/`, edited only there (Q5).
 

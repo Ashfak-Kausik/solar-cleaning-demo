@@ -81,6 +81,19 @@ def main():
             status[42] == "stated by the site technician, to be measured"
             and "technician" in site[42]["Status"])
 
+    order = list(site)  # file order
+    purpose = [x["Purpose"] for x in site.values()]
+    sections = {"A Robot design": 30, "B Checking the result": 15, "C Deployment and operations": 11,
+                "D Lab test rig": 3, "E Panel identity and reference": 10}
+    r.claim("the site file has rows 1 to 69 once each, sorted into its five purpose sections",
+            sorted(order) == list(range(1, 70)) and purpose == [p for p, n in sections.items() for _ in range(n)])
+    r.claim("the parameter table follows the order and the purpose of the site file",
+            [int(t[6]) for t in table] == [n for n in order if n in status]
+            and all(site[int(t[6])]["Purpose"][0] == t[7] for t in table))
+    glossary = (ROOT / "docs/glossary.md").read_text(encoding="utf-8")
+    r.claim("the glossary explains the Purpose column and all five sections", "| Purpose |" in glossary
+            and all(f"| {p} |" in glossary for p in sections))
+
     # Derived quantities: computed value, value in the entry, value in the CSV
     def stated(symbol):
         """Bold result in the first table row that starts with this symbol."""

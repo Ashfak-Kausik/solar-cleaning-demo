@@ -12,7 +12,8 @@ We explain here the words, columns and status labels in `data/raw/mist_site_pane
 
 | Term | What it means | Example |
 |---|---|---|
-| # | Row number. Lets us point to a fact quickly in chat or meetings. | "Let's check row 18" |
+| # | Row number. Lets us point to a fact quickly in chat or meetings. It stays with its fact for good, so the numbers in the file do not run in order. | "Let's check row 18" |
+| Purpose | What we use the fact for. The file is sorted by it, in five sections, A to E. See "Purpose" below. | A Robot design |
 | Group | Which part of our problem the fact belongs to (panel, mechanical, site, and so on). See "Groups" below. | Mechanical |
 | Parameter | The name of the quantity or fact. | Frame lip height above glass |
 | Value | The number or description. NULL means we need the value but have not found or measured it yet. | 2278 / NULL |
@@ -21,6 +22,18 @@ We explain here the words, columns and status labels in `data/raw/mist_site_pane
 | Status | How far we can trust the value: who or what gave it to us. See "Status" below. | Datasheet |
 | Source | Exactly where we got the value, so any of us can go back and check it. | 580 to 600 W datasheet |
 | Why it matters / notes | How this value affects our robot design, or what we still have to do about it. | "Step our tracks must cross at every module edge" |
+
+## Purpose (the five sections of the file)
+
+Every row belongs to one section, the one where we need it most. The section tells us who should care about the row, not how far to trust it (that is "Status").
+
+| Term | What it means | Example |
+|---|---|---|
+| A Robot design | Facts that shape the robot itself: panel size, tilt, gaps, frame, glass, loads, friction and temperatures. | Row 42: tilt |
+| B Checking the result | Facts that we need to show that cleaning worked and did no harm: power, voltage, current, temperature corrections, soiling loss and the scratch test. | Row 32 and the other electrical rows |
+| C Deployment and operations | Facts about using the robot on the roof: table heights and length, aisles, the second site and how often we clean. | Row 57: cleaning cycle |
+| D Lab test rig | Facts that we need to build our test rig from a spare module: its weight, its mounting holes and how many spares we have. | Row 20: mounting holes |
+| E Panel identity and reference | Which panel it is, and facts that we keep for reference. | Row 2: model |
 
 ## Groups
 

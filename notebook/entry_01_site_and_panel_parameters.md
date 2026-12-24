@@ -68,7 +68,7 @@ Two quick checks by eye. The panel y axis becomes $(0, \cos\theta, \sin\theta)$ 
 
 ## Step 1: What we know, and how well
 
-The table shows the parameters that the robot needs, read from `data/raw/mist_site_panel.csv`. "Row" is the row number in that file. We leave out the electrical data, the cables and the junction box because the robot does not touch them.
+The table shows the parameters that the robot needs, read from `data/raw/mist_site_panel.csv`. "Row" is the number (#) in that file, and "Purpose" is its section there: A robot design, B checking the result, C deployment and operations, D lab test rig, E panel identity and reference. The rows stand in file order. We leave out the electrical data, the cables and the junction box because the robot does not touch them.
 
 The status tells us how far to trust a value:
 
@@ -82,36 +82,36 @@ The status tells us how far to trust a value:
 | NULL | we do not know it yet |
 
 <!-- parameters start -->
-| Symbol | Meaning | Value | Unit | Status | Source | Row |
-|---|---|---|---|---|---|---|
-| $L$ | module length | 2278 | mm | datasheet | Both datasheet versions | 7 |
-| $W$ | module width | 1134 | mm | datasheet | Both datasheet versions | 8 |
-| $t_f$ | module thickness (frame height) | 30 | mm | datasheet | Both datasheet versions | 9 |
-| $m_m$ | module mass | 32.1 (580 to 600 W sheet) / 31.1 (585 to 605 W sheet) | kg | datasheet, two versions differ | Two datasheet versions | 10 |
-| $t_g$ | front glass thickness | 2 | mm | datasheet | Both datasheet versions | 13 |
-| $t_b$ | back glass thickness | 2 | mm | datasheet | Both datasheet versions | 14 |
-| none | glass type and anti-reflective (AR) coating, a thin layer that lets in more light | NULL | none | NULL | none yet | 15 |
-| none | frame material | Aluminium, silver anodized | none | datasheet | Both datasheet versions | 16 |
-| none | frame profile (shape of its cross-section) | NULL | mm | NULL | none yet | 17 |
-| $h_l$ | frame lip height, how far the frame stands above the glass | NULL | mm | NULL | none yet | 18 |
-| $b_f$ | frame face width, the part of the frame seen from the front | NULL | mm | NULL | none yet | 19 |
-| $p_t$ | front load in the test, even pressure | 5400 | Pa | datasheet | Both datasheet versions | 21 |
-| $p_{t,b}$ | back load in the test, even pressure | 2400 | Pa | datasheet | Both datasheet versions | 22 |
-| $p_d$ | front design load | 3600 | Pa | derived | 5400 / 1.5 | 23 |
-| $p_{d,b}$ | back design load | 1600 | Pa | derived | 2400 / 1.5 | 24 |
-| $T_{op}$ | operating temperature range of the module | -40 to +85 | deg C | datasheet | 585 to 605 W sheet | 28 |
-| NMOT | nominal module operating temperature, typical in normal outdoor use | 41 +/- 2 | deg C | datasheet | 580 to 600 W sheet | 29 |
-| $T_g$ | glass surface temperature at midday | NULL | deg C | NULL | none yet | 30 |
-| $\theta$ | tilt | 22.5 | deg | stated by the site technician, to be measured | Site technician, 23 Dec 2026 | 42 |
-| none | table layout | 2 modules high, portrait (to confirm) | none | photo, to be confirmed | Site photos | 43 |
-| $N_x$ | modules per table along the row | NULL | modules | NULL | none yet | 44 |
-| $g_x$ | row gap, between modules in a row | ~50.8 (2 in) | mm | our measurement (approx) | our measurement | 45 |
-| $g_y$ | slope gap, between upper and lower module | NULL | mm | NULL | none yet | 46 |
-| $h_1$ | height of the lower edge above the roof | NULL | mm | NULL | none yet | 47 |
-| $h_2$ | height of the upper edge above the roof | NULL | mm | NULL | none yet | 48 |
-| none | clamps on the glass side | None visible; modules appear bolted to rails underneath (to confirm) | none | photo, to be confirmed | Site photos | 49 |
-| $a$ | aisle width between tables | NULL | mm | NULL | none yet | 50 |
-| $\delta_m$ | height mismatch between neighbouring modules | NULL | mm | NULL | none yet | 51 |
+| Symbol | Meaning | Value | Unit | Status | Source | Row | Purpose |
+|---|---|---|---|---|---|---|---|
+| $L$ | module length | 2278 | mm | datasheet | Both datasheet versions | 7 | A |
+| $W$ | module width | 1134 | mm | datasheet | Both datasheet versions | 8 | A |
+| $t_f$ | module thickness (frame height) | 30 | mm | datasheet | Both datasheet versions | 9 | A |
+| $\theta$ | tilt | 22.5 | deg | stated by the site technician, to be measured | Site technician, 23 Dec 2026 | 42 | A |
+| none | table layout | 2 modules high, portrait (to confirm) | none | photo, to be confirmed | Site photos | 43 | A |
+| $g_x$ | row gap, between modules in a row | ~50.8 (2 in) | mm | our measurement (approx) | our measurement | 45 | A |
+| $g_y$ | slope gap, between upper and lower module | NULL | mm | NULL | none yet | 46 | A |
+| $\delta_m$ | height mismatch between neighbouring modules | NULL | mm | NULL | none yet | 51 | A |
+| none | clamps on the glass side | None visible; modules appear bolted to rails underneath (to confirm) | none | photo, to be confirmed | Site photos | 49 | A |
+| $t_g$ | front glass thickness | 2 | mm | datasheet | Both datasheet versions | 13 | A |
+| none | glass type and anti-reflective (AR) coating, a thin layer that lets in more light | NULL | none | NULL | none yet | 15 | A |
+| none | frame material | Aluminium, silver anodized | none | datasheet | Both datasheet versions | 16 | A |
+| none | frame profile (shape of its cross-section) | NULL | mm | NULL | none yet | 17 | A |
+| $h_l$ | frame lip height, how far the frame stands above the glass | NULL | mm | NULL | none yet | 18 | A |
+| $b_f$ | frame face width, the part of the frame seen from the front | NULL | mm | NULL | none yet | 19 | A |
+| $p_t$ | front load in the test, even pressure | 5400 | Pa | datasheet | Both datasheet versions | 21 | A |
+| $p_d$ | front design load | 3600 | Pa | derived | 5400 / 1.5 | 23 | A |
+| $T_{op}$ | operating temperature range of the module | -40 to +85 | deg C | datasheet | 585 to 605 W sheet | 28 | A |
+| NMOT | nominal module operating temperature, typical in normal outdoor use | 41 +/- 2 | deg C | datasheet | 580 to 600 W sheet | 29 | A |
+| $T_g$ | glass surface temperature at midday | NULL | deg C | NULL | none yet | 30 | A |
+| $N_x$ | modules per table along the row | NULL | modules | NULL | none yet | 44 | C |
+| $h_1$ | height of the lower edge above the roof | NULL | mm | NULL | none yet | 47 | C |
+| $h_2$ | height of the upper edge above the roof | NULL | mm | NULL | none yet | 48 | C |
+| $a$ | aisle width between tables | NULL | mm | NULL | none yet | 50 | C |
+| $m_m$ | module mass | 32.1 (580 to 600 W sheet) / 31.1 (585 to 605 W sheet) | kg | datasheet, two versions differ | Two datasheet versions | 10 | D |
+| $t_b$ | back glass thickness | 2 | mm | datasheet | Both datasheet versions | 14 | E |
+| $p_{t,b}$ | back load in the test, even pressure | 2400 | Pa | datasheet | Both datasheet versions | 22 | E |
+| $p_{d,b}$ | back design load | 1600 | Pa | derived | 2400 / 1.5 | 24 | E |
 <!-- parameters end -->
 
 Three things stand out:
