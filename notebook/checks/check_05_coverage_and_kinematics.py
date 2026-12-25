@@ -430,6 +430,23 @@ def main():
     r.claim("prototype roller of 1090 mm: 22 mm and 12 mm left at the sides, and two lanes cannot cover the block",
             f"leaves {side:.0f} mm of the module" in note and f"{side - BF:.0f} mm of glass stay dirty" in note
             and f"reach {2 * 1090} mm" in note and f"has {2 * (W - 2 * BF):.0f} mm of glass" in note and 2 * 1090 < 2 * (W - 2 * BF) <= 3 * 1090)
+    # Prototype with the front brush only: rollers 480 mm from the middle, tracks of 300 or 450 mm
+    dirty = [ME + length / 2 + 480 - WB / 2 for length in (300, 450)]
+    stated = [row[1] for row in table(entry, "strip")]
+    alone = covered([(0, B, 0, S - dirty[0])], W, L)
+    q29 = decisions.split("### Q29.")[1].split("\n### ")[0]
+    r.claim("top strip without a back brush: 658 mm, 733 mm with longer tracks, 85.6% coverage", [f"{dirty[0]:.0f}", f"{dirty[1]:.0f}", f"{100 * alone:.1f}%"] == stated
+            and "**658 mm**" in q29 and "733 mm" in q29 and f"about **{100 * (1 - alone):.0f}% of the glass**" in q29)
+    r.claim("with the back brush at the upper edge the tracks stay 330 mm away and the front brush starts 938 mm down",
+            480 - 150 == 330 and round(2 * 480 - WB / 2) == 938 and "**938 mm**" in q29 and "330 mm" in q29 and "330 mm" in note and 680 / 2 - ME - 150 == 140)
+    flush = [(x - 592.5, x + 592.5, 0, S) for x in lanes(B, 1185)]
+    centred = [(x - 592.5, x + 592.5, 0, S) for x in (W / 2, B - W / 2)]
+    angle = lambda gap, run: f"{math.degrees(math.asin(gap / run)):.1f}"
+    spare = 1185 - (W - 2 * BF)
+    r.claim("a roller of 1185 mm covers the block in two lanes, flush or centred", len(flush) == 2 and min(covered(flush, W, L), covered(centred, W, L)) > 0.999999)
+    r.claim("heading limits of the 1185 mm roller: 0.8, 0.1 and 0.9 deg", [row[1] for row in table(entry, "heading")]
+            == [angle(2 * 1185 - B, S - ME - 150 - 480), angle(BF, S), angle(spare, S)] and spare / 2 == 35.5
+            and f"{(3 * 1090 - B) / 2:.0f}" == "476" and "overlap by 476 mm" in note)
     return r.exit_code()
 
 

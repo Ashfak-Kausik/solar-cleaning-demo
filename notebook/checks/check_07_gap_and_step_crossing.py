@@ -56,9 +56,9 @@ def ratio(length, gap, load_at, step=2.0, points=1200):
     return worst
 
 
-def needed(angle, tilt, share=0.0, length=LT):
+def needed(angle, tilt, share=0.0):
     """Friction up the slope: (1 - s) m + s (m - k) / (1 + m k) = q with k = tan(angle), a quadratic in m."""
-    s, k = 0.5 - centre(tilt, share) / length, math.tan(t(angle))
+    s, k = 0.5 - centre(tilt, share) / LT, math.tan(t(angle))
     q = math.sin(t(tilt)) / (math.cos(t(tilt)) + share)
     a, b, c = (1 - s) * k, 1 - q * k, -(q + s * k)
     return N * (-c if a == 0 else (-b + math.sqrt(b * b - 4 * a * c)) / (2 * a))
@@ -230,17 +230,24 @@ def main():
     q21 = decisions.split("### Q21.")[1].split("\n### ")[0]
     r.claim("Q21 stays proposed and carries this result", "Status: **proposed**" in q21 and "Entry 07 widens the lead of B" in q21 and "not 15" in q21)
 
-    # Revision note of 2026-12-25: tracks of 300 and 220 mm at 25 deg, 15.27 kg
+    # Revision note of 2026-12-25: tracks of 300 and 220 mm at 25 deg, 15.27 kg, centre of mass 72 mm high
     short = table(entry, "short")
     weight, c, s = 15.27 * G_ACC, math.cos(t(25)), math.sin(t(25))
-    r.claim("prototype: shortest lengths for a gap of 60 mm are 260 and 136 mm, so 300 and 220 mm bridge it",
-            same(2 * (60 + N * centre(25)), short[0][1]) and same(2 * (60 + N * HC * 0.48 / G_ACC / c), short[0][2])
+    low = 72 * math.tan(t(25))  # mm, the load acts this far downhill of the middle
+    r.claim("prototype: shortest lengths for a gap of 60 mm are 221 and 132 mm, so 300 and 220 mm bridge it",
+            same(2 * (60 + N * low), short[0][1]) and same(2 * (60 + N * 72 * 0.48 / G_ACC / c), short[0][2])
             and float(short[0][1]) < 300 and float(short[0][2]) < 220)
-    main_peak = weight * c / 0.036 * ratio(300, 50.8, centre(25))
-    crossed_peak = weight * (c / 2 + HC * s / 300) / 0.0154 * ratio(220, 50.8, 0)
-    r.claim("prototype: about 18 kPa under both track sets over the row gap", all(
-        abs(p / 1000 / float(x) - 1) < 0.05 for p, x in ((main_peak, short[1][1]), (crossed_peak, short[1][2]))), f"{main_peak:.0f}, {crossed_peak:.0f} Pa")
-    r.claim("prototype: a lip of 5.9 mm at 25 deg needs 0.81", same(needed(9 + math.degrees(math.atan(5.9 / 300)), 25, length=300), short[2][1]) and float(short[2][1]) > 0.76)
+    main_peaks = [weight * c / 36 * ratio(300, g, low) for g in (20, 60)]  # kPa
+    crossed_peak = weight * (c / 2 + 72 * s / 590) / 15.4 * ratio(220, 50.8, 0)
+    r.claim("prototype: main tracks 8 and 17 kPa over a slope gap of 20 and 60 mm",
+            f"{main_peaks[0]:.0f} for 20 mm, {main_peaks[1]:.0f} for 60 mm" == short[1][1], f"{main_peaks[0]:.1f}, {main_peaks[1]:.1f} kPa")
+    r.claim("prototype: crossed tracks about 15 kPa over the row gap", f"{crossed_peak:.0f} for 50.8 mm" == short[1][2], f"{crossed_peak:.1f} kPa")
+    long = [weight * c / 58.5 * ratio(450, g, low) for g in (20, 60)]
+    r.claim("prototype: tracks of 450 mm would see about 4 and 6 kPa", [round(x) for x in long] == [4, 6] and "about 4 kPa at 20 mm and 6 kPa at 60 mm" in entry)
+    k, share = math.tan(t(9) + math.atan(5.9 / 300)), 0.5 - low / 300
+    x = 0.82 / N  # both sides of the balance at the stated friction
+    r.claim("prototype: a lip of 5.9 mm at 25 deg needs 0.82", short[2][1] == "0.82"
+            and abs((1 - share) * x + share * (x - k) / (1 + x * k) - math.tan(t(25))) < 0.004)
 
     # Writing rules
     r.claim("no em or en dashes", not re.search("[\u2012-\u2015\u2212]", entry))

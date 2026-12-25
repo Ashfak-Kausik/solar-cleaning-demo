@@ -14,18 +14,20 @@ Our main concept is now a **small tracked prototype in the style of the Teinnova
 | Q24 | It changes lanes by itself on crossed tracks and never turns on the glass. The UAV does not move it between lanes |
 | Q25 | Mass up to 15 kg. **Not met:** 15.27 kg before wiring, fittings and screws (from the 3D model) |
 | Q26 | Rated for 25 deg. 30 deg is a later goal, and downforce (Q20) is deferred |
-| Q27 | Water by hose, no tank. Dry cleaning, water only on droppings (Q22) |
+| Q27 | Water by hose, no tank. Dry cleaning at every tilt, water only on droppings (Q22) |
 
-Q28 (brush units) is proposed. Q29 (job of the back brush) is open.
+Proposed: Q28 (brush units, with a roller of about 1185 mm for two lanes) and Q29 (the back brush stays lifted, and works only on the top strip and on wet droppings).
 
 ## What is open
 
-1. **Tracks too small.** At 25 deg the main tracks need about 729 cm², and the model has 360. The crossed tracks need about 494 and have 308 (E03, with an assumed centre of mass and track spacing). Over a gap the peak reaches about 18 kPa (E07).
-2. **Thin grip.** At 25 deg we need 0.70 before braking, and our best wet value is 0.76. A full hose could raise the need to about 0.80 (estimate, E02).
-3. **The back brush** may throw dust at our own tracks (Q29), and the model has no brush lift, which Q12 asks for.
-4. **Water:** one valve for both bars cannot wet a single dropping (Q22 against Q27). Hose length and tap pressure are not known.
-5. **Coverage** must be computed again. The roller of 1090 mm is narrower than a module, so we need at least three lanes (E05).
-6. **Brush force:** about 4 to 6 N per brush (estimate) may be too light for droppings (Q28).
+1. **Tracks too small.** At 25 deg the main tracks need about 630 cm², and the model has 360. The crossed tracks need about 420 and have 308 (E03). We propose main tracks of 2 x 65 x 450 mm, which carry about 16.4 kg, but then the layout must change (Q15).
+2. **Pressure at the row gap.** Under the crossed tracks it peaks at about 15 kPa, if the tracks are stiff (E07). The main tracks cross only the slope gap, which is still NULL.
+3. **Thin grip.** At 25 deg we need 0.70 as a minimum and 0.78 with room for braking. Our best wet value is 0.76, so wet runs need a lower speed or tilt until test 1 is done (Q26). A full hose could raise the minimum to about 0.80 (estimate, E02).
+4. **The back brush** is needed: without it the top 658 mm, about 14% of the glass, stay dirty (E05). But it sweeps dust towards our own tracks (Q29, test 7).
+5. **Straight driving.** Two lanes allow only about 0.9 deg of heading error, if each lane is centred on its module (E05).
+6. **Water:** hose drag, hose length and tap pressure are not known. One valve per bar is proposed (Q27).
+7. **Brush force:** about 4 to 6 N per brush (estimate) may be too light for droppings (Q28).
+8. **For our supervisors:** who connects the hose in Phase 2, and what the UAV then still supplies (Q27).
 
 ## Safety findings from the 3D model review (all still open)
 
@@ -39,7 +41,7 @@ Q28 (brush units) is proposed. Q29 (job of the back brush) is open.
 | 6 | A fixed safety line goes slack. We need a self-retracting one. |
 | 7 | There are 12 V parts on a 24 V battery, and thin wires without their own fuses. |
 
-Also, the raised hoods make it **easier to reach the spinning roller**. **No run on a slope before findings 1 to 6 are closed, and no power before finding 7 is closed** (our proposal).
+Also, the raised hoods make it **easier to reach the spinning roller**. **No run on a slope before findings 1 to 6 are closed, and no power before finding 7 is closed.** This is our rule.
 
 ## Next steps
 
@@ -47,4 +49,4 @@ Also, the raised hoods make it **easier to reach the spinning roller**. **No run
 2. Track size and mass list, then E08 and E09.
 3. Test 1 with the real track rubber at 25 deg, then tests 6 to 10 ([test plan](test_plan.md)).
 
-Our scripts recompute the numbers of the notebook (503 claims, all pass), and all 20 planted errors are caught.
+Our scripts recompute the numbers of the notebook (512 claims, all pass), and all 29 planted errors are caught.

@@ -10,11 +10,11 @@ We build a cleaner robot that cleans a 2 x 2 block of MIST rooftop panels (Astro
 
 A **small tracked prototype** in the style of the Teinnova SR1 (Q23), not a final design:
 
-- a tracked car of about 680 x 330 mm (from the 3D model), with one roller brush unit at the front (downhill) and one at the back (uphill). The job of the back brush is still open (Q29);
+- a tracked car of about 680 x 330 mm (from the 3D model), with one roller brush unit at the front (downhill) and one at the back (uphill). The back brush stays lifted and works only on the top strip and on wet droppings (Q29, proposed);
 - it holds by friction only, without fans or suction cups, and is **rated for 25 deg**. Our full target range stays 0 to 30 deg (Q19, Q26);
 - it changes lanes by itself on crossed tracks and never turns on the glass (Q24);
 - **mass target: up to 15 kg. Not met yet:** the 3D model is 15.27 kg before wiring, fittings and screws (Q25);
-- **water comes through a hose,** with no tank on board. We clean dry and use water only on droppings (Q22, Q27).
+- **water comes through a hose,** with no tank on board. We clean dry at every tilt in our range and use water only on droppings (Q22, Q27).
 
 ## What "done" means
 
@@ -25,7 +25,7 @@ A **small tracked prototype** in the style of the Teinnova SR1 (Q23), not a fina
 
 ## Role of the UAV (Phase 2)
 
-The UAV places the robot on the block, and picks it up at the end or after a fault. It **never moves the robot between lanes** and does not carry it back for each refill (Q24). Open: what it still supplies if water comes by hose (Q27).
+The UAV places the robot on the block, and picks it up at the end or after a fault. It **never moves the robot between lanes** and does not carry it back for each refill (Q24). Open, for our supervisors: who connects the hose, and what the UAV still supplies if water comes by hose (Q27).
 
 ## Out of scope for now
 
@@ -36,9 +36,10 @@ UAV carrying and docking, and other refinements. We keep them in mind but do not
 The three open decisions of revision 0.1 now have answers: which example we follow (Q23), dry or wet (Q22, Q27), and how the robot holds on (friction, Q26). Open now:
 
 1. The tracks are too small for our pressure limit (Q15), and the mass is above the target (Q25).
-2. The job of the back brush (Q29) and the brush force (Q28).
+2. The roller length and the brush force (Q28), and whether the back brush harms our tracks (Q29).
 3. The hose: drag, weight, length and water pressure (Q27).
-4. How the robot holds when it stops or loses power: the model has no brake.
+4. Safety: no run on a slope until safety findings 1 to 6 of the [status review](status_review_2026-12-25.md) are closed, and no power until finding 7 is closed.
+5. How the robot holds when it stops or loses power: the model has no brake.
 
 ## Source of facts
 

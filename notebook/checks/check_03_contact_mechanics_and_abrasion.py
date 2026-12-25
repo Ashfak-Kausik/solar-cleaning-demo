@@ -266,7 +266,7 @@ def main():
     r.claim("every reference is cited and listed", cited == listed, str(sorted(listed)))
     # Revision note of 2026-12-25: tracks of the 3D model (Q23), with the method of Step 1.
     # The highest pressure comes from the moment about the middle of the track, not from the formula.
-    robot, centre = 15.27 * G_ACC, 0.100
+    robot, centre = 15.27 * G_ACC, 0.072
 
     def tracks25(deg, length_, width_, weight=robot):
         """Mean and highest pressure in Pa of two tracks, sizes in m."""
@@ -285,15 +285,19 @@ def main():
         wrong += [(deg, round(v, 1), x) for v, x in zip(want, row[1:], strict=True) if abs(v - float(x)) > 0.51]
     r.claim("prototype track table: pressures and areas by the method of Step 1", not wrong, str(wrong or ""))
     s25, c25 = math.sin(math.radians(25)), math.cos(math.radians(25))
-    lower = robot * (c25 / 2 + centre * s25 / 0.300) / (0.070 * 0.220)
-    r.claim("crossed tracks of the prototype: 4864 Pa level, 5778 Pa for the lower one, 494 cm2 needed", round(robot / (2 * 0.070 * 0.220)) == 4864
-            and round(lower) == 5778 and round(308 * lower / load_limit) == 494 and all(x in entry for x in ("is 4864 Pa", "carries 5778 Pa", "about 494 cm²")))
+    lower = robot * (c25 / 2 + centre * s25 / 0.590) / (0.070 * 0.220)
+    r.claim("crossed tracks of the prototype: 4864 Pa level, 4910 Pa for the lower one, 420 cm2 needed", round(robot / (2 * 0.070 * 0.220)) == 4864
+            and round(lower) == 4910 and round(308 * lower / load_limit) == 420 and all(x in entry for x in ("is 4864 Pa", "carries 4910 Pa", "about 420 cm²")))
     q15, q25 = (decisions.split(f"### Q{i}.")[1].split("\n### ")[0] for i in (15, 25))
     light = 360 * tracks25(25, 0.300, 0.060, 15 * G_ACC)[1] / load_limit
-    r.claim("Q15 and Q25 quote these areas as an open problem", "OPEN PROBLEM" in q15 and "**729 cm²** instead of 360" in q15 and "about 494 cm²" in q15
-            and round(light) == 716 and "716 cm²" in q15 and "716 cm²" in q25 and "NOT met" in q25)
-    r.claim("the other ways out are right: 493 mm at 60 mm width, or about 7.5 kg", abs(tracks25(25, 0.493, 0.060)[1] - load_limit) < 10
-            and f"{15.27 * load_limit / tracks25(25, 0.300, 0.060)[1]:.1f}" == "7.5" and "tracks 493 mm long" in entry and "about 7.5 kg" in entry)
+    r.claim("Q15 and Q25 quote these areas as an open problem", "OPEN PROBLEM" in q15 and "**630 cm²** instead of 360" in q15 and "about 420 cm²" in q15
+            and round(light) == 619 and "619 cm²" in q15 and "619 cm²" in q25 and "NOT met" in q25)
+    spread = [round(360 * (tracks25(25, 0.300, 0.060)[0] + (tracks25(25, 0.300, 0.060)[1] - tracks25(25, 0.300, 0.060)[0]) * x / 72) / load_limit) for x in (62, 82)]
+    r.claim("a centre of mass 10 mm lower or higher gives 595 to 666 cm2, and 360 cm2 carry 8.7 kg", spread == [595, 666]
+            and f"{15.27 * load_limit / tracks25(25, 0.300, 0.060)[1]:.1f}" == "8.7" and all("595 to 666 cm²" in x and "8.7 kg" in x for x in (entry, q15)))
+    longer = tracks25(25, 0.450, 0.065)[1]
+    r.claim("proposed tracks of 2 x 65 x 450 mm: 585 cm2, 3360 Pa, up to 16.4 kg at 25 deg", 2 * 65 * 450 / 100 == 585 and round(longer) == 3360
+            and f"{15.27 * load_limit / longer:.1f}" == "16.4" and all(all(v in x for v in ("585 cm²", "3360 Pa", "16.4 kg")) for x in (entry, q15)))
     return r.exit_code()
 
 

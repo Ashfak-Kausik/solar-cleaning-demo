@@ -25,6 +25,8 @@ SITE = "data/raw/mist_site_panel.csv"
 
 E02 = "notebook/entry_02_static_stability_on_inclined_surface.md"
 E03 = "notebook/entry_03_contact_mechanics_and_abrasion.md"
+E05 = "notebook/entry_05_coverage_and_kinematics.md"
+DEC = "notebook/decisions.md"
 E07 = "notebook/entry_07_gap_and_step_crossing.md"
 
 # entry, what we plant, file, correct text, planted text, words in the claim that must fail
@@ -47,16 +49,25 @@ MUTATIONS = [
     ("02", "the friction to hold at 25 deg is changed from 0.466 to 0.446", E02, "($n$ = 1) | 0.466 |", "($n$ = 1) | 0.446 |", "rated 25 deg"),
     ("02", "the braking left at 25 deg is changed from 0.36 to 0.63", E02, "about 0.36 m/s² is left", "about 0.63 m/s² is left", "leaves 0.36"),
     ("02", "the pull of the hose is changed from 9.4 to 4.9 N", E02, "9.4 N down the slope", "4.9 N down the slope", "hose estimate"),
-    ("03", "the track area at 25 deg is changed from 729 to 629 cm2", E03, "| 7288 | 729 |", "| 7288 | 629 |", "prototype track table"),
-    ("03", "the pressure under the lower crossed track is changed from 5778 to 3578 Pa", E03, "carries 5778 Pa", "carries 3578 Pa", "crossed tracks of the prototype"),
-    ("03", "Q15 asks for 279 cm2 instead of 729", "notebook/decisions.md", "**729 cm²** instead of 360", "**279 cm²** instead of 360", "Q15 and Q25"),
-    ("03", "the longer track is changed from 493 to 393 mm", E03, "tracks 493 mm long", "tracks 393 mm long", "other ways out"),
+    ("03", "the track area at 25 deg is changed from 630 to 530 cm2", E03, "| 6304 | 630 |", "| 6304 | 530 |", "prototype track table"),
+    ("03", "the pressure under the lower crossed track is changed from 4910 to 3510 Pa", E03, "carries 4910 Pa", "carries 3510 Pa", "crossed tracks of the prototype"),
+    ("03", "Q15 asks for 360 cm2 instead of 630", "notebook/decisions.md", "**630 cm²** instead of 360", "**360 cm²** instead of 360", "Q15 and Q25"),
+    ("03", "the range for the centre of mass is changed from 666 to 606 cm2", E03, "595 to 666 cm²", "595 to 606 cm²", "10 mm lower or higher"),
+    ("03", "the mass on the proposed tracks is changed from 16.4 to 18.4 kg", E03, "up to about 16.4 kg", "up to about 18.4 kg", "proposed tracks"),
+    ("02", "the tilt for wet runs in Q26 is changed from 24.4 to 26.4 deg", DEC, "a tilt up to 24.4 deg", "a tilt up to 26.4 deg", "wet runs"),
+    ("02", "Q27 no longer says that we clean dry at every tilt", DEC, "**We clean dry at every tilt in our range, and use water only on droppings** (Q22)", "**We clean wet on flat panels** (Q22)", "both say"),
     ("04", "the brush force per metre is changed from 5.5 to 6.5 N/m", "notebook/entry_04_soiling_and_removal.md", "3.7 to 5.5 N/m", "3.7 to 6.5 N/m", "prototype brush"),
     ("05", "the strip beside the roller is changed from 22 to 12 mm", "notebook/entry_05_coverage_and_kinematics.md",
      "leaves 22 mm of the module", "leaves 12 mm of the module", "prototype roller"),
-    ("07", "the shortest main track is changed from 260 to 360 mm", E07, "(mm) | 260 |", "(mm) | 360 |", "shortest lengths"),
-    ("07", "the peak pressure over the gap is changed from 18 to 8 kPa", E07, "(kPa) | 18 |", "(kPa) | 8 |", "about 18 kPa"),
-    ("07", "the friction on a lip is changed from 0.81 to 0.71", E07, "up the slope | 0.81 |", "up the slope | 0.71 |", "lip of 5.9 mm"),
+    ("05", "the dirty strip at the top is changed from 658 to 528 mm", E05, "upper edge (mm) | 658 |", "upper edge (mm) | 528 |", "top strip"),
+    ("05", "the strip of the back brush in Q29 is changed from 938 to 638 mm", DEC, "**938 mm**", "**638 mm**", "938 mm down"),
+    ("05", "the module width in the site file is changed from 1134 to 1234 mm", SITE, ",1134,mm,", ",1234,mm,", "covers the block in two lanes"),
+    ("05", "the heading limit of centred lanes is changed from 0.9 to 1.9 deg", E05, "each lane by itself | 0.9 |", "each lane by itself | 1.9 |", "heading limits"),
+    ("07", "the shortest main track is changed from 221 to 321 mm", E07, "(mm) | 221 |", "(mm) | 321 |", "shortest lengths"),
+    ("07", "the peak under the main tracks is changed from 8 to 3 kPa", E07, "(kPa) | 8 for 20 mm", "(kPa) | 3 for 20 mm", "main tracks 8 and 17"),
+    ("07", "the peak under the crossed tracks is changed from 15 to 5 kPa", E07, "| 15 for 50.8 mm |", "| 5 for 50.8 mm |", "about 15 kPa"),
+    ("07", "the peak under tracks of 450 mm is changed from 6 to 3 kPa", E07, "6 kPa at 60 mm", "3 kPa at 60 mm", "tracks of 450 mm"),
+    ("07", "the friction on a lip is changed from 0.82 to 0.72", E07, "up the slope | 0.82 |", "up the slope | 0.72 |", "lip of 5.9 mm"),
 ]
 
 

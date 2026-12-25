@@ -6,20 +6,20 @@ Status: checked. Date: 2026-12-24. Check script: `checks/check_03_contact_mechan
 
 ## Revision note, 2026-12-25
 
-**The tracks of our 3D model are too small for limit L4.** We put the model (Q23) into the method of Step 1: 15.27 kg, main tracks of 2 x 60 x 300 mm = 360 cm² (all from the 3D model), and a centre of mass 100 mm above the glass (**assumed**, not read from the model).
+**The tracks of our 3D model are too small for limit L4.** We put the model (Q23) into the method of Step 1: 15.27 kg, main tracks of 2 x 60 x 300 mm = 360 cm² (all from the 3D model), and a centre of mass about 72 mm above the glass (estimate, +/- 10 mm). *Updated later the same day:* the first version assumed 100 mm.
 
 <!-- proto start -->
 | Tilt (deg) | Mean pressure (Pa) | Highest pressure (Pa) | Area for 3600 Pa, track of 300 mm (cm²) | Width of each track (mm) | Area, track of 400 mm (cm²) |
 |---|---|---|---|---|---|
 | 0 | 4161 | 4161 | 416 | 69 | 416 |
-| 22.5 | 3844 | 7029 | 703 | 117 | 623 |
-| 25 | 3771 | 7288 | 729 | 121 | 641 |
-| 30 | 3604 | 7765 | 776 | 129 | 672 |
+| 22.5 | 3844 | 6137 | 614 | 102 | 556 |
+| 25 | 3771 | 6304 | 630 | 105 | 567 |
+| 30 | 3604 | 6600 | 660 | 110 | 585 |
 <!-- proto end -->
 
-- **At the rated 25 deg we need 729 cm², about twice what the model has.** Scaling our old result (253 cm² for 6.2 kg) gives about 624 cm². That is right only for tracks of 400 mm at 22.5 deg. A shorter track has a higher peak.
-- Alternatives at 25 deg: tracks 493 mm long and 60 mm wide, or a mass of about 7.5 kg on today's tracks.
-- **Crossed tracks,** 2 x 70 x 220 mm = 308 cm² (from the 3D model): the mean on level glass is 4864 Pa. At 25 deg the lower one carries 5778 Pa, and both together need about 494 cm². This assumes that they stand 300 mm apart up the slope (**assumed**).
+- **At the rated 25 deg we need 630 cm², 1.75 times what the model has.** The uncertainty of the centre of mass gives 595 to 666 cm². A mass of about 8.7 kg would fit on today's tracks.
+- **Proposed for the next model:** 2 x 65 x 450 mm = 585 cm². Longer tracks have a lower peak, 3360 Pa at 25 deg, so they carry up to about 16.4 kg. They conflict with the present position of the crossed tracks, so the layout must change (Q15).
+- **Crossed tracks,** 2 x 70 x 220 mm = 308 cm² (from the 3D model): the mean on level glass is 4864 Pa. They stand 590 mm apart up the slope. At 25 deg the lower one carries 4910 Pa, and both together need about 420 cm².
 - This is an open problem in Q15 and Q25. Weight carried by the brushes would lower the values a little.
 
 ---

@@ -250,6 +250,11 @@ def main():
             and "0.466 to hold and 0.70 with $n$ = 1.5" in everything.split("### Q26.")[1])
     r.claim("at 25 deg a friction of 0.76 leaves 0.36 m/s2 and 0.70 leaves nothing", f"{G_ACC * (0.76 * c25 / 1.5 - s25):.2f}" == "0.36"
             and abs(G_ACC * (0.70 * c25 / 1.5 - s25)) < 0.005 and "about 0.36 m/s² is left" in note)
+    left = G_ACC * (0.76 * c25 / 1.5 - s25)
+    q26 = everything.split("### Q26.")[1].split("\n### ")[0]
+    r.claim("wet runs at friction 0.76: 0.16 m/s at 25 deg with 50 mm to stop, or up to 24.4 deg; at 0.70 up to 22.5 deg",
+            f"{left * (math.sqrt(0.01 + 0.1 / left) - 0.1):.2f}" == "0.16" and f"{highest_tilt(0.76, 0.48):.1f}" == "24.4" and f"{highest_tilt(0.70, 0.48):.1f}" == "22.5"
+            and all(x in q26 for x in ("about 0.16 m/s at 25 deg", "up to 24.4 deg", "at or below 22.5 deg", "0.78 keeps our braking room")))
     hose, robot = 0.5 * 2 * float(site[7]["Value"]) / 1000, 15.27  # kg, estimate and 3D model
     r.claim("hose estimate: 2.3 kg pull with 9.4 N and raise 0.70 to 0.80", f"{hose:.1f}" == "2.3" and f"{hose * G_ACC * s25:.1f}" == "9.4"
             and f"{1.5 * s25 * (1 + hose / robot) / c25:.2f}" == "0.80" and "9.4 N down the slope" in note and "raises 0.70 to about 0.80" in note
@@ -273,6 +278,8 @@ def main():
         good &= f"{wet_mu:.2f}: {row[2]} deg" in q22 and f"{dry_mu:.2f}: {row[4]} deg" in q22
     r.claim("dry friction table matches the catalogue and the equations, and Q22 quotes it", good)
     r.claim("dry friction limits are 25.6, 28.4 and 29.5 deg", [row[4] for row in rows] == ["25.6", "28.4", "29.5"])
+    q27 = everything.split("### Q27.")[1].split("\n### ")[0]
+    r.claim("Q22 and Q27 both say that we clean dry at every tilt", all("clean dry at every tilt in our range" in x for x in (q22, q27)))
     r.claim("Q22 is proposed and warns that dry is not dusty", "Status: **proposed**" in q22 and "Dry is not the same as dusty" in q22)
     q19 = everything.split("### Q19.")[1].split("### Q20.")[0]
     r.claim("Q19 quotes 0.577 and 0.866 at 30 deg, 1.05 at 35 and 1.26 at 40 deg", all(x in q19 for x in ("0.577", "0.866", "1.05", "1.26"))

@@ -56,7 +56,7 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 | 0.621 to below 0.70 | passes the minimum | It holds the robot, but leaves little or nothing for braking. We use it only at a lower speed, or look for a better one. |
 | 0.70 or more | **preferred** | It leaves at least about 0.48 m/s² for braking. |
 
-**These values are for 22.5 deg.** At the rated 25 deg, 0.70 is only the minimum (a slip angle of 35.0 deg) and leaves nothing for braking. Keeping 0.48 m/s² there needs 0.78. New pass values for 25 deg are open (note of 2026-12-25 in Q18).
+**These values are for 22.5 deg.** At the rated 25 deg, 0.70 is only the minimum (a slip angle of 35.0 deg) and leaves nothing for braking. Keeping 0.48 m/s² there needs 0.78. New pass values for 25 deg are open (note of 2026-12-25 in Q18). Until this test is done, runs of the robot on wet glass need a lower speed or a lower tilt (Q26).
 
 **The same lowest reading also sets the braking limit** $a_{max} = g (\mu_s \cos\theta / n - \sin\theta)$ for our controller (decision Q16; entry 02, Step 2). At 0.621 it is zero, at 0.65 it is 0.17 m/s², at 0.70 it is 0.48 and at 0.76 it is 0.84. So we write down this limit for every rubber that passes, and prefer the rubber with the most room for braking.
 
@@ -332,7 +332,7 @@ That is 2 directions x 2 tilts x 4 steps = 16 settings dry, with 5 runs each, so
 
 **What we need:** **two** spare modules with their frames (how many we have is NULL, site file row 67), the tilting frame of test 1, widened so that it carries both, spacers of 50.8 mm, shims of 5, 10 and 15 mm, a loaded track piece on a guide with a winch, or the first prototype chassis, a safety rope, a spring scale or load cell, a camera on a tripod, a ruler with mm marks fixed beside the gap, feeler gauges, and washable ink.
 
-**For the prototype (added 2026-12-25)** we also test 25 deg, and track pieces of 300 mm (main) and 220 mm (crossed). Entry 07 expects high pressure peaks there. **The track pieces of the old concepts:** contact length 400 mm for the main tracks. For the crossed tracks we use 244 mm (the lightest concept A) and, if the rig is wide enough, 657 mm (the heavy concept B). Road wheels are 60 mm apart, and one end is a 9 deg ramp. The load gives 3600 Pa at the highest point on flat glass. The load must sit 100 mm above the glass, as on our example robot, because its height moves the pressure.
+**For the prototype (added 2026-12-25)** we also test 25 deg, and track pieces of 300 mm (main) and 220 mm (crossed). Entry 07 expects high pressure peaks there. The crossed piece crosses the 50.8 mm row gap. The main piece crosses the slope gap: we use the width measured on the roof, or 20 and 60 mm until we have it. We also test a main piece of 450 mm (Q15, proposed). **The track pieces of the old concepts:** contact length 400 mm for the main tracks. For the crossed tracks we use 244 mm (the lightest concept A) and, if the rig is wide enough, 657 mm (the heavy concept B). Road wheels are 60 mm apart, and one end is a 9 deg ramp. The load gives 3600 Pa at the highest point on flat glass. The load must sit 100 mm above the glass, as on our example robot, because its height moves the pressure.
 
 **Procedure**
 
@@ -375,7 +375,7 @@ At 30 deg the track may slide without downforce. We then add the missing push wi
 
 ## Tests of the prototype (added 2026-12-25)
 
-Tests 6 to 10 are for the main concept (Q23): a tracked robot with two brush units, a hose and crossed tracks. Every pass value is proposed. We fix it and sign the date before the first run. Unless we say otherwise, the frame stands at 22.5 and 25 deg, and we do 5 runs per setting (our choice). **The chassis always hangs on the safety line, and nobody stands below it.**
+Tests 6 to 10 are for the main concept (Q23): a tracked robot with two brush units, a hose and crossed tracks. **No run on a slope until safety findings 1 to 6 of the [status review](status_review_2026-12-25.md) are closed, and no power until finding 7 is closed.** Every pass value is proposed. We fix it and sign the date before the first run. Unless we say otherwise, the frame stands at 22.5 and 25 deg, and we do 5 runs per setting (our choice). **The chassis always hangs on the safety line, and nobody stands below it.**
 
 ## Test 6: brush force on droppings and scratches
 
@@ -398,7 +398,7 @@ Tests 6 to 10 are for the main concept (Q23): a tracked robot with two brush uni
 
 ## Test 7: dust exit from the hood
 
-**Question:** does the dust leave the front hood downhill, and does any reach the tracks? This also decides the job of the back brush (Q29).
+**Question:** does the dust leave the front hood downhill, and does any reach the tracks? It also shows whether the back brush may work on the top strip (Q29, proposed).
 
 1. Clean the glass and the tracks. Put strips of clear sticky tape in the track paths and under the open side of the hood, and weigh them before and after.
 2. Spread 10 g/m² of roof dust. Drive one lane down and one lane up, dry.
@@ -460,7 +460,7 @@ This is test 5 with the real chassis. It uses the crossed tracks of 220 mm, or t
 2. At 22.5, 25 and 30 deg, stop the robot by command and wait 60 s. Then cut the battery power and wait 60 s.
 3. Cut the power while it drives down at 0.1 and 0.2 m/s, while the brushes turn, and in the middle of a lane change.
 4. Repeat on dusty and wet glass, and with the full hose connected.
-5. Check each time that the water valve shuts.
+5. Check each time that both water valves shut, and that both brushes stay lifted or come up when the power fails (decision Q12).
 
 **Pass at 22.5 and 25 deg:** no movement in 60 s after standing. After a power cut while driving it stops within the distance of entry 05 and stays. **30 deg is for information only** (Q26).
 

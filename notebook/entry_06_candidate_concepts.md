@@ -6,7 +6,7 @@ Status: checked. Date: 2026-12-24, Step 4 extended on 2026-12-25. Check script: 
 
 ## Revision note, 2026-12-25
 
-Old concepts A and B are **no longer our main concepts**. A design review chose a small SR1-style tracked prototype (Q23). We add it and a suction-cup walker to the comparison in [Step 7](#added-2026-12-25-the-walker-and-the-sr1-style-prototype). The scoring below stays as history. Downforce is deferred, not closed (Q20, Q26).
+Old concepts A and B are **no longer our main concepts**. A design review chose a small SR1-style tracked prototype (Q23). We add it and a suction-cup walker to the comparison in [Step 7](#added-2026-12-25-the-walker-and-the-sr1-style-prototype). The scoring below stays as history. Downforce is deferred, not closed (Q20, Q26). The heading limit of 0.7 deg for B counts only the seam between the lanes. Entry 05 (revision note) shows that the outer edges are stricter.
 
 ---
 
@@ -406,7 +406,7 @@ A design review compared two more robots. We did not run them through the simula
 |---|---|---|---|
 | How it moves | in steps, cup by cup | smoothly, on tracks | smoothly, on tracks |
 | How it holds | suction cups | friction only | friction, with downforce when steep |
-| Brushes | not defined | two units of 1090 mm (from the 3D model) | one of 1185 mm, and a top-edge brush |
+| Brushes | not defined | two units of 1090 mm (from the 3D model), 1185 mm proposed (Q28) | one of 1185 mm, and a top-edge brush |
 | Lane change | not defined | crossed tracks (Q24) | crossed tracks |
 | Mass (kg) | not worked out; #1 has 6.2 | 15.27 before wiring, fittings and screws (from the 3D model) | 7.7 to 22.0 (estimate) |
 | Tilt | #1: its maker claims up to 45 or 50 deg | rated for 25 deg (Q26) | 0 to 30 deg, with downforce |

@@ -10,7 +10,8 @@ The prototype (Q23) has its **sprinkler bars inside the hoods**, above the rolle
 
 - **Dust exit:** the downhill side of the front hood is open so that dust can leave. Nobody has shown yet that it does (test 7).
 - **Brush force is still open.** The 3D model gives about 4 to 6 N per brush (estimate), so 3.7 to 5.5 N/m on 1090 mm. That may be too light for droppings (test 6). Our order stays: soak first, do not press harder.
-- **To solve:** a bar above the roller wets the roller first, and a wet roller may turn dust into mud on the next dry stretch. One valve for both bars also cannot wet a single spot, as Step 3 asks.
+- **To solve:** a bar above the roller wets the roller first, and a wet roller may turn dust into mud on the next dry stretch. A bar wets the full width of the brush, not a single spot as Step 3 asks. We accept this for the prototype (Q27).
+- **Dry at every tilt:** we clean dry over our whole range of 0 to 30 deg, and use water only on droppings (Q22, Q27). This answers the choice that Step 4 left open. Tests 1, 3 and 4 must still confirm it.
 
 ---
 

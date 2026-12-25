@@ -11,12 +11,34 @@ Status: checked. Date: 2026-12-24. Check script: `checks/check_05_coverage_and_k
 - **Lane sides:** a centred roller leaves 22 mm of the module at each side. With the example frame face of 10 mm (assumed), 12 mm of glass stay dirty along both sides.
 - **Number of lanes:** two rollers side by side reach 2180 mm, and the block has 2228 mm of glass across. So **two lanes cannot cover the block.** We need at least three.
 
-What we must recompute:
+**The top strip.** The robot is 1150 mm long, with the roller centres 480 mm in front of and behind the middle (from the 3D model). With the margin of 50 mm and the brush contact of this entry:
 
-1. the strips left at the lane sides, with three or more lanes and their overlap;
-2. the strip at the upper edge, which needs the full length of the robot over both brush units (not known yet);
-3. two brushes instead of one, for each option of Q29, with the dust they sweep towards the tracks;
-4. time, path and sideways moves.
+<!-- strip start -->
+| Front brush only, robot as in the model | Value |
+|---|---|
+| dirty strip at the upper edge (mm) | 658 |
+| the same with tracks of 450 mm (mm) | 733 |
+| coverage of the glass, full width brushed | 85.6% |
+<!-- strip end -->
+
+So we need the back brush for this strip (Q29, proposed). Its roller reaches the upper edge while the tracks are still 330 mm away from it. Coverage is then 100% in this calculation.
+
+**A roller of 1185 mm** (Q28, proposed) brings back two lanes. We checked how straight the robot must drive:
+
+<!-- heading start -->
+| Two lanes of 1185 mm | Heading allowed (deg) |
+|---|---|
+| lanes flush with the block edges, difference between lanes (method of entry 06) | 0.8 |
+| the same, but both lanes off to the same side | 0.1 |
+| lanes centred on their modules, each lane by itself | 0.9 |
+<!-- heading end -->
+
+- **The second row is a gap in entry 06.** It looked only at the seam between the lanes. At the outer sides the brush passes the glass by just one frame face (10 mm, assumed).
+- **So each lane should sit centred on its module.** The roller then passes the glass by 35.5 mm on both sides, and the lanes are 1184.8 mm apart. This assumes that the robot is placed exactly.
+- **Three lanes of 1090 mm** overlap by 476 mm and forgive much more, but need one more sideways move.
+
+Still to compute: time, path and sideways moves, and the dust that the back brush sweeps towards the tracks.
+
 
 ---
 
