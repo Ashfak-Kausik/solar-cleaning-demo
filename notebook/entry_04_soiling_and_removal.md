@@ -4,6 +4,14 @@
 
 Status: checked. Date: 2026-12-24. Check script: `checks/check_04_soiling_and_removal.py`. Figures: `figures/make_entry_04_figures.py`. Quoted values with their source text: `data/processed/entry_04_quoted_values.csv`. Test procedures: [docs/test_plan.md](../docs/test_plan.md).
 
+## Revision note, 2026-12-25
+
+The prototype (Q23) has its **sprinkler bars inside the hoods**, above the rollers (Q28), and gets water by hose (Q27). So the water budget of Step 4 no longer sets a tank mass.
+
+- **Dust exit:** the downhill side of the front hood is open so that dust can leave. Nobody has shown yet that it does (test 7).
+- **Brush force is still open.** The 3D model gives about 4 to 6 N per brush (estimate), so 3.7 to 5.5 N/m on 1090 mm. That may be too light for droppings (test 6). Our order stays: soak first, do not press harder.
+- **To solve:** a bar above the roller wets the roller first, and a wet roller may turn dust into mud on the next dry stretch. One valve for both bars also cannot wet a single spot, as Step 3 asks.
+
 ---
 
 ## Why we are asking this now

@@ -83,10 +83,10 @@ def main():
 
     order = list(site)  # file order
     purpose = [x["Purpose"] for x in site.values()]
-    sections = {"A Robot design": 30, "B Checking the result": 15, "C Deployment and operations": 11,
+    sections = {"A Robot design": 30, "B Checking the result": 15, "C Deployment and operations": 12,
                 "D Lab test rig": 3, "E Panel identity and reference": 10}
-    r.claim("the site file has rows 1 to 69 once each, sorted into its five purpose sections",
-            sorted(order) == list(range(1, 70)) and purpose == [p for p, n in sections.items() for _ in range(n)])
+    r.claim("the site file has rows 1 to 70 once each, sorted into its five purpose sections",
+            sorted(order) == list(range(1, 71)) and purpose == [p for p, n in sections.items() for _ in range(n)])
     r.claim("the parameter table follows the order and the purpose of the site file",
             [int(t[6]) for t in table] == [n for n in order if n in status]
             and all(site[int(t[6])]["Purpose"][0] == t[7] for t in table))

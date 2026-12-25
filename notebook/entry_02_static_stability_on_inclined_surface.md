@@ -4,6 +4,20 @@
 
 Status: checked. Date: 2026-12-24. Check script: `checks/check_02_static_stability_on_inclined_surface.py`. Figures: `figures/make_entry_02_figures.py`.
 
+## Revision note, 2026-12-25
+
+**Friction is our main hold again.** The prototype (Q23) has no fans and no suction. It is rated for 25 deg (Q26).
+
+<!-- rated start -->
+| At 25 deg | Friction needed |
+|---|---|
+| to hold still ($n$ = 1) | 0.466 |
+| with our safety factor ($n$ = 1.5) | 0.70 |
+| the same, with 0.48 m/s² left for braking | 0.78 |
+<!-- rated end -->
+
+With our best wet value of 0.76, about 0.36 m/s² is left for braking. **Hose pull and brush drag are not included yet.** As a first estimate, 4.556 m of full hose at 0.5 kg/m (estimate) pulls with 9.4 N down the slope. For 15.27 kg (from the 3D model) this alone raises 0.70 to about 0.80. Entry 08 works this out. The downforce analysis below stays valid, but is deferred (Q20).
+
 ---
 
 ## Why we are asking this now

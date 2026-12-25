@@ -1,10 +1,10 @@
-# Test plan: slide, brush force, scratch and wear, droppings removal, and gap crossing
+# Test plan: ten lab tests, from track friction to holding without power
 
 These are our lab tests, for the team to print and follow. The reasons are in the notebook: [entry 02](../notebook/entry_02_static_stability_on_inclined_surface.md) for the slide test, [entry 03](../notebook/entry_03_contact_mechanics_and_abrasion.md) for the two brush tests, [entry 04](../notebook/entry_04_soiling_and_removal.md) for the dust and droppings tests, and [entry 05](../notebook/entry_05_coverage_and_kinematics.md) for the track piece in test 3, part D, and [entry 07](../notebook/entry_07_gap_and_step_crossing.md) for the gap crossing. What we measure on the roof is in [measurement_plan.md](measurement_plan.md).
 
 Numbers marked "our choice" are test settings that we picked. We name no test standard as the basis of these tests, because we have not read one at its source.
 
-**Order:** the dust size estimate (test 4, part A) comes first, because tests 3 and 4 use that dust. Test 1 and test 2 can run side by side. Tests 3 and 4 come after test 2, because they use the brush forces found there. Test 3, part D, needs no brush. It comes after test 1, which picks the rubber. The glass samples for test 4 need up to 7 days outdoors, so we put them out early. Test 5 comes after test 1, because it uses the best rubber, and after test 3, part D, because that test tells us which pressure the glass tolerates.
+**Order:** the dust size estimate (test 4, part A) comes first, because tests 3 and 4 use that dust. Test 1 and test 2 can run side by side. Tests 3 and 4 come after test 2, because they use the brush forces found there. Test 3, part D, needs no brush. It comes after test 1, which picks the rubber. The glass samples for test 4 need up to 7 days outdoors, so we put them out early. Test 5 comes after test 1, because it uses the best rubber, and after test 3, part D, because that test tells us which pressure the glass tolerates. Tests 6 to 10 need parts of the prototype (added 2026-12-25). Test 10 comes before any run without a person at the safety line.
 
 ## Stay safe
 
@@ -23,7 +23,7 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 
 **What we vary**
 
-- Rubber: Shore A35 or softer, with flat, hexagon and zigzag tread.
+- Rubber: **the real track rubber of the prototype** (added 2026-12-25), and Shore A35 or softer, with flat, hexagon and zigzag tread.
 - Surface: dry and clean, dusty, and wet.
 - Pressure on level glass: 1800, 3600 and 7200 Pa (our choice). These give us our own friction values. We use each value only for tracks at or below its pressure (decision Q15). For three pads of 900 mm² this needs 0.50, 0.99 and 1.98 kg, holder included.
 
@@ -40,8 +40,9 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 7. Raise the frame slowly and evenly, without jerks. Stop when the sample starts to slide and keeps sliding. Read the angle.
 8. Do 5 runs per combination of rubber, surface and pressure. Move to a fresh strip of glass each time, and mix the order of the rubbers.
 9. Do all dry runs first, then dusty, then wet. For dust, weigh what we spread on a marked area and record it in g/m². For wet, spray the same amount before every run and record it.
-10. **Holding runs at 30 deg,** the top of our tilt range (decision Q19): at 3600 Pa, set the frame to 30 deg, place the sample and wait 60 s (our choice). Note whether it holds. Do 5 runs per rubber and surface. A sample holds if its friction is above 0.577.
-11. Look at the glass for marks after each rubber, with photos.
+10. **Holding runs at 25 deg,** the rating of the prototype (decision Q26, added 2026-12-25): on clean, dusty and wet glass, with the real track rubber, at 3600 Pa and at the pressure that the tracks really have (Q15). Place the sample, wait 60 s and note whether it holds. Do 5 runs per surface. Holding needs a friction above 0.466. That alone is not a pass: the slip angle must show 0.70 or more.
+11. **Holding runs at 30 deg,** the top of our tilt range (decision Q19): at 3600 Pa, set the frame to 30 deg, place the sample and wait 60 s (our choice). Note whether it holds. Do 5 runs per rubber and surface. A sample holds if its friction is above 0.577.
+12. Look at the glass for marks after each rubber, with photos.
 
 **What we record:** date, rubber, tread, hardness, contact area, mass, surface, amount of dust or water, glass temperature, every single slip angle, and the result of every holding run.
 
@@ -54,6 +55,8 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 | below 0.621 | fail | It cannot even hold the robot inside our safety factor. |
 | 0.621 to below 0.70 | passes the minimum | It holds the robot, but leaves little or nothing for braking. We use it only at a lower speed, or look for a better one. |
 | 0.70 or more | **preferred** | It leaves at least about 0.48 m/s² for braking. |
+
+**These values are for 22.5 deg.** At the rated 25 deg, 0.70 is only the minimum (a slip angle of 35.0 deg) and leaves nothing for braking. Keeping 0.48 m/s² there needs 0.78. New pass values for 25 deg are open (note of 2026-12-25 in Q18).
 
 **The same lowest reading also sets the braking limit** $a_{max} = g (\mu_s \cos\theta / n - \sin\theta)$ for our controller (decision Q16; entry 02, Step 2). At 0.621 it is zero, at 0.65 it is 0.17 m/s², at 0.70 it is 0.48 and at 0.76 it is 0.84. So we write down this limit for every rubber that passes, and prefer the rubber with the most room for braking.
 
@@ -82,7 +85,7 @@ Holding at 30 deg in this test does **not** mean that a rubber may work there wi
 | 0.76 | 0.21 | 0.33 |
 <!-- speed end -->
 
-| Run | Rubber and tread | Surface | Pressure (Pa) | Dust (g/m²) or water (ml) | Slip angle (deg) | $\tan\theta_{slip}$ | Held 60 s at 30 deg (yes or no) | Marks on the glass |
+| Run | Rubber and tread | Surface | Pressure (Pa) | Dust (g/m²) or water (ml) | Slip angle (deg) | $\tan\theta_{slip}$ | Held 60 s at 25 / 30 deg (yes or no) | Marks on the glass |
 |---|---|---|---|---|---|---|---|---|
 |   |   |   |   |   |   |   |   |   |
 |   |   |   |   |   |   |   |   |   |
@@ -329,7 +332,7 @@ That is 2 directions x 2 tilts x 4 steps = 16 settings dry, with 5 runs each, so
 
 **What we need:** **two** spare modules with their frames (how many we have is NULL, site file row 67), the tilting frame of test 1, widened so that it carries both, spacers of 50.8 mm, shims of 5, 10 and 15 mm, a loaded track piece on a guide with a winch, or the first prototype chassis, a safety rope, a spring scale or load cell, a camera on a tripod, a ruler with mm marks fixed beside the gap, feeler gauges, and washable ink.
 
-**The track piece:** contact length 400 mm for the main tracks. For the crossed tracks we use 244 mm (the lightest concept A) and, if the rig is wide enough, 657 mm (the heavy concept B). Road wheels are 60 mm apart, and one end is a 9 deg ramp. The load gives 3600 Pa at the highest point on flat glass. The load must sit 100 mm above the glass, as on our example robot, because its height moves the pressure.
+**For the prototype (added 2026-12-25)** we also test 25 deg, and track pieces of 300 mm (main) and 220 mm (crossed). Entry 07 expects high pressure peaks there. **The track pieces of the old concepts:** contact length 400 mm for the main tracks. For the crossed tracks we use 244 mm (the lightest concept A) and, if the rig is wide enough, 657 mm (the heavy concept B). Road wheels are 60 mm apart, and one end is a 9 deg ramp. The load gives 3600 Pa at the highest point on flat glass. The load must sit 100 mm above the glass, as on our example robot, because its height moves the pressure.
 
 **Procedure**
 
@@ -370,9 +373,107 @@ At 30 deg the track may slide without downforce. We then add the missing push wi
 |   |   |   |   |   |   |   |   |   |   |   |   |   |
 |   |   |   |   |   |   |   |   |   |   |   |   |   |
 
+## Tests of the prototype (added 2026-12-25)
+
+Tests 6 to 10 are for the main concept (Q23): a tracked robot with two brush units, a hose and crossed tracks. Every pass value is proposed. We fix it and sign the date before the first run. Unless we say otherwise, the frame stands at 22.5 and 25 deg, and we do 5 runs per setting (our choice). **The chassis always hangs on the safety line, and nobody stands below it.**
+
+## Test 6: brush force on droppings and scratches
+
+**Question:** is the force of the real brush unit enough for droppings, and still harmless to the glass? The 3D model gives only about 4 to 6 N per brush (estimate, Q28).
+
+**This test does not replace tests 2, 3 and 4.** They use brush samples. This one uses the real unit with its hood, spring float and sprinkler.
+
+1. Set the unit on a load cell plate and read the brush force at the middle and at both ends of the float (about 10 mm).
+2. Use droppings aged 1, 3 and 7 days (test 4, part B). Soak them for the time found in test 4. Then brush at the lowest, middle and highest spring setting.
+3. Count the passes until the spot is gone, or stop at the limit from test 3.
+4. Repeat each setting on a marked area with our roof dust, dry and wet, for the same number of passes. Inspect it as in test 3.
+
+**Pass:** a soaked dropping goes at a force that leaves no mark. **If both cannot be met,** we soak longer or change the brush. We do not press harder.
+
+| Run | Spring setting | Brush force (N) | Age (days) | Soak time (min) | Passes | What is left | Marks, photo No. |
+|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |
+
+## Test 7: dust exit from the hood
+
+**Question:** does the dust leave the front hood downhill, and does any reach the tracks? This also decides the job of the back brush (Q29).
+
+1. Clean the glass and the tracks. Put strips of clear sticky tape in the track paths and under the open side of the hood, and weigh them before and after.
+2. Spread 10 g/m² of roof dust. Drive one lane down and one lane up, dry.
+3. Do this with the back brush lifted, then lowered and turning, then with it removed. Repeat with the front hood closed, as a control.
+4. Film from the side. Weigh the dust left inside each hood, and look at the skirt for grit.
+
+**Pass:** no more dust in the track paths than in a run without any brush (limit L8), and no heap left inside the hood.
+
+| Run | Back brush | Hood open or closed | Dust in track paths (g) | Dust in hood (g) | Dust left on glass (g/m²) | Photo No. |
+|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |
+
+## Test 8: hose drag
+
+**Question:** how hard does the hose pull on the robot? We only have an estimate: a full 3/4 in hose weighs about 0.5 kg/m.
+
+1. Weigh 5 m of hose, empty and full.
+2. Lay the hose down the slope, as on the roof. Pull its end up the glass with a spring scale at 0.2 m/s, and then sideways along the row. Read the force at the start and while it moves.
+3. Test four cases: **empty and full, each with the valve open and closed.** "Empty, valve open" means that the water is shut at the tap.
+4. Pull it over a module edge and a gap too. Look for marks on the glass and for places where it catches.
+5. Open and close the valve ten times at the real water pressure. Check that it shuts when we cut the power, and look for drips. Read the flow in L/min.
+
+Water and mains power stay apart, as in "Stay safe".
+
+**Pass:** the pull of the hose, put into entry 02, leaves the safety factor at 1.5 or more with the friction from test 1.
+
+| Run | Hose empty or full | Valve | Tilt (deg) | Direction | Pull at the start (N) | Pull while moving (N) | Flow (L/min) | Notes |
+|---|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |
+
+## Test 9: lane change on crossed tracks
+
+**Question:** can the robot lower its crossed tracks, move sideways over the gap and the frame lip, and lower itself again, without sliding, turning or leaving marks?
+
+This is test 5 with the real chassis. It uses the crossed tracks of 220 mm, or their larger successor (Q15), a real gap of 50.8 mm, and lips of 0, 3 and 6 mm made with shims. The model needs a lip under about 6 mm (estimate).
+
+1. Put pressure film or ink paper under both track sets and record the contact area.
+2. Lower the crossed tracks, wait 10 s, lift the main tracks, move one lane sideways, and set down. Do this on plain glass first, then over the gap, then over the gap with a lip.
+3. Measure how far the robot slides down the slope, and how much its heading changes.
+4. Do it dry, dusty and wet.
+
+**Pass:** at most 2 mm down the slope (our choice), heading change at most 0.5 deg (our choice), no contact of the lifted parts, no marks, and a highest pressure at or below the limit from test 3, part D.
+
+| Run | Surface | Lip (mm) | Over the gap? | Slid down (mm) | Heading change (deg) | Highest pressure (Pa) | Marks, photo No. |
+|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |
+
+## Test 10: holding when the power is cut
+
+**Question:** does the robot stay where it is when it stops, or when the power fails? The 3D model has no brake, so it may roll down.
+
+1. Tie the robot to a *self-retracting* safety line (a line that winds itself up and stays tight). A fixed line goes slack and lets the robot fall before it catches.
+2. At 22.5, 25 and 30 deg, stop the robot by command and wait 60 s. Then cut the battery power and wait 60 s.
+3. Cut the power while it drives down at 0.1 and 0.2 m/s, while the brushes turn, and in the middle of a lane change.
+4. Repeat on dusty and wet glass, and with the full hose connected.
+5. Check each time that the water valve shuts.
+
+**Pass at 22.5 and 25 deg:** no movement in 60 s after standing. After a power cut while driving it stops within the distance of entry 05 and stays. **30 deg is for information only** (Q26).
+
+| Run | Tilt (deg) | Surface | What we cut, and when | Rolled or slid (mm) | Stayed 60 s? | Valve shut? | Notes |
+|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |
+
+
 ## After the tests
 
 1. We save every single reading in `data/raw/`, not only the averages, with the date and the instrument. We do not write people's names.
-2. The summary goes into `data/raw/mist_site_panel.csv`: row 68 for the slide test and row 69 for the scratch test. The dust, droppings, track piece and gap crossing results get new rows.
-3. We update entries 02 to 07, and add a dated decision that confirms or replaces Q9 to Q18 and Q20 to Q22 where the results touch them.
+2. The summary goes into `data/raw/mist_site_panel.csv`: row 68 for the slide test and row 69 for the scratch test. All other results get new rows.
+3. We update entries 02 to 07, and add a dated decision that confirms or replaces Q9 to Q18 and Q20 to Q29 where the results touch them.
 4. We run `python notebook/checks/run_all.py`.

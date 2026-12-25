@@ -20,7 +20,8 @@ button[aria-pressed=true]{background:var(--amb);border-color:var(--amb)}
 button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d2326;outline-offset:1px}
 
 /* frame */
-.app{display:grid;grid-template-rows:52px minmax(0,1fr) auto;height:100vh;min-height:680px;background:var(--line);gap:1px}
+.banner{height:26px;line-height:26px;padding:0 12px;background:#fff3d6;color:var(--ink);font-size:12.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app{display:grid;grid-template-rows:52px minmax(0,1fr) auto;height:calc(100vh - 26px);min-height:680px;background:var(--line);gap:1px}
 .bar{display:flex;align-items:center;gap:14px;padding:0 12px;background:var(--pane2);border-bottom:2px solid var(--amb)}
 .mark{display:flex;align-items:center;gap:10px;flex:none}
 .mark .id{font:700 13px/1 var(--mono);background:var(--amb);padding:7px 8px}
@@ -63,7 +64,7 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
 
 .kv{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;font-size:12px;line-height:1.42;color:var(--mid)}
 .kv span:nth-child(even){font:400 11px/1.55 var(--mono);color:var(--ink);text-align:right}
-#mapbox{display:none;position:relative;flex:1 1 0;min-height:200px;margin:2px 10px 8px}
+#mapbox{display:none;position:relative;flex:1 1 0;min-height:172px;margin:2px 10px 8px}
 #mapbox canvas{position:absolute;inset:0;width:100%;height:100%}
 
 /* viewport */
@@ -128,6 +129,7 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
 @media (min-width:1700px){.main{grid-template-columns:320px minmax(0,1fr) 350px}}
 @media (max-width:1330px){.stat{display:none}.clk{margin-left:auto}}
 @media (max-width:1180px){
+ .banner{height:auto;line-height:1.35;padding:6px 12px;white-space:normal}
  .app{height:auto;min-height:0;grid-template-rows:auto auto auto}
  .bar{flex-wrap:wrap;padding:8px 12px}.clk{margin-left:0}
  .main{grid-template-columns:minmax(0,1fr)}
@@ -141,6 +143,7 @@ button:focus-visible,canvas:focus-visible,li:focus-visible{outline:2px solid #1d
 </style>
 </head>
 <body>
+<div class="banner" role="note">This demo shows an earlier concept. Our current concept is a small tracked prototype with two brushes (decision Q23).</div>
 <div class="app">
 <header class="bar">
  <div class="mark"><span class="id">SITE A</span><div><h1>Solar cleaning robot</h1><div class="s">MIST rooftop, Dhaka: mission console</div></div></div>

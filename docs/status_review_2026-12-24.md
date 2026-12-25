@@ -1,5 +1,7 @@
 # Status review, 24 December 2026
 
+> **Superseded in part on 25 December 2026.** A design review changed our main concept (Q23). See the [status review of 25 December](status_review_2026-12-25.md). What this page says about concepts A and B, tilt rating, water and downforce is history. The rest still holds.
+
 For our team and our supervisors, built only from this repository. "E02" is notebook entry 02, "row 18" is a row of `data/raw/mist_site_panel.csv`, "#16" is an example in our catalogue. NULL means not known yet. Updated the same day, after we fixed the findings of section 9, and on 25 December with E07, Q22 and the downforce comparison.
 
 **In short:** eight of eleven planned entries are written, and nothing has been tested yet. Our main brush alone covers only 88.5% of the glass, so every concept needs an extra brush or pass for the upper edge. We propose a module-width robot first and a narrow one second (Q21). On 30 deg panels, holding on by fans would take kilowatts, so we propose to clean steep panels dry (Q22). The coating of our glass is unknown. The roof visit, a letter to the maker and the slide test come next.

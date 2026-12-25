@@ -177,6 +177,11 @@ def main():
             bool(parts) and all(len(p.split(HEADER)[0].strip()) < 220 for p in parts), f"{len(parts)} equations")
     cited, listed = (set(re.findall(r"\[(R\d+)", x)) for x in (body, "\n".join(re.findall(r"^- \[R\d+\]", references, re.M))))
     r.claim("every reference is cited and listed", cited == listed, str(sorted(cited ^ listed) or len(listed)))
+    q28 = (ROOT / "notebook/decisions.md").read_text(encoding="utf-8").split("### Q28.")[1].split("\n### ")[0]
+    dust = float(table((ROOT / "notebook/entry_03_contact_mechanics_and_abrasion.md").read_text(encoding="utf-8"), "brush")[0][3])
+    r.claim("prototype brush: 4 to 6 N on 1090 mm is 3.7 to 5.5 N/m, 9 to 13 times the dust example", all(
+        "3.7 to 5.5 N/m" in x for x in (entry, q28)) and f"{4 / 1.09:.1f} {6 / 1.09:.1f}" == "3.7 5.5"
+        and f"{round(4 / 1.09 / dust)} to {round(6 / 1.09 / dust)} times" in q28)
     return r.exit_code()
 
 

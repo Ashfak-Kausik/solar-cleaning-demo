@@ -181,6 +181,8 @@ Status: **proposed**, to be confirmed by the brush force test (`docs/test_plan.m
 
 **Affects.** Brush mounting and motor, mass layout, lane order, entry 02 and entry 03.
 
+**Note added 2026-12-25 (design review).** The robot still reverses and never turns around. But "the brush is fixed at the downhill end" no longer describes the whole robot: Q23 adds a second brush unit at the uphill end. What that unit may do is open in Q29.
+
 ### Q11. In which order do we clean the lanes, and where does the robot start?
 
 Status: **proposed**, to be confirmed by the upper edge height (site file row 48) and by the loaded track piece test ([test 3, part D](../docs/test_plan.md#part-d-a-loaded-track-piece)).
@@ -231,6 +233,8 @@ Status: **proposed**, to be confirmed on the first test rig.
 
 **Affects.** Brush mounting, mass, energy budget, entries 02, 03, 05 and 06.
 
+**Note added 2026-12-25 (design review).** This rule stands for both brush units of Q23. The 3D model gives each unit a spring float of about 10 mm (Q28), but a float is not a lift. **A lift is still missing.**
+
 ### Q13. Is every second brush at the uphill end ruled out?
 
 Status: **proposed**. Entry 06 chooses how we reach the upper edge.
@@ -252,6 +256,8 @@ Status: **proposed**. Entry 06 chooses how we reach the upper edge.
 
 **Affects.** Entries 05 and 06, test 2.
 
+**Note added 2026-12-25 (design review). Conflict, not solved:** Q23 puts a full-length brush unit at the uphill end, which is what this decision rejects as a main brush. It fits here only while the back brush is lifted and does not work on every lane. See Q29.
+
 ### Q14. May the tracks ever turn on the glass?
 
 Status: **proposed**.
@@ -271,6 +277,8 @@ Status: **proposed**.
 **What will settle it.** Test 3, part D, shows how much harm an accidental skid does. The rule itself follows from the geometry.
 
 **Affects.** Entries 03, 05 and 06, test 3.
+
+**Note added 2026-12-25 (design review).** This rule stays, and Q24 (decided) builds on it.
 
 ### Q15. How large are the tracks, and which friction value may we use?
 
@@ -296,6 +304,15 @@ Status: **proposed**.
 **Affects.** Entries 02, 03, 05 and 08, tests 1 and 3.
 
 **Note added 2026-12-24.** These areas are for 22.5 deg. The robot must work up to 30 deg (Q19), and there the tracks need 293 to 1038 cm² with downforce (entry 02, Step 3). Entry 08 sizes them.
+
+**Note added 2026-12-25 (3D model of the prototype, Q23). OPEN PROBLEM: the tracks of the model are too small.** The model has 2 x 60 x 300 mm of main track (360 cm²) and 2 x 70 x 220 mm of crossed track (308 cm²), at 15.27 kg (all from the 3D model). On level glass the mean pressure is already 4161 and 4864 Pa, above our 3600 Pa. With the method of entry 03 at 25 deg, the highest pressure under the main tracks is 7288 Pa, and they need **729 cm²** instead of 360. The crossed tracks need about 494 cm² instead of 308 (track spacing of 300 mm assumed).
+
+- A first estimate of 624 cm² holds only for tracks of 400 mm at 22.5 deg. Tracks of 300 mm have a higher peak.
+- A lighter robot does not solve it: 15.0 kg still needs 716 cm². An area of 360 cm² carries about 7.5 kg.
+- The best wet friction of paper #16 (0.76) was measured at 4316 Pa. By our own rule above we may not use it for these tracks.
+- All values assume a centre of mass 100 mm above the glass. We must read the real height from the model.
+
+Ways out, not chosen: wider tracks (121 mm each at 300 mm length), longer tracks (about 493 mm at 60 mm width), a lower centre of mass, less mass, or a higher limit if test 3, part D, allows it. Entry 08 decides.
 
 ### Q16. How hard may the robot speed up and brake?
 
@@ -364,6 +381,8 @@ The measured friction also sets a **highest speed downhill**, $v_{max} = a_{max}
 
 **Note added 2026-12-24.** The values 0.621 and 0.70, and the speeds, are for the 22.5 deg of MIST. Q19 sets the range to 30 deg, where friction alone would need 0.866. Test 1 therefore also gives each rubber its own tilt limit, and Q20 covers steeper panels.
 
+**Note added 2026-12-25 (rating of 25 deg, Q26). Conflict, not solved:** the values 0.621 and 0.70 are for 22.5 deg. At 25 deg, 0.70 is only the **minimum** to hold with $n$ = 1.5 and leaves nothing for braking. Keeping 0.48 m/s² there needs 0.78, more than our best wet value of 0.76. At 0.76 about 0.36 m/s² is left. We must set new pass values for 25 deg.
+
 ### Q19. Which panel tilts must the robot handle?
 
 Status: **decided** (2026-12-24).
@@ -406,9 +425,11 @@ We also tried PVGIS, the solar calculator of the European Commission, on 2026-12
 - [T3] Determining the optimum tilt angle and orientation for photovoltaic (PV) systems in Bangladesh. ICEEE 2017. https://doi.org/10.1109/ceee.2017.8412910
 - [T4] Enhancing Solar PV System Performance in Bangladesh: A Comprehensive Analysis of the Sarishabari Solar Plant and Strategic Recommendations. International Journal of Energy Production and Management 10(1), 1 to 11, 2025. https://doi.org/10.18280/ijepm.100101
 
+**Note added 2026-12-25.** The range of 0 to 30 deg stays as our full target. The first prototype is rated for 25 deg only (Q26).
+
 ### Q20. How does the robot hold on where friction alone is not enough?
 
-Status: **proposed**.
+Status: **proposed**, deferred for the first prototype on 2026-12-25 (Q26), not closed.
 
 **Decision.** Downforce (a push onto the glass, from a fan or suction) becomes a **required module above the tilt where friction alone runs out**. That tilt follows from the lowest friction of test 1: $\tan\theta = \mu_s / n$, with $n$ = 1.5.
 
@@ -440,9 +461,11 @@ Status: **proposed**.
 
 **Affects.** Entries 02, 06, 08, 09 and 10, firmware.
 
+**Note added 2026-12-25.** **Deferred, not closed** (Q26). The first prototype has no downforce and is rated for 25 deg. The question returns when we go to 30 deg.
+
 ### Q21. Which robot concepts do we carry on?
 
-Status: **proposed**.
+Status: **proposed**, superseded on 2026-12-25 by Q23.
 
 **Decision.** We carry two concepts through entries 07 to 10 (entry 06):
 
@@ -479,6 +502,8 @@ Downforce comes from **fans**, not suction. **This extends Q13 for B:** its top-
 - On modules 1000 mm wide, B needs another gauge too, not only another brush.
 
 **Affects.** Entries 07 to 10, Q13, Q20, tests 2 and 3, CAD.
+
+**Note added 2026-12-25 (design review).** Concepts A and B of this decision are **no longer our main concepts**. Q23 replaces them with a small tracked prototype that has two brush units. We keep this decision, its analysis and its numbers as history. The crossed tracks stay (Q24).
 
 ## 2026-12-25
 
@@ -518,3 +543,155 @@ Status: **proposed**.
 **What will settle it.** Test 1 (dry, dusty and wet), test 3 (dry wear) and test 4 (does a dry pass remove our dust, and can we wet only the spot?).
 
 **Affects.** Entries 02, 04, 06, 08, 09 and 10, Q20, tests 1, 3 and 4, firmware.
+
+**Note added 2026-12-25 (design review).** This decision stays (Q27). Two points do not fit yet:
+
+- **Tilt.** Above, dry cleaning is the rule only above the wet limit, and dry or wet is open below it. Q27 says "clean dry, water only on droppings" without a tilt. MIST (22.5 deg) lies below the wet limit of two of the three rubbers, so we must say whether dry cleaning now holds at every tilt.
+- **Water on the tracks.** Above, the tracks must not stand on the wet streak. In Q27 one valve feeds both sprinkler bars, so the back bar, uphill of the tracks, sprays every time too.
+
+### Q23. What is our main robot concept?
+
+Status: **decided** (design review, 2026-12-25).
+
+**Decision.** We build a **small tracked prototype in the style of the Teinnova SR1** (#6). **This replaces concepts A and B of Q21 as our main concepts.**
+
+- A compact tracked car in the middle, about 680 x 330 mm (from the 3D model).
+- One roller brush unit at the **front (downhill)** and one at the **back (uphill)**, on arms.
+- Each unit has a *hood* (a cover over the roller), with the sprinkler bar inside it, above the roller.
+- No fans and no suction cups in this version.
+
+**Alternatives rejected.**
+
+- **A suction-cup walker in the style of the IFBOT X3** (#1). It moves in steps, not smoothly. In our estimate one cup alone could peel off at 30 deg. Suction may return later, only as extra hold.
+- **Old concept B** (one brush of about 1185 mm on a wide body) and **old concept A** (narrow, brush of about 600 mm). We keep both in entry 06 as history.
+
+**Why.** Tracks move smoothly, spread the load and hold by friction. The SR1 shows, by its maker's data, that a tracked robot with two brush units works up to 25 deg. That is a vendor claim, not an independent test.
+
+**Consequences.**
+
+- The coverage, time and gap results of the old concepts do not carry over (revision notes in entries 05 to 07).
+- Friction is the main hold again (entry 02).
+- **Conflict:** the back brush unit does not fit Q10 and Q13 as they are written. Q29 is open for this.
+- We do not know the full length over both brush units yet. The strip at the upper edge depends on it.
+
+**What would reopen it.** Friction below the need at 25 deg (test 1), or tracks that cannot meet limit L4 (Q15).
+
+**Affects.** All entries from 02 on, CAD, tests 1 to 10, project brief.
+
+### Q24. How does the robot change lanes, and who moves it?
+
+Status: **decided** (design review, 2026-12-25).
+
+**Decision.** The robot changes lanes **by itself**, on *crossed tracks*: a second set at right angles that lowers and carries it sideways. It **never turns on the glass** (Q14 stays). The UAV never moves the robot between lanes, and does not carry it back for each refill.
+
+**Alternatives rejected.** Turning on the glass: every turn slides (Q14). The UAV as a lane changer: every lane would need a pick-up and a placement, and each one is a risk for the glass and the robot.
+
+**Consequences.**
+
+- The robot needs at least three lanes on the block, so at least two sideways moves (entry 05, revision note).
+- The crossed tracks of the 3D model are too small (Q15). The sideways move also needs a frame lip under about 6 mm (estimate).
+- What the UAV still does: it places the robot, and picks it up at the end or after a fault (Phase 2). Refills are open in Q27.
+
+**What will settle the details.** Test 9 in the test plan, and entry 08.
+
+**Affects.** Entries 05, 07 and 08, project brief, test 9.
+
+### Q25. How heavy may the robot be?
+
+Status: **decided** (design review, 2026-12-25). **Target NOT met.**
+
+**Decision.** The mass target is **up to 15 kg**. The 3D model is **15.27 kg before wiring, fittings and screws** (from the 3D model), so it is already 0.27 kg above the target.
+
+**Consequences.**
+
+- We must save mass before we add the missing parts: wiring, fittings, screws, a brake, a brush lift, and stronger fixings (status review of 2026-12-25).
+- **Open problem:** meeting 15 kg does not fix the track pressure. At 25 deg, 15.0 kg needs 716 cm² of main track and the model has 360 (Q15). Larger tracks add mass.
+- Water in the hose and the pull of the hose come on top (Q27).
+
+**Alternatives rejected.** No alternative was recorded in the design review.
+
+**What will settle it.** A mass list in entry 09, then a scale.
+
+**Affects.** Entries 08 and 09, CAD, Phase 2 payload.
+
+### Q26. For which tilt do we rate the first prototype?
+
+Status: **decided** (design review, 2026-12-25).
+
+**Decision.** The prototype is rated for **25 deg**. 30 deg is a later goal. Q19 (0 to 30 deg) stays as our full target range. Q20 (downforce) is **deferred, not closed**.
+
+**Alternatives rejected.** Rating it for 30 deg now: friction would have to reach 0.866, or we would need downforce, which costs too much power with fans (entry 06). Rating it only for the 22.5 deg of MIST: the real tilt is not measured yet, and 25 deg leaves a small margin.
+
+**Why.** At 25 deg we need a friction of **0.466 to hold and 0.70 with $n$ = 1.5** (entry 02). The best published wet value is 0.76.
+
+**Consequences.**
+
+- The margin is thin. At 0.76 only about 0.36 m/s² is left for braking, and at 0.70 nothing (Q18).
+- Climbing a frame lip needs more than 0.76 (entry 07, revision note).
+- The notes in Q7 had dropped 25 deg as an upper tilt for wet cleaning. It returns here as the **rating of the first prototype**, not as the limit of our range.
+
+**What will settle it.** Test 1 with 25 deg, and test 10.
+
+**Affects.** Entries 02, 07, 08 and 10, tests 1, 5 and 10.
+
+### Q27. How does water reach the robot?
+
+Status: **decided for the prototype** (design review, 2026-12-25).
+
+**Decision.** Water comes through a **hose**. There is **no tank on board**. One *solenoid valve* (a valve opened by an electric coil) on the robot feeds both sprinkler bars. It is **normally closed**, so it shuts when the power fails. Q22 stays: we clean dry, and use water only on droppings.
+
+**Alternatives rejected.** A tank on board: water for a full wash is 5.2 to 20.7 kg for the block (entry 04), and our target is 15 kg for the whole robot.
+
+**Consequences.**
+
+- The robot pulls the hose. A full 3/4 in hose is about **0.5 kg/m (estimate)**. One slope length of 4556 mm then weighs about 2.3 kg. At 25 deg it pulls down the slope with about 9.4 N, even without rubbing. With $n$ = 1.5 this alone raises the friction we need from 0.70 to about 0.80, **above our best wet value of 0.76**. So the hose must be lighter, be held from above, or stay empty while we clean dry.
+- **Conflict with Q22:** one valve for both bars wets a strip as wide as the roller, at both ends of the robot. It cannot wet only one dropping, and water from the back bar runs down to the tracks.
+- "One water fill" in the definition of done no longer fits. The brief now says "one battery charge".
+
+**Open.** Hose drag and weight, hose length, water pressure, and what the UAV still supplies in Phase 2 if water comes by hose.
+
+**What will settle it.** Test 8, the distance from the tap to the array (site file row 70), and entry 09.
+
+**Affects.** Entries 02, 04, 08 and 09, test 8, project brief.
+
+### Q28. How are the brush units built?
+
+Status: **proposed**.
+
+**Decision.**
+
+- The edge of the hood sits about **30 mm** above the glass.
+- The **downhill side of the front hood is open**, so that dust can leave. A soft *skirt* (a flexible strip that closes a gap) sits on the side of the car.
+- A spring float lets each unit move about **10 mm up and down**, and tilt about **1.5 deg from side to side**. All values are from the 3D model.
+
+**Why.** Dust must go downhill and not under our tracks (limit L8), and the roller must follow the frames.
+
+**Consequences.**
+
+- A skirt that touches the glass slides over grit. Limit L1 allows only the turning brush to slide. So the skirt must stay just clear of the glass, or test 3 must clear it.
+- The hoods are raised, so a hand can reach the spinning roller more easily. We need a guard or a stop switch.
+- The float covers a frame lip up to about 5.9 mm (estimate, entry 07). Our design range has up to 15 mm of lip and height mismatch together (Q7).
+
+**Open: the brush force.** The model gives only about **4 to 6 N per brush (estimate)**. On a roller of 1090 mm that is 3.7 to 5.5 N/m. This is 9 to 13 times our microfibre example for dust (0.43 N/m, entry 03), but it may be too light for droppings. We do not press harder to fix this. We soak longer first (entry 04).
+
+**What will settle it.** Tests 6 and 7.
+
+**Affects.** Entries 03, 04 and 07, tests 3, 6 and 7.
+
+### Q29. What does the back brush do? (OPEN)
+
+Status: **open**.
+
+**The problem.** The back brush sits uphill of the tracks. Dust that it sweeps downhill goes towards our own tracks.
+
+| Option | Q9 (sweep downhill) | Q10 (brush at the downhill end) | Q12 (lifted when not cleaning) | Q13 (no full second main brush) | What else |
+|---|---|---|---|---|---|
+| **(a)** lifted when dry, used only on wet droppings (**preferred**) | fits | exception needed: a second brush at the uphill end | fits, but **needs a lift**, which the model does not have | fits: it does not work on every lane | wet dirt still runs towards the tracks; with one valve the front bar sprays too (Q27) |
+| **(b)** replaced by a soft fixed strip | does not apply, it does not turn | against its rejected "wiper in front of the tracks" | **conflict**: a fixed strip is never lifted | fits | slides on grit (limit L1) |
+| **(c)** removed | fits | **fits fully** | fits | fits | saves mass (Q25) |
+
+**The upper edge depends on this.** With the front brush alone, the glass under the robot stays unbrushed at the top of every lane (entry 05). The back brush could clean that strip, so (b) and (c) need another way. Option (a) needs one more rule: the brush also comes down, dry, on the last strip. Q21 allowed that for old concept B.
+
+**What will settle it.** Test 7 (does dust reach the tracks?), a coverage simulation of the new robot, and the mass list (Q25).
+
+**Affects.** Entries 05 and 08, CAD, tests 6 and 7.

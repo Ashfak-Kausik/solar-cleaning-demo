@@ -94,6 +94,11 @@ Every row belongs to one section, the one where we need it most. The section tel
 | Friction coefficient (mu) | How strongly two surfaces resist sliding (higher = grippier). Our robot stays still on a slope only if mu is at least tan(tilt). Robot weight cancels out as long as no brush force or downforce acts, so making our robot heavier does not make it grip better (see entry 02). | We need at least 0.414 at 22.5 deg |
 | Safety factor | Extra margin on a minimum value to cover uncertainty. Here we use 1.5 x the minimum friction. | 0.621 |
 | Gravity component along slope | The part of our robot's weight that pulls it down the panel: weight x sin(tilt). | 0.383 x robot weight at 22.5 deg |
+| Brush hood | A cover over the roller brush. It keeps dust and spray from flying around. On our prototype the sprinkler bar sits inside it, and its downhill side is open at the front brush so that dust can leave. | Edge about 30 mm above the glass (Q28) |
+| Skirt / strip brush | A flexible strip or a row of bristles along the edge of a hood. It closes the gap to the glass and does not turn. If it touches the glass, it slides over grit. | Soft skirt on the car side of the front hood |
+| Crossed tracks | A second set of tracks at right angles to the main ones. It lowers, lifts the robot off its main tracks and carries it sideways to the next lane. | 2 x 70 x 220 mm in the 3D model (Q24) |
+| Solenoid valve | A water valve that an electric coil opens. "Normally closed" means that it shuts by itself when the power fails. | One valve feeds both sprinkler bars (Q27) |
+| Strain relief | A clamp that holds a cable or hose near its connector, so that a pull goes into the frame and not into the connector. | Needed where the hose and the cables enter the robot |
 | Soiling / soiling loss | Soiling: dust and dirt on the glass. Soiling loss: the percent of power lost because of it. | NULL (to measure) |
 | Slide test / scratch test | Slide test: we tilt a panel with track samples on it and note the angle where each slips (gives mu). Scratch test: we run brush samples with our own roof dust on glass and check for marks. | Rows 68 and 69 |
 

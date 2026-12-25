@@ -56,9 +56,9 @@ def ratio(length, gap, load_at, step=2.0, points=1200):
     return worst
 
 
-def needed(angle, tilt, share=0.0):
+def needed(angle, tilt, share=0.0, length=LT):
     """Friction up the slope: (1 - s) m + s (m - k) / (1 + m k) = q with k = tan(angle), a quadratic in m."""
-    s, k = 0.5 - centre(tilt, share) / LT, math.tan(t(angle))
+    s, k = 0.5 - centre(tilt, share) / length, math.tan(t(angle))
     q = math.sin(t(tilt)) / (math.cos(t(tilt)) + share)
     a, b, c = (1 - s) * k, 1 - q * k, -(q + s * k)
     return N * (-c if a == 0 else (-b + math.sqrt(b * b - 4 * a * c)) / (2 * a))
@@ -229,6 +229,18 @@ def main():
     decisions = (ROOT / "notebook/decisions.md").read_text(encoding="utf-8")
     q21 = decisions.split("### Q21.")[1].split("\n### ")[0]
     r.claim("Q21 stays proposed and carries this result", "Status: **proposed**" in q21 and "Entry 07 widens the lead of B" in q21 and "not 15" in q21)
+
+    # Revision note of 2026-12-25: tracks of 300 and 220 mm at 25 deg, 15.27 kg
+    short = table(entry, "short")
+    weight, c, s = 15.27 * G_ACC, math.cos(t(25)), math.sin(t(25))
+    r.claim("prototype: shortest lengths for a gap of 60 mm are 260 and 136 mm, so 300 and 220 mm bridge it",
+            same(2 * (60 + N * centre(25)), short[0][1]) and same(2 * (60 + N * HC * 0.48 / G_ACC / c), short[0][2])
+            and float(short[0][1]) < 300 and float(short[0][2]) < 220)
+    main_peak = weight * c / 0.036 * ratio(300, 50.8, centre(25))
+    crossed_peak = weight * (c / 2 + HC * s / 300) / 0.0154 * ratio(220, 50.8, 0)
+    r.claim("prototype: about 18 kPa under both track sets over the row gap", all(
+        abs(p / 1000 / float(x) - 1) < 0.05 for p, x in ((main_peak, short[1][1]), (crossed_peak, short[1][2]))), f"{main_peak:.0f}, {crossed_peak:.0f} Pa")
+    r.claim("prototype: a lip of 5.9 mm at 25 deg needs 0.81", same(needed(9 + math.degrees(math.atan(5.9 / 300)), 25, length=300), short[2][1]) and float(short[2][1]) > 0.76)
 
     # Writing rules
     r.claim("no em or en dashes", not re.search("[\u2012-\u2015\u2212]", entry))

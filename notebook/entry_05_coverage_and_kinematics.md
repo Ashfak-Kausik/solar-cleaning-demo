@@ -4,6 +4,20 @@
 
 Status: checked. Date: 2026-12-24. Check script: `checks/check_05_coverage_and_kinematics.py`. Simulation and figures: `figures/make_entry_05_figures.py`. Results: `data/processed/entry_05_coverage.csv`.
 
+## Revision note, 2026-12-25
+
+**The coverage results below do not carry over to the prototype (Q23).** Its roller is **1090 mm** long (from the 3D model). That is 44 mm narrower than the 1134 mm module. Old concept B used about 1185 mm.
+
+- **Lane sides:** a centred roller leaves 22 mm of the module at each side. With the example frame face of 10 mm (assumed), 12 mm of glass stay dirty along both sides.
+- **Number of lanes:** two rollers side by side reach 2180 mm, and the block has 2228 mm of glass across. So **two lanes cannot cover the block.** We need at least three.
+
+What we must recompute:
+
+1. the strips left at the lane sides, with three or more lanes and their overlap;
+2. the strip at the upper edge, which needs the full length of the robot over both brush units (not known yet);
+3. two brushes instead of one, for each option of Q29, with the dust they sweep towards the tracks;
+4. time, path and sideways moves.
+
 ---
 
 ## Why we are asking this now

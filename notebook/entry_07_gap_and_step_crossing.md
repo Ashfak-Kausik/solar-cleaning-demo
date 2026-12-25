@@ -4,6 +4,22 @@
 
 Status: checked. Date: 2026-12-25. Check script: `checks/check_07_gap_and_step_crossing.py`. Calculation and figures: `figures/make_entry_07_figures.py`. Results: `data/processed/entry_07_concepts.csv` and `entry_07_plot_data.csv`.
 
+## Revision note, 2026-12-25
+
+**The tracks of the prototype (Q23) are shorter:** 300 mm on the glass with ramped ends of about 9 deg, and crossed tracks of 220 mm (from the 3D model). With the method below, at the rated 25 deg and with a centre of mass 100 mm high (**assumed**):
+
+<!-- short start -->
+| Question | Main tracks, 300 mm | Crossed tracks, 220 mm |
+|---|---|---|
+| Shortest length for a gap of 60 mm (mm) | 260 | 136 |
+| Highest pressure over a gap of 50.8 mm (kPa) | 18 | 18 |
+| Friction to climb a lip of 5.9 mm up the slope | 0.81 | not worked out |
+<!-- short end -->
+
+- **They do not drop in, but the pressure is a problem.** The peak is about five times limit L4, and above the 7200 Pa of test 3, part D. The value is for a stiff track, and for crossed tracks 300 mm apart (assumed). A soft track would spread the load more.
+- **Climbing a lip at 25 deg needs more grip than our best wet value** (0.76). It would then climb with a safety factor below 1.5.
+- **Frame lip:** the brush float covers a lip of up to about 5.9 mm, and the lane change needs a lip under about 6 mm (both estimates from the 3D model). Our range is 0 to 5 mm of lip **plus** 0 to 10 mm of height mismatch (Q7), so up to 15 mm. **The prototype covers only part of it.** The lip is still NULL, so we measure it first.
+
 ---
 
 ## Why we are asking this now

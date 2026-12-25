@@ -4,6 +4,10 @@
 
 Status: checked. Date: 2026-12-24, Step 4 extended on 2026-12-25. Check script: `checks/check_06_candidate_concepts.py`. Simulation and figures: `figures/make_entry_06_figures.py`, which imports the simulation of entry 05. Results: `data/processed/entry_06_concepts.csv` and `entry_06_adaptability.csv`.
 
+## Revision note, 2026-12-25
+
+Old concepts A and B are **no longer our main concepts**. A design review chose a small SR1-style tracked prototype (Q23). We add it and a suction-cup walker to the comparison in [Step 7](#added-2026-12-25-the-walker-and-the-sr1-style-prototype). The scoring below stays as history. Downforce is deferred, not closed (Q20, Q26).
+
 ---
 
 ## Why we are asking this now
@@ -32,11 +36,11 @@ The short answer: all three concepts reach 100% in the simulation without turnin
 | Sideways move | second set of tracks at right angles, lowered in turn | same as A | a plate lifts the robot, which turns above it, drives across, and turns back |
 | Upper edge | two side brushes, running during the lane changes at the top | liftable top-edge brush, 1185 mm, only on the last strip | top pass in both headings, before the lanes |
 | Lower edge (Q9) | sideways along the edge, main brush running | same as A | robot turned along the row, both headings |
-| Closest catalogue robots | #11 (tracks, 600 x 400 mm), #7 | #6 (tracks, 1134 mm wide), #1 (1020 mm long) | #11, #7 |
+| Closest catalogue robots | #11 (tracks, 600 x 400 mm), #7 | #6 (tracks, 1134 mm wide); #1 is similar only in width | #11, #7 |
 
 Four remarks:
 
-- **#1 (IFBOT X3) supports the size and mass of B, but not its drive.** Its product page lists one main and two auxiliary suction cups as parts that wear [C4], and our catalogue says that it rotates on the panel. So it probably holds and moves by suction, not on tracks. #6 (Teinnova SR1) does have tracks, a 1300 mm cleaning width and a limit of 25 deg [C5].
+- **#1 (IFBOT X3) is similar to B only in width** (1020 mm against 1185). *Corrected 2026-12-25:* we wrote before that it supports the size and mass of B. It does not: it holds and moves on three movable suction cups [C4], not on tracks, so its 6.2 kg tells us little about a tracked robot. We still use it as the lower end of the mass range below, so **that end is too optimistic**. #6 (Teinnova SR1) does have tracks, a 1300 mm cleaning width and a limit of 25 deg [C5].
 - **The top-edge brush of B is not short.** Q13 rules out a full-length second brush *that works on every lane as a main brush*, and keeps a *short* one. This brush is long, but runs only on the last strip. B needs Q21 to allow that.
 - **Side brushes for B also reach 100%**, but only by luck: the glass that they miss lies in the row gap. With modules 1000 mm wide and 1700 mm long and no gaps, they reach only 97.6%. So we do not use them for B.
 - **We looked for a fourth concept.** The only other way to move sideways in our catalogue is #18, with four Mecanum wheels (wheels with angled rollers). It is a design without measured results, and small rollers cannot give the hundreds of cm² of contact that L4 asks for. We leave it out.
@@ -394,6 +398,23 @@ An error in heading is the hardest part for A and B. #25 reports a position erro
 | Downforce at 30 deg takes more power than a battery can give for a full run (Step 4, entry 09) | clean dry above the wet limit (Q22), choose another source of downforce, or limit the tilt |
 | Short pressure peaks of up to 7200 Pa harm the glass or the frame (test 3 part D, test 5) | A cannot cross the row gap with its example gauge (entry 07): drop A or widen it |
 
+### Added 2026-12-25: the walker and the SR1-style prototype
+
+A design review compared two more robots. We did not run them through the simulation, so the table has no coverage or time.
+
+| Criterion | Suction-cup walker (IFBOT X3 style) | **SR1-style prototype (Q23)** | Old concept B, for comparison |
+|---|---|---|---|
+| How it moves | in steps, cup by cup | smoothly, on tracks | smoothly, on tracks |
+| How it holds | suction cups | friction only | friction, with downforce when steep |
+| Brushes | not defined | two units of 1090 mm (from the 3D model) | one of 1185 mm, and a top-edge brush |
+| Lane change | not defined | crossed tracks (Q24) | crossed tracks |
+| Mass (kg) | not worked out; #1 has 6.2 | 15.27 before wiring, fittings and screws (from the 3D model) | 7.7 to 22.0 (estimate) |
+| Tilt | #1: its maker claims up to 45 or 50 deg | rated for 25 deg (Q26) | 0 to 30 deg, with downforce |
+| Main worry | one cup alone could peel off at 30 deg (our estimate) | track pressure (Q15), grip with a hose (Q27) | downforce power (Q20) |
+| Result | **dropped** | **main concept** | kept as history |
+
+**Why the prototype:** it moves smoothly, needs no fans or pumps, and a product of the same kind exists (#6, up to 25 deg by its maker's data). **Why not the walker:** it moves in steps, and a single cup may not hold. Suction may return later as extra hold only.
+
 ## What this entry commits us to, and what is still open
 
 **Commits us to:**
@@ -418,7 +439,7 @@ An error in heading is the hardest part for A and B. #25 reports a position erro
 - [C1] Pololu, 50:1 metal gearmotor 37D x 70L mm with encoder. https://www.pololu.com/product/4753 (maker's page, read: 205 g)
 - [C2] Actuonix, linear actuator P16-50-22-12-P. https://www.actuonix.com/p16-50-22-12-p (maker's page, read: 95 g, highest load 50 N)
 - [C3] FMS 70 mm ducted fan, 12 blades, 6S. https://racer.lt/item/fms-70mm-6s-12-blades-ducted-fan-edf-unit-with-2860-1850kv-brushless-inrunner-motor-2300.html (seller's page, read: 240 g, 25.0 V, 64 A, 2.52 kg; no independent test)
-- [C4] #1, product page. https://circle-bird-kl6j.squarespace.com/ifbot-x3 (read: 6.2 kg with battery, 1020 x 188 x 180 mm, suction cups. It states 0 to 45 deg, and another page of the maker up to 50 deg)
+- [C4] #1, product page. https://circle-bird-kl6j.squarespace.com/ifbot-x3 (read: 6.2 kg with battery, 1020 x 188 x 180 mm, suction cups. It states 0 to 45 deg and "three movable suckers", and another page of the maker up to 50 deg. Read again on 2026-12-25)
 - [C5] #6, catalogue page. https://pdf.directindustry.com/pdf/teinnova-tecai-innova-sl/sr1-solar-panel-cleaning-robot/190945-1165177.html (text of the page read: 20 kg, tracks, 1300 mm, 25 deg)
 - [C6] #7, seller's page. https://www.directindustry.com/prod/solarcleano-sarl/product-4568613-2585215.html (archived copy read: 27 kg without brushes). The other mass is from a search summary of https://windowcleaner.com/products/solarcleano-m1 (not opened)
 - [C7] NASA Glenn Research Center, Propeller Thrust. https://www.grc.nasa.gov/www/k-12/airplane/propth.html (read)

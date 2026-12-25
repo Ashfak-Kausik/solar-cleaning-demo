@@ -425,6 +425,11 @@ def main():
     cited, listed = (set(re.findall(r"\bR\d+\b", x)) for x in (" ".join(re.findall(r"\[R\d+[^\]]*\]", body)),
                                                              " ".join(re.findall(r"^- \[R\d+\]", references, re.M))))
     r.claim("every reference is cited and listed", cited == listed, str(sorted(cited ^ listed) or len(listed)))
+    note = entry.split("## Revision note, 2026-12-25")[1].split("## Why we are asking")[0]
+    side = (W - 1090) / 2
+    r.claim("prototype roller of 1090 mm: 22 mm and 12 mm left at the sides, and two lanes cannot cover the block",
+            f"leaves {side:.0f} mm of the module" in note and f"{side - BF:.0f} mm of glass stay dirty" in note
+            and f"reach {2 * 1090} mm" in note and f"has {2 * (W - 2 * BF):.0f} mm of glass" in note and 2 * 1090 < 2 * (W - 2 * BF) <= 3 * 1090)
     return r.exit_code()
 
 

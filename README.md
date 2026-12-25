@@ -6,9 +6,11 @@ An autonomous cleaning robot for the rooftop PV arrays at MIST, Dhaka.
 
 Phase 1 (now): we build an autonomous cleaner that cleans a 2 x 2 block of MIST panels (two modules along the row, two up the slope) completely, without scratching the glass and without falling, in one run. A person places it and takes it away.
 
-Phase 2 (later): a UAV carries the cleaner to the panels, picks it up after cleaning or on a fault, and returns it to its station.
+Phase 2 (later): a UAV places the cleaner on the panels, and picks it up after cleaning or on a fault. It does not move it between lanes.
 
-Our [status review of 24 December 2026](docs/status_review_2026-12-24.md) sums up what we have found, what we have decided, what is still open and what comes next.
+Our main concept since 25 December 2026 is a small tracked prototype with two brush units, rated for 25 deg, with water from a hose (decisions Q23 to Q29). Nothing has been built yet.
+
+Our [status review of 25 December 2026](docs/status_review_2026-12-25.md) says what changed, what is open, and which safety points we must fix. The [longer review of 24 December](docs/status_review_2026-12-24.md) sums up entries 00 to 07 for the earlier concepts.
 
 ## Our panel
 
@@ -16,7 +18,7 @@ Astronergy ASTRO N5, 590 W, model CHSM72N(DG)/F-BH: 2278 x 1134 x 30 mm, 2.0 mm 
 
 ## Demo
 
-Live demo: https://ashfak-kausik.github.io/solar-cleaning-robot/ (source: `index.html`, screenshots in `docs/demo_screenshots/`). It is a kinematic illustration of our Phase 1 and Phase 2 plan, not a physics simulation. Our old arm demo is in `archive/arm-concept/demo/`.
+Live demo: https://ashfak-kausik.github.io/solar-cleaning-robot/ (source: `index.html`, screenshots in `docs/demo_screenshots/`). It shows an **earlier concept**, not the one of decision Q23. It is a kinematic illustration of our Phase 1 and Phase 2 plan, not a physics simulation. Our old arm demo is in `archive/arm-concept/demo/`.
 
 For sharing: [video of our Phase 2 mission at 4x speed](docs/demo_phase2.mp4) and a [15 s GIF of the cleaning](docs/demo_cleaning.gif), shown at 2x speed.
 
@@ -31,7 +33,7 @@ For sharing: [video of our Phase 2 mission at 4x speed](docs/demo_phase2.mp4) an
 | sim/ | simulation models and results |
 | cad/ | SOLIDWORKS files and exported STEP/STL |
 | firmware/ | robot control code |
-| tests/ | lab and roof test protocols; the slide, brush force, scratch, droppings and gap crossing tests are in [docs/test_plan.md](docs/test_plan.md) |
+| tests/ | lab and roof test protocols; the ten lab tests are in [docs/test_plan.md](docs/test_plan.md) |
 | data/ | raw and processed measurements |
 | archive/arm-concept/ | our earlier arm + crawler concept, demo console and contact study (not active) |
 

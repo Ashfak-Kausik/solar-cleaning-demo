@@ -4,6 +4,8 @@
 
 Status: checked. Date: 2026-12-24. Check script: `checks/check_00_reference_designs.py`.
 
+**Note, 2026-12-25:** we updated #1 (IFBOT X3) and #6 (Teinnova SR1) in the catalogue. The X3 holds on three movable suction cups, so "mechanism not published" in the tables below is out of date. Its maker states 0 to 45 deg on one page and up to 50 deg on another. The SR1 crosses a 10 cm gap in its maker's video. We keep the scores as they were given.
+
 ---
 
 ## Why we are asking this first

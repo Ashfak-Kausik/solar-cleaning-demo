@@ -21,9 +21,11 @@ Planned entries, not started yet:
 
 | No. | Title |
 |---|---|
-| 08 | Traction and drive sizing (tracks sized for the crossing of entry 07, and downforce, for 0 to 30 deg; the controller reads the tilt with an IMU, Q19 and Q20) |
-| 09 | Energy and water budget (including the power for downforce, Q20 and Q22) |
-| 10 | Edge sensing and fall prevention (speed, braking and downforce follow the measured tilt, Q16, Q18 and Q20; telling a gap from an edge, entry 07; the heading of concept B within 0.7 deg, Q21) |
+| 08 | Traction and drive sizing (main and crossed tracks, 25 deg, braking and holding when stopped, brush drag, hose pull) |
+| 09 | Mass, energy and water budget (15 kg target, hose supply) |
+| 10 | Edge sensing and fall prevention (including the safety line) |
+
+Entries 02 to 07 were written before the design review of 2026-12-25 (Q23). Each has a revision note at the top that says what no longer carries over.
 
 What the status means:
 
@@ -53,7 +55,7 @@ From the root of the repository, after `pip install -r requirements.txt` (the ch
 python notebook/checks/run_all.py
 ```
 
-It prints PASS or FAIL for every claim, and ends with an error code if anything fails. At the end it runs `mutation_test.py`, which copies the repository to a temporary folder, plants one known error per entry, and confirms that the matching check fails. This shows that the checks can really find errors.
+It prints PASS or FAIL for every claim, and ends with an error code if anything fails. At the end it runs `mutation_test.py`, which copies the repository to a temporary folder, plants known errors, at least one per entry, and confirms that the matching check fails. This shows that the checks can really find errors.
 
 ## Files
 

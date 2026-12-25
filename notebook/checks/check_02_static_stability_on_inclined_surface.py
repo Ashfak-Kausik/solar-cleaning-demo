@@ -242,6 +242,19 @@ def main():
     r.claim("Q20 is proposed and quotes these tables", "Status: **proposed**" in q20 and all(x in q20 for x in (
         list3(first, 2), list3(first, 5) + " N", list3(second, 5) + " N", list3(second, 1) + " deg",
         *(f"{q[1]}" for q in first), f"{first[0][6]} to {first[2][6]}")))
+    # Revision note of 2026-12-25: the prototype is rated for 25 deg (Q26), and the hose (Q27)
+    note = entry.split("## Revision note, 2026-12-25")[1].split("## Why we are asking")[0]
+    s25, c25 = math.sin(math.radians(25)), math.cos(math.radians(25))
+    r.claim("friction table for the rated 25 deg is right", [row[1] for row in table(entry, "rated")]
+            == [f"{s25 / c25:.3f}", f"{1.5 * s25 / c25:.2f}", f"{1.5 * (s25 + 0.48 / G_ACC) / c25:.2f}"]
+            and "0.466 to hold and 0.70 with $n$ = 1.5" in everything.split("### Q26.")[1])
+    r.claim("at 25 deg a friction of 0.76 leaves 0.36 m/s2 and 0.70 leaves nothing", f"{G_ACC * (0.76 * c25 / 1.5 - s25):.2f}" == "0.36"
+            and abs(G_ACC * (0.70 * c25 / 1.5 - s25)) < 0.005 and "about 0.36 m/s² is left" in note)
+    hose, robot = 0.5 * 2 * float(site[7]["Value"]) / 1000, 15.27  # kg, estimate and 3D model
+    r.claim("hose estimate: 2.3 kg pull with 9.4 N and raise 0.70 to 0.80", f"{hose:.1f}" == "2.3" and f"{hose * G_ACC * s25:.1f}" == "9.4"
+            and f"{1.5 * s25 * (1 + hose / robot) / c25:.2f}" == "0.80" and "9.4 N down the slope" in note and "raises 0.70 to about 0.80" in note
+            and "about 9.4 N" in everything.split("### Q27.")[1])
+
     # Dry friction (Q22): limits by stepping the tilt up until the friction runs out
     def highest(have, braking=0.0):
         i = 0
