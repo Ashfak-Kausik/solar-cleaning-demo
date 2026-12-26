@@ -2,6 +2,8 @@
 
 For the team to print (landscape, A4). It covers every value in `data/raw/mist_site_panel.csv` that is NULL or not confirmed. "Row" is the row number in that file. The reasoning is in `notebook/entry_01_site_and_panel_parameters.md`, and the tables here must match it. The lab tests (No. 26 and 27) are described step by step in [test_plan.md](test_plan.md).
 
+For a short visit, print the [roof visit sheet](roof_visit_sheet.md). It has the most urgent readings in a short form.
+
 ## Before we start
 
 - **Permission:** we get permission for the roof and tell the person responsible for the PV system.

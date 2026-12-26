@@ -29,6 +29,14 @@ Our old arm demo is in `archive/arm-concept/demo/`.
 
 From an **earlier version** of the demo, not updated yet: [video of our Phase 2 mission at 4x speed](docs/demo_phase2.mp4), a [15 s GIF of the cleaning](docs/demo_cleaning.gif) at 2x speed, and the screenshots in `docs/demo_screenshots/`.
 
+## 3D model
+
+Open the 3D model: https://ashfak-kausik.github.io/solar-cleaning-robot/robot3d.html
+
+Turn it, take it apart, and tap a part to see its name. It is a **draft** that we update when the design changes. The STEP file for SOLIDWORKS is [cad/robot.step](cad/robot.step). **Nothing should be built from it yet.**
+
+[Parts selection (not finalized)](docs/parts_list.md)
+
 ## Folders
 
 | Folder | What we keep there |
