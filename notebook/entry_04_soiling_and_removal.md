@@ -4,6 +4,10 @@
 
 Status: checked. Date: 2026-12-24. Check script: `checks/check_04_soiling_and_removal.py`. Figures: `figures/make_entry_04_figures.py`. Quoted values with their source text: `data/processed/entry_04_quoted_values.csv`. Test procedures: [docs/test_plan.md](../docs/test_plan.md).
 
+## Revision note, 2026-12-27
+
+The rollers are now 600 mm long and 90 mm in diameter (Q30). The brush force of the new units is not known yet. If they still press with 4 to 6 N (estimate for the old model), that is 6.7 to 10.0 N/m, because the rollers are shorter. Test 6 measures it. *The note of 2026-12-25 below is for the old 15.27 kg model and stays as history.*
+
 ## Revision note, 2026-12-25
 
 The prototype (Q23) has its **sprinkler bars inside the hoods**, above the rollers (Q28), and gets water by hose (Q27). So the water budget of Step 4 no longer sets a tank mass.

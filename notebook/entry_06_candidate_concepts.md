@@ -413,6 +413,8 @@ A design review compared two more robots. We did not run them through the simula
 | Main worry | one cup alone could peel off at 30 deg (our estimate) | track pressure (Q15), grip with a hose (Q27) | downforce power (Q20) |
 | Result | **dropped** | **main concept** | kept as history |
 
+*Changed 2026-12-27:* the prototype is smaller now, with rollers of 600 mm and 12.85 kg before wiring, hose and water (Q30). The table shows the model of 2026-12-25.
+
 **Why the prototype:** it moves smoothly, needs no fans or pumps, and a product of the same kind exists (#6, up to 25 deg by its maker's data). **Why not the walker:** it moves in steps, and a single cup may not hold. Suction may return later as extra hold only.
 
 ## What this entry commits us to, and what is still open

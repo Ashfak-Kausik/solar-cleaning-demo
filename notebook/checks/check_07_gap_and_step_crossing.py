@@ -230,7 +230,7 @@ def main():
     q21 = decisions.split("### Q21.")[1].split("\n### ")[0]
     r.claim("Q21 stays proposed and carries this result", "Status: **proposed**" in q21 and "Entry 07 widens the lead of B" in q21 and "not 15" in q21)
 
-    # Revision note of 2026-12-25: tracks of 300 and 220 mm at 25 deg, 15.27 kg, centre of mass 72 mm high
+    # Revision note of 2026-12-25 (history, replaced by Q30): tracks of 300 and 220 mm at 25 deg, 15.27 kg, centre of mass 72 mm high
     short = table(entry, "short")
     weight, c, s = 15.27 * G_ACC, math.cos(t(25)), math.sin(t(25))
     low = 72 * math.tan(t(25))  # mm, the load acts this far downhill of the middle
@@ -248,6 +248,18 @@ def main():
     x = 0.82 / N  # both sides of the balance at the stated friction
     r.claim("prototype: a lip of 5.9 mm at 25 deg needs 0.82", short[2][1] == "0.82"
             and abs((1 - share) * x + share * (x - k) / (1 + x * k) - math.tan(t(25))) < 0.004)
+
+    # Revision note of 2026-12-27: smaller prototype (Q30), 12.85 kg, centre of mass 78 mm high (86.5 lifted) and 15 mm uphill
+    small = table(entry.split("## Revision note, 2026-12-27")[1].split("## Revision note, 2026-12-25")[0], "small")
+    weight, low = 12.85 * G_ACC, 78 * math.tan(t(25)) - 15
+    r.claim("smaller prototype: shortest lengths for a gap of 60 mm are 184 and 134 mm, so 350 and 190 mm bridge it",
+            same(2 * (60 + N * low), small[0][1]) and same(2 * (60 + N * 86.5 * 0.48 / G_ACC / c), small[0][2])
+            and float(small[0][1]) < 350 and float(small[0][2]) < 190)
+    main_peaks = [weight * c / 49 * ratio(350, g, low) for g in (20, 60)]  # kPa
+    crossed_peak = weight * (c / 2 + (86.5 * s - 15 * c) / 240) / 19.38 * ratio(190, 50.8, 0)
+    r.claim("smaller prototype: peaks of 4 and 7 kPa under the main tracks, 13 kPa under the crossed ones",
+            f"{main_peaks[0]:.0f} for 20 mm, {main_peaks[1]:.0f} for 60 mm" == small[1][1] and f"{crossed_peak:.0f} for 50.8 mm" == small[1][2]
+            and min(main_peaks) > 3.6 and crossed_peak > 7.2, f"{main_peaks[0]:.1f}, {main_peaks[1]:.1f}, {crossed_peak:.1f} kPa")
 
     # Writing rules
     r.claim("no em or en dashes", not re.search("[\u2012-\u2015\u2212]", entry))

@@ -8,7 +8,8 @@ Your own files are never changed.
 Where the errors come from: those for entries 01, 02, 04 and 05 repeat errors that we first
 planted by hand. For entry 03 we did not record which errors we had planted, and for entry 00
 we had planted none, so these two are new. Those for entries 06 and 07 were written with
-the entry. The second group guards the numbers of the design review of 2026-12-25.
+the entry. The second group guards the numbers of the design review of 2026-12-25,
+and the third those of the smaller prototype of 2026-12-27 (Q30).
 
 Usage, from anywhere: python notebook/checks/mutation_test.py
 """
@@ -68,6 +69,19 @@ MUTATIONS = [
     ("07", "the peak under the crossed tracks is changed from 15 to 5 kPa", E07, "| 15 for 50.8 mm |", "| 5 for 50.8 mm |", "about 15 kPa"),
     ("07", "the peak under tracks of 450 mm is changed from 6 to 3 kPa", E07, "6 kPa at 60 mm", "3 kPa at 60 mm", "tracks of 450 mm"),
     ("07", "the friction on a lip is changed from 0.82 to 0.72", E07, "up the slope | 0.82 |", "up the slope | 0.72 |", "lip of 5.9 mm"),
+    # Smaller prototype of 2026-12-27 (Q30), one per new claim
+    ("02", "the friction with a hose is changed from 0.82 to 0.72", E02, "about **0.82**", "about **0.72**", "hose raises 0.70 to 0.82"),
+    ("03", "a peak of the smaller prototype is changed from 3186 to 3816 Pa", E03, "| 3785 | 3186 |", "| 3785 | 3816 |", "track table by the method"),
+    ("03", "Q30 says 3290 Pa instead of 3190 for the main tracks", DEC, "**3190 Pa**, meets", "**3290 Pa**, meets", "main tracks 3190 Pa"),
+    ("03", "Q30 says 3370 Pa instead of 3570 for the crossed track", DEC, "about **3570 Pa**", "about **3370 Pa**", "lower crossed track 3570 Pa"),
+    ("03", "the mass margin in Q30 is changed from 0.11 to 1.1 kg", DEC, "**about 0.11 kg more**", "**about 1.1 kg more**", "reach the limit at 12.96 kg"),
+    ("03", "the mass in Q30 is changed from 12.85 to 12.58 kg", DEC, "| **12.85** before", "| **12.58** before", "Q30 has the new sizes"),
+    ("04", "the brush force per metre is changed from 10.0 to 12.0 N/m", "notebook/entry_04_soiling_and_removal.md", "6.7 to 10.0 N/m", "6.7 to 12.0 N/m", "roller of 600 mm"),
+    ("05", "the overlap of the lanes in Q30 is changed from 50 to 80 mm", DEC, "overlap of 50 mm (entry 05)", "overlap of 80 mm (entry 05)", "four lanes cover"),
+    ("05", "the top strip is changed from 589 to 489 mm", E05, "589 mm stay dirty", "489 mm stay dirty", "top strip of 589 mm"),
+    ("05", "the distance of the tracks from the edge is changed from 210 to 310 mm", E05, "still 210 mm away", "still 310 mm away", "stay 210 mm"),
+    ("07", "the shortest main track is changed from 184 to 284 mm", E07, "(mm) | 184 |", "(mm) | 284 |", "184 and 134 mm"),
+    ("07", "the peak under the crossed tracks is changed from 13 to 3 kPa", E07, "| 13 for 50.8 mm |", "| 3 for 50.8 mm |", "13 kPa under the crossed"),
 ]
 
 

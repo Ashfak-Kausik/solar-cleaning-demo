@@ -313,6 +313,8 @@ Status: **proposed**.
 - The best wet friction of paper #16 (0.76) was measured at 4316 Pa. By our own rule above we may not use it for these tracks.
 - With +/- 10 mm for the centre of mass, the main tracks need 595 to 666 cm².
 
+**Note added 2026-12-27.** Q30 replaces this model and the proposal below. The numbers of this note stay as history.
+
 **Proposed for the next model:** main tracks of **2 x 65 x 450 mm = 585 cm²**. The highest pressure at 25 deg is then 3360 Pa, and they carry up to about 16.4 kg. They conflict with the present position of the crossed tracks, so **the layout must change**. The crossed tracks still need more area. Entry 08 decides.
 
 ### Q16. How hard may the robot speed up and brake?
@@ -552,7 +554,7 @@ Status: **proposed**.
 
 ### Q23. What is our main robot concept?
 
-Status: **decided** (design review, 2026-12-25).
+Status: **decided** (design review, 2026-12-25). Q30 replaced the sizes on 2026-12-27. The concept stays.
 
 **Decision.** We build a **small tracked prototype in the style of the Teinnova SR1** (#6). **This replaces concepts A and B of Q21 as our main concepts.**
 
@@ -599,7 +601,7 @@ Status: **decided** (design review, 2026-12-25).
 
 ### Q25. How heavy may the robot be?
 
-Status: **decided** (design review, 2026-12-25). **Target NOT met.**
+Status: **decided** (design review, 2026-12-25). **Target NOT met.** (Q30 replaced this model on 2026-12-27: 12.85 kg before wiring, hose and water. The target of 15 kg stays.)
 
 **Decision.** The mass target is **up to 15 kg**. The 3D model is **15.27 kg before wiring, fittings and screws** (from the 3D model), so it is already 0.27 kg above the target.
 
@@ -660,7 +662,7 @@ Status: **decided for the prototype** (design review, 2026-12-25). The part with
 
 ### Q28. How are the brush units built?
 
-Status: **proposed**.
+Status: **proposed**. Q30 replaced the roller length on 2026-12-27: 600 mm and 4 lanes.
 
 **Decision.**
 
@@ -686,7 +688,7 @@ Status: **proposed**.
 
 ### Q29. What does the back brush do?
 
-Status: **proposed**. (Changed from open later on 2026-12-25.)
+Status: **proposed**. (Changed from open later on 2026-12-25. The distances below are for the old model, Q30 has the new ones.)
 
 **Decision.** The back brush **stays lifted**. It works only on the **top strip** and on **wet droppings**. This needs an exception to Q10 and Q13, which both now carry.
 
@@ -709,3 +711,55 @@ Options (b) and (c) leave the top strip dirty, so they fail our rule of full cov
 **What will settle it.** Test 7 (does dust reach the tracks?), a full simulation of the new robot, and the mass list (Q25).
 
 **Affects.** Entries 05 and 08, CAD, tests 6 and 7.
+
+---
+
+## 2026-12-27
+
+### Q30. How big and how heavy is the prototype now?
+
+Status: **decided** (2026-12-27).
+
+**Decision.** We build a **smaller prototype, to cut cost and weight**. **This replaces the 17.45 kg model.** It also replaces the sizes in Q23, the model mass in Q25, the track sizes in Q15 and the roller length in Q28. The concept of Q23, the target of 15 kg (Q25) and the rating for 25 deg (Q26) stay.
+
+| Quantity | Model of 2026-12-25 (Q23, history) | **New model** |
+|---|---|---|
+| Mass (kg) | 15.27 before wiring, fittings and screws | **12.85** before wiring, hose and water |
+| Length x width x height (mm) | 1150 long over both brush units | **937 x 651 x 238** |
+| Rollers (mm) | 1090 long | **600 long, 90 diameter** |
+| Main tracks (mm) | 2 x 60 x 300 | **2 x 70 x 350** |
+| Crossed tracks (mm) | 2 x 70 x 220 | **2 x 102 x 190** |
+| Lanes on the block | 3 (2 with the proposed roller of 1185 mm) | **4**, two per module |
+
+**History.** We never entered the 17.45 kg model in this log, so only its mass is recorded here. The notes on the 15.27 kg model stay in Q15, Q23 to Q29 and the revision notes of 2026-12-25, and our checks still verify them.
+
+**Track pressure at 25 deg (calculated, entry 03).** Limit L4 is 3600 Pa.
+
+| Tracks | Centre of mass 15 mm uphill | Centre of mass in the middle |
+|---|---|---|
+| Main tracks, highest pressure | **3190 Pa**, meets L4 | **3780 Pa**, fails |
+| Lower crossed track, mean pressure | about **3570 Pa**, just meets L4 | about 3940 Pa, fails |
+
+So **the centre of mass must sit 15 mm uphill of the middle.** This is a requirement for the layout, not a detail. The pressures fit a centre of mass about 78 mm above the glass, 8.5 mm more when the crossed tracks lift the robot, and crossed tracks 240 mm apart. The spacing is from the drawn model, and we inferred both heights from the pressures. **All three must be confirmed in CAD.**
+
+**Alternatives rejected.** Keeping the 17.45 kg model: it costs and weighs more, and it is above our target of 15 kg.
+
+**Consequences.**
+
+- Four lanes instead of two or three mean three sideways moves. Two rollers side by side cover one module with an overlap of 50 mm (entry 05).
+- Q29 still holds: with the front brush only, the top 589 mm stay dirty.
+- A full hose raises the friction we need at 25 deg from 0.70 to about 0.82, more than before, because the robot is lighter (entry 02).
+- The peaks while crossing a gap stay above L4 (entry 07).
+
+**Open issues.**
+
+| No. | Issue | What it means |
+|---|---|---|
+| 1 | **The drive sprocket does not lock to the motor shaft and has no teeth.** | The motor cannot drive the track, and cannot hold the robot on a slope. |
+| 2 | **One line from above cannot stop a fall over the side edge.** | The robot could swing over the side. We need a second line or another side stop (entry 10). |
+| 3 | **The drive motors need a water rating.** | They work next to the sprinklers. The rating is NULL until we choose the motors. |
+| 4 | **About 1 kg more puts the crossed tracks over the limit.** | At 13.85 kg the lower one carries about 3850 Pa. The real margin is smaller: 3600 Pa is reached at 12.96 kg, only **about 0.11 kg more**. Wiring, hose and water are not in the 12.85 kg yet, so the crossed tracks need more area or the robot must lose mass. |
+
+**What will settle it.** The mass list (entry 09), a scale, the position of the centre of mass in CAD, and test 9.
+
+**Affects.** Entries 02 to 05 and 07 to 10, CAD, the test plan, the project brief and the demo.

@@ -182,6 +182,9 @@ def main():
     r.claim("prototype brush: 4 to 6 N on 1090 mm is 3.7 to 5.5 N/m, 9 to 13 times the dust example", all(
         "3.7 to 5.5 N/m" in x for x in (entry, q28)) and f"{4 / 1.09:.1f} {6 / 1.09:.1f}" == "3.7 5.5"
         and f"{round(4 / 1.09 / dust)} to {round(6 / 1.09 / dust)} times" in q28)
+    small = entry.split("## Revision note, 2026-12-27")[1].split("## Revision note, 2026-12-25")[0]
+    r.claim("smaller prototype: 4 to 6 N on a roller of 600 mm is 6.7 to 10.0 N/m", f"{4 / 0.6:.1f} to {6 / 0.6:.1f} N/m" == "6.7 to 10.0 N/m"
+            and "6.7 to 10.0 N/m" in small)
     return r.exit_code()
 
 

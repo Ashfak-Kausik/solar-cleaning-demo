@@ -4,6 +4,10 @@
 
 Status: checked. Date: 2026-12-24. Check script: `checks/check_02_static_stability_on_inclined_surface.py`. Figures: `figures/make_entry_02_figures.py`.
 
+## Revision note, 2026-12-27
+
+**The prototype is smaller now (Q30): 12.85 kg before wiring, hose and water.** The friction needed without a hose does not depend on the mass, so the table below still holds. The hose matters more: the same 9.4 N now raise 0.70 to about **0.82** (0.80 before), further above our best wet value of 0.76. *The note of 2026-12-25 below is for the old 15.27 kg model and stays as history.*
+
 ## Revision note, 2026-12-25
 
 **Friction is our main hold again.** The prototype (Q23) has no fans and no suction. It is rated for 25 deg (Q26).

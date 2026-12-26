@@ -255,7 +255,7 @@ def main():
     r.claim("wet runs at friction 0.76: 0.16 m/s at 25 deg with 50 mm to stop, or up to 24.4 deg; at 0.70 up to 22.5 deg",
             f"{left * (math.sqrt(0.01 + 0.1 / left) - 0.1):.2f}" == "0.16" and f"{highest_tilt(0.76, 0.48):.1f}" == "24.4" and f"{highest_tilt(0.70, 0.48):.1f}" == "22.5"
             and all(x in q26 for x in ("about 0.16 m/s at 25 deg", "up to 24.4 deg", "at or below 22.5 deg", "0.78 keeps our braking room")))
-    hose, robot = 0.5 * 2 * float(site[7]["Value"]) / 1000, 15.27  # kg, estimate and 3D model
+    hose, robot = 0.5 * 2 * float(site[7]["Value"]) / 1000, 15.27  # kg, estimate and the old 3D model (history, Q30)
     r.claim("hose estimate: 2.3 kg pull with 9.4 N and raise 0.70 to 0.80", f"{hose:.1f}" == "2.3" and f"{hose * G_ACC * s25:.1f}" == "9.4"
             and f"{1.5 * s25 * (1 + hose / robot) / c25:.2f}" == "0.80" and "9.4 N down the slope" in note and "raises 0.70 to about 0.80" in note
             and "about 9.4 N" in everything.split("### Q27.")[1])
@@ -374,6 +374,11 @@ def main():
     r.claim("every equation is followed by a symbol table or, after one short line, by another equation",
             bool(parts) and HEADER in parts[-1] and all(len(p.split(HEADER)[0].strip()) < 120 for p in parts),
             f"{len(parts)} equations")
+
+    # Revision note of 2026-12-27: smaller prototype (Q30)
+    small, q30 = entry.split("## Revision note, 2026-12-27")[1].split("## Revision note, 2026-12-25")[0], everything.split("### Q30.")[1]
+    r.claim("smaller prototype: the hose raises 0.70 to 0.82 at 12.85 kg", f"{1.5 * s25 * (1 + hose / 12.85) / c25:.2f}" == "0.82"
+            and "12.85 kg" in small and "about **0.82**" in small and "from 0.70 to about 0.82" in q30)
     return r.exit_code()
 
 

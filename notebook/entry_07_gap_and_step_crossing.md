@@ -4,6 +4,19 @@
 
 Status: checked. Date: 2026-12-25. Check script: `checks/check_07_gap_and_step_crossing.py`. Calculation and figures: `figures/make_entry_07_figures.py`. Results: `data/processed/entry_07_concepts.csv` and `entry_07_plot_data.csv`.
 
+## Revision note, 2026-12-27
+
+**The smaller prototype (Q30) has longer main tracks (350 mm) and shorter crossed tracks (190 mm).** Values at 25 deg, stiff tracks, with the centre of mass of entry 03, 15 mm uphill:
+
+<!-- small start -->
+| Question | Main tracks, 350 mm | Crossed tracks, 190 mm |
+|---|---|---|
+| Shortest length for a gap of 60 mm (mm) | 184 | 134 |
+| Highest pressure over the gap (kPa) | 4 for 20 mm, 7 for 60 mm | 13 for 50.8 mm |
+<!-- small end -->
+
+Both still bridge the gap. The peaks are lower than before, but **all stay above limit L4**, and the crossed tracks stay above the 7.2 kPa of test 3, part D. The friction on a frame lip is not recomputed, because the ramp of the new tracks is not known. *The note of 2026-12-25 below is for the old 15.27 kg model and stays as history.*
+
 ## Revision note, 2026-12-25
 
 **The tracks of the prototype (Q23) are shorter:** 300 mm on the glass with ramped ends of about 9 deg, and crossed tracks of 220 mm, 590 mm apart (from the 3D model). The two sets cross **different gaps**:

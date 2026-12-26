@@ -1,6 +1,6 @@
 # 00. Project brief (Phase 1: autonomous cleaner)
 
-Revision 0.2, 25 December 2026. The design review of that day changed the concept, the mass target, the water supply and the role of the UAV (decisions Q23 to Q29 in [notebook/decisions.md](../notebook/decisions.md)). Revision 0.1 is in the git history.
+Revision 0.3, 27 December 2026: smaller prototype (Q30). Revision 0.2, 25 December 2026: the design review of that day changed the concept, the mass target, the water supply and the role of the UAV (decisions Q23 to Q29 in [notebook/decisions.md](../notebook/decisions.md)). Revision 0.1 is in the git history.
 
 ## Goal
 
@@ -10,10 +10,10 @@ We build a cleaner robot that cleans a 2 x 2 block of MIST rooftop panels (Astro
 
 A **small tracked prototype** in the style of the Teinnova SR1 (Q23), not a final design:
 
-- a tracked car of about 680 x 330 mm (from the 3D model), with one roller brush unit at the front (downhill) and one at the back (uphill). The back brush stays lifted and works only on the top strip and on wet droppings (Q29, proposed);
+- a tracked car, 937 x 651 x 238 mm over both brush units, with rollers of 600 mm, so 4 lanes on the block (Q30). It has one roller brush unit at the front (downhill) and one at the back (uphill). The back brush stays lifted and works only on the top strip and on wet droppings (Q29, proposed);
 - it holds by friction only, without fans or suction cups, and is **rated for 25 deg**. Our full target range stays 0 to 30 deg (Q19, Q26);
 - it changes lanes by itself on crossed tracks and never turns on the glass (Q24);
-- **mass target: up to 15 kg. Not met yet:** the 3D model is 15.27 kg before wiring, fittings and screws (Q25);
+- **mass target: up to 15 kg** (Q25). The new model is **12.85 kg before wiring, hose and water** (Q30);
 - **water comes through a hose,** with no tank on board. We clean dry at every tilt in our range and use water only on droppings (Q22, Q27).
 
 ## What "done" means
@@ -35,11 +35,12 @@ UAV carrying and docking, and other refinements. We keep them in mind but do not
 
 The three open decisions of revision 0.1 now have answers: which example we follow (Q23), dry or wet (Q22, Q27), and how the robot holds on (friction, Q26). Open now:
 
-1. The tracks are too small for our pressure limit (Q15), and the mass is above the target (Q25).
+1. The tracks meet our pressure limit only with the centre of mass 15 mm uphill, and the crossed tracks have almost no mass margin (Q30).
 2. The roller length and the brush force (Q28), and whether the back brush harms our tracks (Q29).
 3. The hose: drag, weight, length and water pressure (Q27).
 4. Safety: no run on a slope until safety findings 1 to 6 of the [status review](status_review_2026-12-25.md) are closed, and no power until finding 7 is closed.
 5. How the robot holds when it stops or loses power: the model has no brake.
+6. The drive sprocket does not lock to the motor shaft and has no teeth, one line from above cannot stop a fall over the side edge, and the drive motors need a water rating (Q30).
 
 ## Source of facts
 

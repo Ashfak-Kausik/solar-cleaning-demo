@@ -447,6 +447,18 @@ def main():
     r.claim("heading limits of the 1185 mm roller: 0.8, 0.1 and 0.9 deg", [row[1] for row in table(entry, "heading")]
             == [angle(2 * 1185 - B, S - ME - 150 - 480), angle(BF, S), angle(spare, S)] and spare / 2 == 35.5
             and f"{(3 * 1090 - B) / 2:.0f}" == "476" and "overlap by 476 mm" in note)
+
+    # Revision note of 2026-12-27: smaller prototype (Q30), rollers 600 x 90 mm, 385 mm from the middle, tracks of 350 mm
+    small, q30 = entry.split("## Revision note, 2026-12-27")[1].split("## Revision note, 2026-12-25")[0], decisions.split("### Q30.")[1]
+    contact = 2 * math.sqrt(2 * 45 * 5 - 25)
+    middles = [x + side_ for x in (0, W + GX) for side_ in (300 - 8, W - 300 + 8)]
+    four = [(x - 300, x + 300, 0, S) for x in middles]
+    r.claim("smaller prototype: four lanes cover the block with 50 mm of overlap, three do not", covered(four, W, L) > 0.999999
+            and covered(four[:3], W, L) < 0.99 and middles[0] + 600 - middles[1] == 50 and all("50 mm" in x for x in (small, q30)))
+    strip = ME + 175 + 385 - contact / 2
+    r.claim("smaller prototype: top strip of 589 mm and 87.2% without the back brush", f"{strip:.0f}" == "589"
+            and f"{100 * covered([(0, B, 0, S - strip)], W, L):.1f}%" == "87.2%" and "87.2%" in small and all("589 mm" in x for x in (small, q30)))
+    r.claim("smaller prototype: tracks stay 210 mm from the edge with the back brush there", 385 - 175 == 210 and "210 mm" in small)
     return r.exit_code()
 
 

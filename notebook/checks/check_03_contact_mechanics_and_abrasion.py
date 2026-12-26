@@ -264,7 +264,7 @@ def main():
             f"{len(parts)} equations")
     cited, listed = (set(re.findall(r"\[(R\d)\]", x)) for x in entry.split("## References"))
     r.claim("every reference is cited and listed", cited == listed, str(sorted(listed)))
-    # Revision note of 2026-12-25: tracks of the 3D model (Q23), with the method of Step 1.
+    # Revision note of 2026-12-25 (history, replaced by Q30): tracks of the old 3D model (Q23), with the method of Step 1.
     # The highest pressure comes from the moment about the middle of the track, not from the formula.
     robot, centre = 15.27 * G_ACC, 0.072
 
@@ -298,6 +298,35 @@ def main():
     longer = tracks25(25, 0.450, 0.065)[1]
     r.claim("proposed tracks of 2 x 65 x 450 mm: 585 cm2, 3360 Pa, up to 16.4 kg at 25 deg", 2 * 65 * 450 / 100 == 585 and round(longer) == 3360
             and f"{15.27 * load_limit / longer:.1f}" == "16.4" and all(all(v in x for v in ("585 cm²", "3360 Pa", "16.4 kg")) for x in (entry, q15)))
+
+    # Revision note of 2026-12-27: smaller prototype (Q30). Lengths in m. The centre of mass is up_ uphill of the middle.
+    small, q30 = entry.split("## Revision note, 2026-12-27")[1].split("## Revision note, 2026-12-25")[0], decisions.split("### Q30.")[1]
+    mass, high, lifted, uphill, apart = 12.85, 0.078, 0.0865, 0.015, 0.240
+
+    def main_peak(deg, up_):
+        a_ = math.radians(deg)
+        moment = mass * G_ACC * (math.sin(a_) * high - math.cos(a_) * up_)
+        return mass * G_ACC * math.cos(a_) / (2 * 0.070 * 0.350) + abs(moment) / (2 * 0.070 * 0.350 ** 2 / 6)
+
+    def lower_crossed(up_, kg=mass):
+        return kg * G_ACC * (c25 / 2 + (s25 * lifted - c25 * up_) / apart) / (0.102 * 0.190)
+
+    wrong = []
+    for row in table(small, "small"):
+        deg = float(row[0])
+        want = (mass * G_ACC * math.cos(math.radians(deg)) / 0.049, main_peak(deg, 0), main_peak(deg, uphill))
+        wrong += [(deg, round(v, 1), x) for v, x in zip(want, row[1:], strict=True) if abs(v - float(x)) > 0.51]
+    r.claim("smaller prototype: track table by the method of Step 1", not wrong and len(table(small, "small")) == 4, str(wrong or ""))
+    r.claim("smaller prototype: main tracks 3190 Pa with the centre 15 mm uphill, 3780 Pa without", abs(main_peak(25, uphill) - 3190) < 10
+            and abs(main_peak(25, 0) - 3780) < 10 and 3190 < load_limit < 3780 and all("3190 Pa" in x and "3780 Pa" in x for x in (small, q30)))
+    r.claim("smaller prototype: lower crossed track 3570 Pa, and 3940 Pa with the centre in the middle", abs(lower_crossed(uphill) - 3570) < 5
+            and abs(lower_crossed(0) - 3940) < 5 and all("3570" in x and "3940 Pa" in x for x in (small, q30)))
+    most = mass * load_limit / lower_crossed(uphill)
+    r.claim("smaller prototype: crossed tracks reach the limit at 12.96 kg, and 1 kg more gives 3850 Pa", f"{most:.2f} {most - mass:.2f}" == "12.96 0.11"
+            and abs(lower_crossed(uphill, mass + 1) - 3850) < 5 and all("12.96 kg" in x and "0.11 kg" in x for x in (small, q30)) and "3850 Pa" in q30
+            and f"{mass * load_limit / main_peak(25, uphill):.1f}" == "14.5" and "14.5 kg" in small)
+    r.claim("Q30 has the new sizes and names the models it replaces", all(x in q30 for x in ("17.45 kg", "15.27", "**12.85**", "**937 x 651 x 238**",
+            "**600 long, 90 diameter**", "**2 x 70 x 350**", "**2 x 102 x 190**", "**4**, two per module")))
     return r.exit_code()
 
 

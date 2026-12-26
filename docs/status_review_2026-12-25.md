@@ -1,5 +1,7 @@
 # Status review, 25 December 2026
 
+*Update of 27 December 2026: the prototype is smaller now. Decision Q30 has the new sizes, masses, track pressures and four more open issues. The text below describes the older 15.27 kg model.*
+
 One page, after our design review. "E03" is notebook entry 03, "Q15" is a decision in [decisions.md](../notebook/decisions.md). The [review of 24 December](status_review_2026-12-24.md) covers the earlier concepts. **Nothing has been built or tested yet.**
 
 ## What changed, and why

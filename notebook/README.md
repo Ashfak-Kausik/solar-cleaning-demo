@@ -22,10 +22,10 @@ Planned entries, not started yet:
 | No. | Title |
 |---|---|
 | 08 | Traction and drive sizing (main and crossed tracks, 25 deg, braking and holding when stopped, brush drag, hose pull) |
-| 09 | Mass, energy and water budget (15 kg target, hose supply) |
+| 09 | Mass, energy and water budget (15 kg target, 12.85 kg model, hose supply) |
 | 10 | Edge sensing and fall prevention (including the safety line) |
 
-Entries 02 to 07 were written before the design review of 2026-12-25 (Q23). Each has a revision note at the top that says what no longer carries over.
+Entries 02 to 07 were written before the design review of 2026-12-25 (Q23). Each has a revision note at the top that says what no longer carries over. Entries 02 to 05 and 07 have a second one for the smaller prototype of 2026-12-27 (Q30).
 
 What the status means:
 

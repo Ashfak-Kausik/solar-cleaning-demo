@@ -8,7 +8,7 @@ Phase 1 (now): we build an autonomous cleaner that cleans a 2 x 2 block of MIST 
 
 Phase 2 (later): a UAV places the cleaner on the panels, and picks it up after cleaning or on a fault. It does not move it between lanes.
 
-Our main concept since 25 December 2026 is a small tracked prototype with two brush units, rated for 25 deg, with water from a hose (decisions Q23 to Q29). Nothing has been built yet.
+Our main concept since 25 December 2026 is a small tracked prototype with two brush units, rated for 25 deg, with water from a hose (decisions Q23 to Q29). On 27 December we made it smaller to cut cost and weight: 12.85 kg before wiring, hose and water, 937 x 651 x 238 mm, and 4 lanes on the block (Q30). Nothing has been built yet.
 
 Our [status review of 25 December 2026](docs/status_review_2026-12-25.md) says what changed, what is open, and which safety points we must fix. The [longer review of 24 December](docs/status_review_2026-12-24.md) sums up entries 00 to 07 for the earlier concepts.
 
@@ -18,9 +18,14 @@ Astronergy ASTRO N5, 590 W, model CHSM72N(DG)/F-BH: 2278 x 1134 x 30 mm, 2.0 mm 
 
 ## Demo
 
-Live demo: https://ashfak-kausik.github.io/solar-cleaning-robot/ (source: `index.html`, screenshots in `docs/demo_screenshots/`). It shows an **earlier concept**, not the one of decision Q23. It is a kinematic illustration of our Phase 1 and Phase 2 plan, not a physics simulation. Our old arm demo is in `archive/arm-concept/demo/`.
+Live demo: https://ashfak-kausik.github.io/solar-cleaning-robot/ (source: `index.html`). It shows the smaller prototype of decision Q30. **It is an animation, not a physics simulation.** It has two modes:
 
-For sharing: [video of our Phase 2 mission at 4x speed](docs/demo_phase2.mp4) and a [15 s GIF of the cleaning](docs/demo_cleaning.gif), shown at 2x speed.
+- **Full system (main mode):** the UAV places the robot on the panels, the robot cleans 4 lanes, the UAV refills its battery and water, and then takes it back.
+- **First prototype:** the cleaner alone, fed with water through a hose. A person places it.
+
+Our old arm demo is in `archive/arm-concept/demo/`.
+
+From an **earlier version** of the demo, not updated yet: [video of our Phase 2 mission at 4x speed](docs/demo_phase2.mp4), a [15 s GIF of the cleaning](docs/demo_cleaning.gif) at 2x speed, and the screenshots in `docs/demo_screenshots/`.
 
 ## Folders
 

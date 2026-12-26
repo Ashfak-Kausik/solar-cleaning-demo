@@ -4,6 +4,25 @@
 
 Status: checked. Date: 2026-12-24. Check script: `checks/check_03_contact_mechanics_and_abrasion.py`. Figures: `figures/make_entry_03_figures.py`. Test procedures: [docs/test_plan.md](../docs/test_plan.md).
 
+## Revision note, 2026-12-27
+
+**The smaller prototype (Q30) meets limit L4 only if its centre of mass sits 15 mm uphill of the middle.** Values: 12.85 kg, main tracks of 2 x 70 x 350 mm = 490 cm², crossed tracks of 2 x 102 x 190 mm, one 240 mm uphill of the other (from the drawn model). The centre of mass is about 78 mm above the glass (inferred, to be confirmed in CAD).
+
+<!-- small start -->
+| Tilt (deg) | Mean pressure (Pa) | Highest, centre in the middle (Pa) | Highest, centre 15 mm uphill (Pa) |
+|---|---|---|---|
+| 0 | 2573 | 2573 | 3234 |
+| 22.5 | 2377 | 3693 | 3082 |
+| 25 | 2332 | 3785 | 3186 |
+| 30 | 2228 | 3948 | 3375 |
+<!-- small end -->
+
+- **Main tracks at 25 deg:** 3190 Pa with the centre 15 mm uphill, 3780 Pa without (rounded in Q30).
+- **Lower crossed track at 25 deg:** about 3570 Pa mean, with the centre 15 mm uphill and 8.5 mm higher, because the robot is lifted (inferred). In the middle it would be about 3940 Pa.
+- **Mass margin:** the crossed tracks reach 3600 Pa at 12.96 kg, about 0.11 kg more. The main tracks reach it at 14.5 kg. Wiring, hose and water are still missing from the 12.85 kg.
+
+*The note of 2026-12-25 below is for the old 15.27 kg model and stays as history.*
+
 ## Revision note, 2026-12-25
 
 **The tracks of our 3D model are too small for limit L4.** We put the model (Q23) into the method of Step 1: 15.27 kg, main tracks of 2 x 60 x 300 mm = 360 cm² (all from the 3D model), and a centre of mass about 72 mm above the glass (estimate, +/- 10 mm). *Updated later the same day:* the first version assumed 100 mm.

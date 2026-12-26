@@ -4,6 +4,16 @@
 
 Status: checked. Date: 2026-12-24. Check script: `checks/check_05_coverage_and_kinematics.py`. Simulation and figures: `figures/make_entry_05_figures.py`. Results: `data/processed/entry_05_coverage.csv`.
 
+## Revision note, 2026-12-27
+
+**The smaller prototype (Q30) needs 4 lanes, two per module.** Its rollers are 600 mm long, with their centres 385 mm in front of and behind the middle (from the drawn model). The main tracks are 350 mm long.
+
+- **Sides:** in the demo the outer end of each roller passes the module edge by 8 mm. Two lanes then overlap by 50 mm on each module, and four lanes cover 100% of the glass in our calculation, if the back brush does the top strip.
+- **Top strip:** with the front brush only, 589 mm stay dirty at the upper edge, and coverage is 87.2%. So Q29 still holds.
+- **Back brush at the upper edge:** the tracks are then still 210 mm away from it.
+
+Still to compute: heading limits, time and path. *The note of 2026-12-25 below is for the old 15.27 kg model and stays as history.*
+
 ## Revision note, 2026-12-25
 
 **The coverage results below do not carry over to the prototype (Q23).** Its roller is **1090 mm** long (from the 3D model). That is 44 mm narrower than the 1134 mm module. Old concept B used about 1185 mm.
