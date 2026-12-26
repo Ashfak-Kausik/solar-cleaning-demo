@@ -579,6 +579,8 @@ lab('Crossed tracks carry it sideways',()=>cr.localToWorld(V(0.12,0.04,0.12)),()
 lab('Back brush: top strip only',()=>cr.localToWorld(V(-FB,0.13,0.15)),()=>S.tb>0.5&&near());
 lab('Front brush: main sweep',()=>cr.localToWorld(V(FB,0.13,0.15)),()=>S.br>0.5&&near()&&!S.sp);
 lab('Water only when a dropping is found',()=>cr.localToWorld(V(SX,0.05,0.1)),()=>S.spray&&near());
+lab('Edge sensors: green = glass below',()=>cr.localToWorld(V(-SX,0.06,SZ)),()=>S.on&&S.working&&near()&&!S.edge,'d');
+lab('Camera view (planned, finds droppings)',()=>cr.localToWorld(V(SX+0.1,0.0,-0.2)),()=>cone.visible&&!S.spray,'d');
 lab('Both brushes lifted',()=>cr.localToWorld(V(FB,0.18,-0.15)),()=>S.working&&S.br<0.3&&S.tb<0.3&&!S.spray&&(view==='follow'||view==='close'),'d');
 lab('50.8 mm gap',()=>panel(0,MW+GU/2,ML*1.62,0),()=>view==='close','d');
 lab('Slope gap, to be measured',()=>panel(0,BW,ML+GV/2,0),()=>view==='close','d');

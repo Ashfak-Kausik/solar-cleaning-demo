@@ -16,6 +16,8 @@ Our [status review of 25 December 2026](docs/status_review_2026-12-25.md) says w
 
 Astronergy ASTRO N5, 590 W, model CHSM72N(DG)/F-BH: 2278 x 1134 x 30 mm, 2.0 mm front and back glass, aluminium frame. Site A tilt 22.5 deg, about 50 mm gap between modules in a row. Full specifications, sources and open (NULL) values are in `data/raw/mist_site_panel.csv`. Our [glossary](docs/glossary.md) explains its columns and words.
 
+Our [parts and materials list](docs/parts_list.md) for the prototype is a **draft and will change**. We order nothing from it yet.
+
 ## Demo
 
 Live demo: https://ashfak-kausik.github.io/solar-cleaning-robot/ (source: `index.html`). It shows the smaller prototype of decision Q30. **It is an animation, not a physics simulation.** It has two modes:

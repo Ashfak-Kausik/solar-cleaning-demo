@@ -763,3 +763,12 @@ So **the centre of mass must sit 15 mm uphill of the middle.** This is a require
 **What will settle it.** The mass list (entry 09), a scale, the position of the centre of mass in CAD, and test 9.
 
 **Affects.** Entries 02 to 05 and 07 to 10, CAD, the test plan, the project brief and the demo.
+
+**Note added later on 2026-12-27: parts list and four more open issues.** The parts of this model are in our [parts and materials list](../docs/parts_list.md). It is a **draft that will change**, and no part in it is final.
+
+| No. | Issue | What it means |
+|---|---|---|
+| 5 | **There is no camera in the 3D model yet.** | The robot cannot find droppings by itself. The camera view in the demo is only planned. A camera and its computer also add mass, and the crossed tracks have almost no mass margin left (issue 4). |
+| 6 | **The type of edge sensor is open: ultrasonic or time-of-flight (light).** | Clean glass can reflect light away from the sensor. We need a test on real glass, dry and wet, before we choose. The test plan has no such test yet (entry 10). |
+| 7 | **The friction on dusty and on wet-dusty glass is unknown.** | Our values are for clean glass, dry or wet. Test 1 covers dusty and wet glass, but not yet both together. |
+| 8 | **Slip detection needs a real speed measurement.** | Motor encoders show only how fast the tracks turn. To see slip we must compare that with the real speed over the glass, and no part measures it yet. |
