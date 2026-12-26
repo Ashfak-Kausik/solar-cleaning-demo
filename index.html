@@ -381,7 +381,8 @@ const OFF={c:[0,0,0],f:[HG,HY,0],b:[-HG,HY,0],fr:[FB,RO,0],br:[-FB,RO,0],xf:[0,0
 /* moving treads on the two main tracks */
 const TR=0.034,TA=0.206,TZ=0.191,treadN=38,treads=new THREE.InstancedMesh(UB,rub,treadN*2);treads.castShadow=true;treads.frustumCulled=false;cr.add(treads);
 const led=new THREE.Mesh(new THREE.SphereGeometry(0.014,12,12),new THREE.MeshBasicMaterial({color:0x2f9d53}));led.position.set(0.12,0.167,0);cr.add(led);
-const SENS=[[SX,SZ],[SX,-SZ],[-SX,SZ],[-SX,-SZ]].map(([x,z])=>{
+/* edge sensors as in the 3D model: one at each corner and one on each side */
+const SENS=[[SX,SZ],[SX,-SZ],[-SX,SZ],[-SX,-SZ],[0,SZ],[0,-SZ]].map(([x,z])=>{
  const mat=new THREE.MeshBasicMaterial({color:0x18e06a,transparent:true,opacity:0.95,depthTest:false}),ray=new THREE.Mesh(new THREE.CylinderGeometry(0.0045,0.0045,1,8),mat),dot=new THREE.Mesh(new THREE.CylinderGeometry(0.017,0.017,0.003,16),mat);ray.renderOrder=dot.renderOrder=9;cr.add(ray,dot);return{x,z,ray,dot}});
 /* spot detection (planned) and water from the sprinkler bar in the front hood */
 const coneG=new THREE.ConeGeometry(1,1,30,1,true);coneG.translate(0,-0.5,0);{const q=coneG.attributes.position;for(let i=0;i<q.count;i++){const y=q.getY(i);q.setXYZ(i,q.getX(i)*0.06-y*0.12,y*0.11,q.getZ(i)*(BHW-0.03))}}
@@ -579,7 +580,7 @@ lab('Crossed tracks carry it sideways',()=>cr.localToWorld(V(0.12,0.04,0.12)),()
 lab('Back brush: top strip only',()=>cr.localToWorld(V(-FB,0.13,0.15)),()=>S.tb>0.5&&near());
 lab('Front brush: main sweep',()=>cr.localToWorld(V(FB,0.13,0.15)),()=>S.br>0.5&&near()&&!S.sp);
 lab('Water only when a dropping is found',()=>cr.localToWorld(V(SX,0.05,0.1)),()=>S.spray&&near());
-lab('Edge sensors: green = glass below',()=>cr.localToWorld(V(-SX,0.06,SZ)),()=>S.on&&S.working&&near()&&!S.edge,'d');
+lab('6 edge sensors: green = glass below',()=>cr.localToWorld(V(-SX,0.06,SZ)),()=>S.on&&S.working&&near()&&!S.edge,'d');
 lab('Camera view (planned, finds droppings)',()=>cr.localToWorld(V(SX+0.1,0.0,-0.2)),()=>cone.visible&&!S.spray,'d');
 lab('Both brushes lifted',()=>cr.localToWorld(V(FB,0.18,-0.15)),()=>S.working&&S.br<0.3&&S.tb<0.3&&!S.spray&&(view==='follow'||view==='close'),'d');
 lab('50.8 mm gap',()=>panel(0,MW+GU/2,ML*1.62,0),()=>view==='close','d');
