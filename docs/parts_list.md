@@ -1,6 +1,6 @@
 # Parts and materials list
 
-Status: **draft, not final**. Date: 2026-12-27. Version: 0.1. Belongs to the small prototype of decision Q30.
+Status: **draft, not final**. Date: 2026-12-27. Version: 0.2. Belongs to the small prototype of decision Q30.
 
 This is a living file. Sizes and parts change when our calculations, tests, prices or stock change. We do not order anything from this list until its status is "final".
 
@@ -59,7 +59,7 @@ Masses are for one piece. They come from the 3D model, and those for bought part
 |---|---|---|---|---|---|
 | Low-level controller | The model has one sealed box, 180 g. Proposal: **ESP32-S3** for motors, encoders, brakes, valves and edge stop. | 1 | 180 | proposed | Number of pins, team experience |
 | High-level computer | Proposal: **Raspberry Pi 5** for the camera, path planning, logging and later the learned policy | 1 | | proposed | Not needed for the first driving tests |
-| Motor drivers | Rated for at least 36 V, with current sensing. The common BTS7960 module is **not suitable**: its limit is 27.5 V, and our full battery reaches 29.2 V. | 6 motors | | proposed | Motor stall current |
+| Motor drivers | Rated for at least 36 V, with current sensing. The common BTS7960 module is **not suitable**: its limit is 27.5 V, and our full battery reaches 29.2 V. | 6 motors and 2 lift actuators | | proposed | Motor stall current, actuator current |
 | Camera | Looks at the glass ahead of the front brush, to find droppings. **Not in the 3D model yet.** | 1 | | proposed | Detection test in sunlight, water on the lens |
 | Edge sensor | Downward distance sensor, IP65. The model assumes time-of-flight (light). **Ultrasonic is the safer first choice to test**, because clean glass reflects light away. | 6 | 12 | proposed | Edge test on a real panel, dry and wet |
 | IMU | 6 or 9 axis, for tilt and heading | 1 | | drawn | |
@@ -98,3 +98,4 @@ Masses are for one piece. They come from the 3D model, and those for bought part
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-27 | First list, from the 3D model of Q30 |
+| 0.2 | 2026-12-27 | Drivers added for the 2 lift actuators |

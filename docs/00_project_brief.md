@@ -39,9 +39,10 @@ The three open decisions of revision 0.1 now have answers: which example we foll
 2. The roller length and the brush force (Q28), and whether the back brush harms our tracks (Q29).
 3. The hose: drag, weight, length and water pressure (Q27).
 4. Safety: no run on a slope until safety findings 1 to 6 of the [status review](status_review_2026-12-25.md) are closed, and no power until finding 7 is closed.
-5. How the robot holds when it stops or loses power: the model has no brake.
+5. How the robot holds when it stops or loses power. The model now has a spring-applied holding brake in each track motor, but it cannot hold the robot until the drive sprocket locks to the motor shaft (Q30).
 6. The drive sprocket does not lock to the motor shaft and has no teeth, one line from above cannot stop a fall over the side edge, and the drive motors need a water rating (Q30).
 7. Camera, edge sensor type, friction on dusty and wet-dusty glass, and slip detection (Q30, issues 5 to 8).
+8. The open points from the parts list, and how we find droppings (Q30, points 9 to 18).
 
 ## Source of facts
 

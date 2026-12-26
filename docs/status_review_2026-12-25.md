@@ -39,7 +39,7 @@ Proposed: Q28 (brush units, with a roller of about 1185 mm for two lanes) and Q2
 | 2 | The track axles and motors are not connected. |
 | 3 | The handle has no proper bolting, and too little space for a hand. |
 | 4 | The lugs for the safety line have no fixing. |
-| 5 | There is no brake, so the robot may roll down when it stops or loses power. |
+| 5 | There is no brake, so the robot may roll down when it stops or loses power. *Update 2026-12-27: the model now has a spring-applied holding brake in each track motor. **Still open:** it cannot hold the robot until the sprocket locks to the shaft (Q30).* |
 | 6 | A fixed safety line goes slack. We need a self-retracting one. |
 | 7 | There are 12 V parts on a 24 V battery, and thin wires without their own fuses. |
 

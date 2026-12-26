@@ -250,6 +250,7 @@ def main():
             and abs((1 - share) * x + share * (x - k) / (1 + x * k) - math.tan(t(25))) < 0.004)
 
     # Revision note of 2026-12-27: smaller prototype (Q30), 12.85 kg, centre of mass 78 mm high (86.5 lifted) and 15 mm uphill
+    q30, new = decisions.split("### Q30.")[1], entry.split("## Revision note, 2026-12-27")[1].split("## Revision note, 2026-12-25")[0]
     small = table(entry.split("## Revision note, 2026-12-27")[1].split("## Revision note, 2026-12-25")[0], "small")
     weight, low = 12.85 * G_ACC, 78 * math.tan(t(25)) - 15
     r.claim("smaller prototype: shortest lengths for a gap of 60 mm are 184 and 134 mm, so 350 and 190 mm bridge it",
@@ -260,6 +261,21 @@ def main():
     r.claim("smaller prototype: peaks of 4 and 7 kPa under the main tracks, 13 kPa under the crossed ones",
             f"{main_peaks[0]:.0f} for 20 mm, {main_peaks[1]:.0f} for 60 mm" == small[1][1] and f"{crossed_peak:.0f} for 50.8 mm" == small[1][2]
             and min(main_peaks) > 3.6 and crossed_peak > 7.2, f"{main_peaks[0]:.1f}, {main_peaks[1]:.1f}, {crossed_peak:.1f} kPa")
+
+    # Road wheels 75 mm apart, five on each side
+    r.claim("wheels 75 mm apart: at most one hangs, 214 mm are enough, safety factors 4.7 and 2.7", all(hanging(g, 75) == 75 for g in (20, 50.8, 60, 75))
+            and same(2 * (75 + N * low), "214") and same((175 - 75) / low, "4.7") and same((175 - 75) / (low + 15), "2.7")
+            and all(x in new for x in ("214 mm", "is 4.7, and 2.7 if")))
+    bare = weight * c / 49 * ratio(350, 75, low)
+    r.claim("wheels 75 mm apart: about 9 kPa with one wheel hanging", f"{bare:.0f}" == "9" and bare > 7.2 and "about **9 kPa**" in new, f"{bare:.1f} kPa")
+    span = 4 * 75
+    short_top = weight * c / (2 * 0.070 * span / 1000) + weight * (78 * s - 15 * c) / 1000 / (2 * 0.070 * (span / 1000) ** 2 / 6)
+    r.claim("wheels span 300 mm: 3880 Pa on flat glass if only that length carries load", span == 300 and abs(short_top - 3880) < 10 and short_top > P
+            and all("**3880 Pa**" in x for x in (new, q30)), f"{short_top:.0f} Pa")
+    test11 = plan.split("## Test 11:")[1].split("## After the tests")[0]
+    r.claim("test 11 for the edge sensors has 64 settings and 6400 readings", 2 * 4 * 2 * 4 == 64 and "x 4 places = 64 settings" in test11 and "6400 readings" in test11
+            and "ultrasonic and time-of-flight" in test11)
+    r.claim("test 5 uses wheels 75 mm apart, and test 9 crossed tracks of 190 mm", "they are 75 mm apart" in test5 and "crossed tracks of 190 mm" in plan.split("## Test 9:")[1])
 
     # Writing rules
     r.claim("no em or en dashes", not re.search("[\u2012-\u2015\u2212]", entry))

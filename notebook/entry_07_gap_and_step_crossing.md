@@ -15,7 +15,15 @@ Status: checked. Date: 2026-12-25. Check script: `checks/check_07_gap_and_step_c
 | Highest pressure over the gap (kPa) | 4 for 20 mm, 7 for 60 mm | 13 for 50.8 mm |
 <!-- small end -->
 
-Both still bridge the gap. The peaks are lower than before, but **all stay above limit L4**, and the crossed tracks stay above the 7.2 kPa of test 3, part D. The friction on a frame lip is not recomputed, because the ramp of the new tracks is not known. *The note of 2026-12-25 below is for the old 15.27 kg model and stays as history.*
+Both still bridge the gap. The peaks are lower than before, but **all stay above limit L4**, and the crossed tracks stay above the 7.2 kPa of test 3, part D. The friction on a frame lip is not recomputed, because the ramp of the new tracks is not known.
+
+**Road wheels 75 mm apart (later the same day, Q30).** The 3D model has five on each side of the main tracks, so 300 mm from the first to the last. With the wheels on a stiff body:
+
+- **Dropping in:** for every gap up to 75 mm at most one wheel hangs, so 75 mm have no support. The shortest track is then 214 mm, and we have 350. The safety factor against dropping in is 4.7, and 2.7 if the centre of mass sits in the middle. So 75 mm is **safe against dropping in**, although 60 mm would leave less without support.
+- **Pressure:** with 75 mm without support the peak is about **9 kPa**, at every gap up to 75 mm. That is more than the 4 and 7 kPa of the table, which leave out the wheels, and above the 7.2 kPa of test 3, part D.
+- **Open problem on flat glass:** the wheels span only 300 mm, but the belt is drawn flat over 350 mm. If only the 300 mm between the outer wheels carry load, the highest pressure at 25 deg is about **3880 Pa** and not 3190. Limit L4 (3600 Pa) then fails, even with the centre of mass 15 mm uphill. Test 5 checks this with an ink print.
+
+The wheel spacing of the crossed tracks is not known, so we could not recheck them. *The note of 2026-12-25 below is for the old 15.27 kg model and stays as history.*
 
 ## Revision note, 2026-12-25
 
@@ -121,7 +129,7 @@ $$g_s = s_w \left\lceil \frac{g_c}{s_w} \right\rceil$$
 | Symbol | Meaning | Unit | Value or source |
 |---|---|---|---|
 | $g_s$ | length without support when the end wheels hang over the gap | mm | calculated |
-| $s_w$ | spacing of the road wheels | mm | not decided |
+| $s_w$ | spacing of the road wheels | mm | not decided for A and B; 75 in the model of Q30 (revision note) |
 | $g_c$ | width of the gap that is crossed | mm | 0 to 60 |
 
 <!-- spacing start -->

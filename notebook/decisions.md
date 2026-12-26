@@ -607,7 +607,7 @@ Status: **decided** (design review, 2026-12-25). **Target NOT met.** (Q30 replac
 
 **Consequences.**
 
-- We must save mass before we add the missing parts: wiring, fittings, screws, a brake, and stronger fixings (status review of 2026-12-25).
+- We must save mass before we add the missing parts: wiring, fittings, screws, a brake, and stronger fixings (status review of 2026-12-25). *Update 2026-12-27: the new model has a holding brake in each track motor (Q30, point 9).*
 - **Open problem:** meeting 15 kg does not fix the track pressure. At 25 deg, 15.0 kg needs 619 cm² of main track and the model has 360 (Q15). Larger tracks add mass.
 - Water in the hose and the pull of the hose come on top (Q27).
 
@@ -747,8 +747,8 @@ So **the centre of mass must sit 15 mm uphill of the middle.** This is a require
 **Consequences.**
 
 - Four lanes instead of two or three mean three sideways moves. Two rollers side by side cover one module with an overlap of 50 mm (entry 05).
-- Q29 still holds: with the front brush only, the top 589 mm stay dirty.
-- A full hose raises the friction we need at 25 deg from 0.70 to about 0.82, more than before, because the robot is lighter (entry 02).
+- Q29 still holds: with the front brush only, the top 589 mm stay dirty. (Later the same day: 593 mm, point 15.)
+- A full hose raises the friction we need at 25 deg from 0.70 to about 0.82, more than before, because the robot is lighter (entry 02). (History: for the 3/4 in hose. The smaller hose gives 0.74, point 14.)
 - The peaks while crossing a gap stay above L4 (entry 07).
 
 **Open issues.**
@@ -769,6 +769,29 @@ So **the centre of mass must sit 15 mm uphill of the middle.** This is a require
 | No. | Issue | What it means |
 |---|---|---|
 | 5 | **There is no camera in the 3D model yet.** | The robot cannot find droppings by itself. The camera view in the demo is only planned. A camera and its computer also add mass, and the crossed tracks have almost no mass margin left (issue 4). |
-| 6 | **The type of edge sensor is open: ultrasonic or time-of-flight (light).** | Clean glass can reflect light away from the sensor. We need a test on real glass, dry and wet, before we choose. The test plan has no such test yet (entry 10). |
-| 7 | **The friction on dusty and on wet-dusty glass is unknown.** | Our values are for clean glass, dry or wet. Test 1 covers dusty and wet glass, but not yet both together. |
+| 6 | **The type of edge sensor is open: ultrasonic or time-of-flight (light).** | Clean glass can reflect light away from the sensor. We need a test on real glass, dry and wet, before we choose. Test 11 of the test plan does this (added later the same day). |
+| 7 | **The friction on dusty and on wet-dusty glass is unknown.** | Our values are for clean glass, dry or wet. Test 1 covers dusty and wet glass, and since later the same day also both together. |
 | 8 | **Slip detection needs a real speed measurement.** | Motor encoders show only how fast the tracks turn. To see slip we must compare that with the real speed over the glass, and no part measures it yet. |
+
+**Note added later on 2026-12-27: open points from comparing the parts list with our notebook.**
+
+| No. | Point | Status | What we know, and what is open |
+|---|---|---|---|
+| 9 | Holding brake | **open** | The 3D model now specifies a spring-applied holding brake in each track motor. This replaces "no brake" in the older notes. **It cannot hold the robot until the sprocket locks to the shaft** (issue 1). Test 10 checks it. |
+| 10 | Brush lift without power | **open** | Q12 wants the brush to come up when the power fails, and a sensor that shows that it is up. The model has lift servos, but neither of these. |
+| 11 | Number of edge sensors | **open** | The model has 6: one at each corner and one on each side. Entry 07 asks for more: two in line at every end that can meet an edge. |
+| 12 | Skirt | drawn, test 3 still applies | It is on the car side only, drawn 1 mm clear of the glass. The brush units float, so it may still touch. Limit L1 allows no sliding there unless test 3 clears it. |
+| 13 | Added mass of camera, computer and drivers | **open** | It is not in the 12.85 kg. The mass margin of the crossed tracks is almost zero (issue 4), so **we need larger crossed tracks**. |
+| 14 | Hose | recomputed, test 8 confirms | 14 mm outside, 9 mm inside (assumed), wall of 1300 kg/m³ (assumed), full of water: about 0.18 kg/m. It pulls with **3.4 N** at 25 deg and raises the friction we need from 0.70 to about **0.74** (entry 02). This replaces 0.82. Our best wet value is 0.76, so almost nothing is left for braking. |
+| 15 | Bristle bend | recomputed | 3 mm for this model, not 5. The top strip without the back brush becomes **593 mm** instead of 589 (entry 05). |
+| 16 | Brush material | **open** | The parts list says nylon, entry 00 starts with silicone foam. We test **both** in tests 2 and 3. |
+| 17 | Road wheels | rechecked, one problem **open** | They are 75 mm apart. The track does not drop into a gap of up to 75 mm. But the wheels span only 300 mm of the 350 mm of belt. If only those 300 mm carry load, the main tracks reach about **3880 Pa** at 25 deg, above limit L4 (entry 07). Test 5 checks it. |
+
+**Open question 18: how do we find droppings?** Not decided.
+
+| Option | For | Against |
+|---|---|---|
+| **Camera on the robot** with a small YOLO model (a neural network that finds objects in a picture) | sees the spot from close by, just before the brush, and works without the UAV | adds a camera and a computer (point 13), and water and dust get on the lens |
+| **Photos from the UAV before cleaning** | adds no mass to the robot, and shows the whole block at once | needs the UAV, so not possible with the first prototype. Paper #31 places droppings with a mean error of 0.149 m (abstract only), which finds the module but cannot aim a brush (entry 04) |
+
+**The main risk for both is sun glare:** a bright reflection on the glass can look like a dropping, or hide one. Both also need training pictures from our own roof, and we have none yet. We compare them on photos with and without glare before we decide.

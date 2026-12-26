@@ -379,6 +379,13 @@ def main():
     small, q30 = entry.split("## Revision note, 2026-12-27")[1].split("## Revision note, 2026-12-25")[0], everything.split("### Q30.")[1]
     r.claim("smaller prototype: the hose raises 0.70 to 0.82 at 12.85 kg", f"{1.5 * s25 * (1 + hose / 12.85) / c25:.2f}" == "0.82"
             and "12.85 kg" in small and "about **0.82**" in small and "from 0.70 to about 0.82" in q30)
+    # The same day: hose of 14 mm outside and 9 mm inside, full of water, wall of 1300 kg/m3 (both assumed)
+    thin = (math.pi * 0.009 ** 2 / 4 * 1000 + math.pi * (0.014 ** 2 - 0.009 ** 2) / 4 * 1300)
+    full = thin * 2 * float(site[7]["Value"]) / 1000
+    r.claim("smaller hose: 0.18 kg/m, 0.82 kg, pulls with 3.4 N and raises 0.70 to 0.74", f"{thin:.2f} {full:.2f} {full * G_ACC * s25:.1f}" == "0.18 0.82 3.4"
+            and f"{1.5 * s25 * (1 + full / 12.85) / c25:.2f}" == "0.74" and f"{G_ACC * (0.76 * c25 / 1.5 - s25 * (1 + full / 12.85)):.2f}" == "0.09"
+            and all(x in small for x in ("0.18 kg/m", "0.82 kg", "0.09 m/s²")) and all("**3.4 N**" in x and "about **0.74**" in x for x in (small, q30)))
+    r.claim("test 1 has the case of wet and dusty glass together", "**wet and dusty together**" in plan and "wet **and wet-dusty** readings" in plan)
     return r.exit_code()
 
 

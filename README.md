@@ -40,7 +40,7 @@ From an **earlier version** of the demo, not updated yet: [video of our Phase 2 
 | sim/ | simulation models and results |
 | cad/ | SOLIDWORKS files and exported STEP/STL |
 | firmware/ | robot control code |
-| tests/ | lab and roof test protocols; the ten lab tests are in [docs/test_plan.md](docs/test_plan.md) |
+| tests/ | lab and roof test protocols; the eleven lab tests are in [docs/test_plan.md](docs/test_plan.md) |
 | data/ | raw and processed measurements |
 | archive/arm-concept/ | our earlier arm + crawler concept, demo console and contact study (not active) |
 

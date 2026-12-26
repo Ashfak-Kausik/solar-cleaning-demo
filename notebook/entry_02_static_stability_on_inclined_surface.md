@@ -6,7 +6,9 @@ Status: checked. Date: 2026-12-24. Check script: `checks/check_02_static_stabili
 
 ## Revision note, 2026-12-27
 
-**The prototype is smaller now (Q30): 12.85 kg before wiring, hose and water.** The friction needed without a hose does not depend on the mass, so the table below still holds. The hose matters more: the same 9.4 N now raise 0.70 to about **0.82** (0.80 before), further above our best wet value of 0.76. *The note of 2026-12-25 below is for the old 15.27 kg model and stays as history.*
+**The prototype is smaller now (Q30): 12.85 kg before wiring, hose and water.** The friction needed without a hose does not depend on the mass, so the table below still holds. The hose matters more: the same 9.4 N now raise 0.70 to about **0.82** (0.80 before), further above our best wet value of 0.76. This 0.82 is for a full 3/4 in hose at 0.5 kg/m and stays as history.
+
+**Smaller hose (later the same day, Q30).** The hose of the parts list is 14 mm outside. We assume 9 mm inside and a wall density of 1300 kg/m³ (typical for soft PVC, assumed). Full of water it weighs about 0.18 kg/m, so 0.82 kg for 4.556 m. At 25 deg it pulls with **3.4 N** and raises 0.70 to about **0.74**. That is just below our best wet value of 0.76, but it leaves only about 0.09 m/s² for braking. Rubbing of the hose on the glass and brush drag are still not included. Test 8 measures the pull. *The note of 2026-12-25 below is for the old 15.27 kg model and stays as history.*
 
 ## Revision note, 2026-12-25
 

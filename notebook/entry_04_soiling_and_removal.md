@@ -6,7 +6,9 @@ Status: checked. Date: 2026-12-24. Check script: `checks/check_04_soiling_and_re
 
 ## Revision note, 2026-12-27
 
-The rollers are now 600 mm long and 90 mm in diameter (Q30). The brush force of the new units is not known yet. If they still press with 4 to 6 N (estimate for the old model), that is 6.7 to 10.0 N/m, because the rollers are shorter. Test 6 measures it. *The note of 2026-12-25 below is for the old 15.27 kg model and stays as history.*
+The rollers are now 600 mm long and 90 mm in diameter (Q30). The brush force of the new units is not known yet. If they still press with 4 to 6 N (estimate for the old model), that is 6.7 to 10.0 N/m, because the rollers are shorter. Test 6 measures it.
+
+**Open: how do we find droppings (Q30, point 18)?** Either a camera on the robot, or photos from the UAV before cleaning. Step 6 below has the background. **Sun glare is the main risk for both.** *The note of 2026-12-25 below is for the old 15.27 kg model and stays as history.*
 
 ## Revision note, 2026-12-25
 

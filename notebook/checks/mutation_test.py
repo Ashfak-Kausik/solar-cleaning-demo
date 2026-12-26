@@ -82,6 +82,15 @@ MUTATIONS = [
     ("05", "the distance of the tracks from the edge is changed from 210 to 310 mm", E05, "still 210 mm away", "still 310 mm away", "stay 210 mm"),
     ("07", "the shortest main track is changed from 184 to 284 mm", E07, "(mm) | 184 |", "(mm) | 284 |", "184 and 134 mm"),
     ("07", "the peak under the crossed tracks is changed from 13 to 3 kPa", E07, "| 13 for 50.8 mm |", "| 3 for 50.8 mm |", "13 kPa under the crossed"),
+    # Open points from the parts list, 2026-12-27
+    ("02", "the friction with the smaller hose is changed from 0.74 to 0.70", DEC, "about **0.74**", "about **0.70**", "smaller hose"),
+    ("02", "test 1 loses the wet and dusty case", "docs/test_plan.md", "**wet and dusty together** (added", "**wet again** (added", "wet and dusty glass together"),
+    ("05", "the new top strip is changed from 593 to 493 mm", E05, "**593 mm** stay dirty", "**493 mm** stay dirty", "3 mm of bristle bend"),
+    ("07", "the shortest track with wheels 75 mm apart is changed from 214 to 314 mm", E07, "then 214 mm", "then 314 mm", "at most one hangs"),
+    ("07", "the peak with a hanging wheel is changed from 9 to 5 kPa", E07, "about **9 kPa**", "about **5 kPa**", "one wheel hanging"),
+    ("07", "the pressure on 300 mm of track is changed from 3880 to 3380 Pa", DEC, "**3880 Pa**", "**3380 Pa**", "wheels span 300 mm"),
+    ("07", "the number of settings in test 11 is changed from 64 to 46", "docs/test_plan.md", "x 4 places = 64", "x 4 places = 46", "test 11"),
+    ("07", "test 9 goes back to crossed tracks of 220 mm", "docs/test_plan.md", "crossed tracks of 190 mm", "crossed tracks of 220 mm", "test 9 crossed"),
 ]
 
 

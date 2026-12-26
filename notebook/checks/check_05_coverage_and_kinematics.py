@@ -454,11 +454,15 @@ def main():
     middles = [x + side_ for x in (0, W + GX) for side_ in (300 - 8, W - 300 + 8)]
     four = [(x - 300, x + 300, 0, S) for x in middles]
     r.claim("smaller prototype: four lanes cover the block with 50 mm of overlap, three do not", covered(four, W, L) > 0.999999
-            and covered(four[:3], W, L) < 0.99 and middles[0] + 600 - middles[1] == 50 and all("50 mm" in x for x in (small, q30)))
+            and covered(four[:3], W, L) < 0.99 and middles[0] + 600 - middles[1] == 50 and "overlap by 50 mm" in small and "overlap of 50 mm" in q30)
     strip = ME + 175 + 385 - contact / 2
     r.claim("smaller prototype: top strip of 589 mm and 87.2% without the back brush", f"{strip:.0f}" == "589"
             and f"{100 * covered([(0, B, 0, S - strip)], W, L):.1f}%" == "87.2%" and "87.2%" in small and all("589 mm" in x for x in (small, q30)))
     r.claim("smaller prototype: tracks stay 210 mm from the edge with the back brush there", 385 - 175 == 210 and "210 mm" in small)
+    contact = 2 * math.sqrt(2 * 48 * 3 - 9)  # free radius 48 mm, bristles bent by 3 mm
+    strip = ME + 175 + 385 - contact / 2
+    r.claim("smaller prototype with 3 mm of bristle bend: top strip of 593 mm and 87.1%", f"{contact:.1f} {strip:.0f}" == "33.4 593"
+            and f"{100 * covered([(0, B, 0, S - strip)], W, L):.1f}%" == "87.1%" and "33.4 mm" in small and "87.1%" in small and all("**593 mm**" in x for x in (small, q30)))
     return r.exit_code()
 
 

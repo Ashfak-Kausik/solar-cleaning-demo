@@ -1,10 +1,10 @@
-# Test plan: ten lab tests, from track friction to holding without power
+# Test plan: eleven lab tests, from track friction to edge sensors
 
 These are our lab tests, for the team to print and follow. The reasons are in the notebook: [entry 02](../notebook/entry_02_static_stability_on_inclined_surface.md) for the slide test, [entry 03](../notebook/entry_03_contact_mechanics_and_abrasion.md) for the two brush tests, [entry 04](../notebook/entry_04_soiling_and_removal.md) for the dust and droppings tests, and [entry 05](../notebook/entry_05_coverage_and_kinematics.md) for the track piece in test 3, part D, and [entry 07](../notebook/entry_07_gap_and_step_crossing.md) for the gap crossing. What we measure on the roof is in [measurement_plan.md](measurement_plan.md).
 
 Numbers marked "our choice" are test settings that we picked. We name no test standard as the basis of these tests, because we have not read one at its source.
 
-**Order:** the dust size estimate (test 4, part A) comes first, because tests 3 and 4 use that dust. Test 1 and test 2 can run side by side. Tests 3 and 4 come after test 2, because they use the brush forces found there. Test 3, part D, needs no brush. It comes after test 1, which picks the rubber. The glass samples for test 4 need up to 7 days outdoors, so we put them out early. Test 5 comes after test 1, because it uses the best rubber, and after test 3, part D, because that test tells us which pressure the glass tolerates. Tests 6 to 10 need parts of the prototype (added 2026-12-25). Test 10 comes before any run without a person at the safety line.
+**Order:** the dust size estimate (test 4, part A) comes first, because tests 3 and 4 use that dust. Test 1 and test 2 can run side by side. Tests 3 and 4 come after test 2, because they use the brush forces found there. Test 3, part D, needs no brush. It comes after test 1, which picks the rubber. The glass samples for test 4 need up to 7 days outdoors, so we put them out early. Test 5 comes after test 1, because it uses the best rubber, and after test 3, part D, because that test tells us which pressure the glass tolerates. Tests 6 to 10 need parts of the prototype (added 2026-12-25). Test 10 comes before any run without a person at the safety line. Test 11 (added 2026-12-27) needs only the sensors and a module, so it can start early. It must pass before the robot drives near an edge by itself.
 
 ## Stay safe
 
@@ -24,7 +24,7 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 **What we vary**
 
 - Rubber: **the real track rubber of the prototype** (added 2026-12-25), and Shore A35 or softer, with flat, hexagon and zigzag tread.
-- Surface: dry and clean, dusty, and wet.
+- Surface: dry and clean, dusty, wet, and **wet and dusty together** (added 2026-12-27, Q30).
 - Pressure on level glass: 1800, 3600 and 7200 Pa (our choice). These give us our own friction values. We use each value only for tracks at or below its pressure (decision Q15). For three pads of 900 mm² this needs 0.50, 0.99 and 1.98 kg, holder included.
 
 **What we need:** a spare ASTRO N5 590 W module on a tilting frame that reaches at least 45 deg, an inclinometer, a flat holder with three pads, weights, a spray bottle, a scale, roof dust, clean cloths and a camera.
@@ -39,8 +39,8 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 6. Wait 30 s, the same time for every run (our choice), because rubber can grip more after resting.
 7. Raise the frame slowly and evenly, without jerks. Stop when the sample starts to slide and keeps sliding. Read the angle.
 8. Do 5 runs per combination of rubber, surface and pressure. Move to a fresh strip of glass each time, and mix the order of the rubbers.
-9. Do all dry runs first, then dusty, then wet. For dust, weigh what we spread on a marked area and record it in g/m². For wet, spray the same amount before every run and record it.
-10. **Holding runs at 25 deg,** the rating of the prototype (decision Q26, added 2026-12-25): on clean, dusty and wet glass, with the real track rubber, at 3600 Pa and at the pressure that the tracks really have (Q15). Place the sample, wait 60 s and note whether it holds. Do 5 runs per surface. Holding needs a friction above 0.466. That alone is not a pass: the slip angle must show 0.70 or more.
+9. Do all dry runs first, then dusty, then wet. For dust, weigh what we spread on a marked area and record it in g/m². For wet, spray the same amount before every run and record it. **Wet and dusty together comes last:** spread the same weighed dust, then spray the same amount of water. Clean the rubber after every run, because the mud sticks to it.
+10. **Holding runs at 25 deg,** the rating of the prototype (decision Q26, added 2026-12-25): on clean, dusty, wet, and wet and dusty glass, with the real track rubber, at 3600 Pa and at the pressure that the tracks really have (Q15). Place the sample, wait 60 s and note whether it holds. Do 5 runs per surface. Holding needs a friction above 0.466. That alone is not a pass: the slip angle must show 0.70 or more.
 11. **Holding runs at 30 deg,** the top of our tilt range (decision Q19): at 3600 Pa, set the frame to 30 deg, place the sample and wait 60 s (our choice). Note whether it holds. Do 5 runs per rubber and surface. A sample holds if its friction is above 0.577.
 12. Look at the glass for marks after each rubber, with photos.
 
@@ -71,7 +71,7 @@ Numbers marked "our choice" are test settings that we picked. We name no test st
 | 40.9 | 0.866 | 30.0 |
 <!-- limit end -->
 
-**Two limits for each rubber (decision Q22, proposed).** We work out this tilt twice: the **wet limit** from the lowest wet reading, and the **dry limit** from the lowest of all dry **and dusty** readings. Between the two, the robot cleans dry and wets only droppings. If dusty glass grips less than wet glass, Q22 falls.
+**Two limits for each rubber (decision Q22, proposed).** We work out this tilt twice: the **wet limit** from the lowest of all wet **and wet-dusty** readings, and the **dry limit** from the lowest of all dry **and dusty** readings. Between the two, the robot cleans dry and wets only droppings. If dusty glass grips less than wet glass, Q22 falls.
 
 Holding at 30 deg in this test does **not** mean that a rubber may work there without downforce. It only shows that the robot would not slide at once if the downforce failed.
 
@@ -332,7 +332,7 @@ That is 2 directions x 2 tilts x 4 steps = 16 settings dry, with 5 runs each, so
 
 **What we need:** **two** spare modules with their frames (how many we have is NULL, site file row 67), the tilting frame of test 1, widened so that it carries both, spacers of 50.8 mm, shims of 5, 10 and 15 mm, a loaded track piece on a guide with a winch, or the first prototype chassis, a safety rope, a spring scale or load cell, a camera on a tripod, a ruler with mm marks fixed beside the gap, feeler gauges, and washable ink.
 
-**For the prototype (added 2026-12-25)** we also test 25 deg, and track pieces of 300 mm (main) and 220 mm (crossed). Entry 07 expects high pressure peaks there. The crossed piece crosses the 50.8 mm row gap. The main piece crosses the slope gap: we use the width measured on the roof, or 20 and 60 mm until we have it. We also test a main piece of 450 mm (Q15, proposed). **Changed 2026-12-27 (Q30):** the track pieces are now 350 mm (main) and 190 mm (crossed), instead of 300, 220 and 450 mm. **The track pieces of the old concepts:** contact length 400 mm for the main tracks. For the crossed tracks we use 244 mm (the lightest concept A) and, if the rig is wide enough, 657 mm (the heavy concept B). Road wheels are 60 mm apart, and one end is a 9 deg ramp. The load gives 3600 Pa at the highest point on flat glass. The load must sit 100 mm above the glass, as on our example robot, because its height moves the pressure.
+**For the prototype (added 2026-12-25)** we also test 25 deg, and track pieces of 300 mm (main) and 220 mm (crossed). Entry 07 expects high pressure peaks there. The crossed piece crosses the 50.8 mm row gap. The main piece crosses the slope gap: we use the width measured on the roof, or 20 and 60 mm until we have it. We also test a main piece of 450 mm (Q15, proposed). **Changed 2026-12-27 (Q30):** the track pieces are now 350 mm (main) and 190 mm (crossed), instead of 300, 220 and 450 mm. **The track pieces of the old concepts:** contact length 400 mm for the main tracks. For the crossed tracks we use 244 mm (the lightest concept A) and, if the rig is wide enough, 657 mm (the heavy concept B). Road wheels are 60 mm apart, and one end is a 9 deg ramp. **For the main piece of the prototype they are 75 mm apart, as in the 3D model (changed 2026-12-27, Q30):** five wheels over 300 mm. We use the ink print of step 4 to see whether the belt really carries load over the full 350 mm, on flat glass too. The load gives 3600 Pa at the highest point on flat glass. The load must sit 100 mm above the glass, as on our example robot, because its height moves the pressure.
 
 **Procedure**
 
@@ -415,7 +415,7 @@ Tests 6 to 10 are for the main concept (Q23): a tracked robot with two brush uni
 
 ## Test 8: hose drag
 
-**Question:** how hard does the hose pull on the robot? We only have an estimate: a full 3/4 in hose weighs about 0.5 kg/m.
+**Question:** how hard does the hose pull on the robot? We only have estimates: a full hose of 14 mm outside and 9 mm inside weighs about 0.18 kg/m (Q30). The older estimate was 0.5 kg/m for a 3/4 in hose.
 
 1. Weigh 5 m of hose, empty and full.
 2. Lay the hose down the slope, as on the roof. Pull its end up the glass with a spring scale at 0.2 m/s, and then sideways along the row. Read the force at the start and while it moves.
@@ -437,7 +437,7 @@ Water and mains power stay apart, as in "Stay safe".
 
 **Question:** can the robot lower its crossed tracks, move sideways over the gap and the frame lip, and lower itself again, without sliding, turning or leaving marks?
 
-This is test 5 with the real chassis. It uses the crossed tracks of 220 mm, or their larger successor (Q15), a real gap of 50.8 mm, and lips of 0, 3 and 6 mm made with shims. The model needs a lip under about 6 mm (estimate).
+This is test 5 with the real chassis. It uses the crossed tracks of 190 mm, or their larger successor (Q30), a real gap of 50.8 mm, and lips of 0, 3 and 6 mm made with shims. The model needs a lip under about 6 mm (estimate).
 
 1. Put pressure film or ink paper under both track sets and record the contact area.
 2. Lower the crossed tracks, wait 10 s, lift the main tracks, move one lane sideways, and set down. Do this on plain glass first, then over the gap, then over the gap with a lip.
@@ -454,7 +454,7 @@ This is test 5 with the real chassis. It uses the crossed tracks of 220 mm, or t
 
 ## Test 10: holding when the power is cut
 
-**Question:** does the robot stay where it is when it stops, or when the power fails? The 3D model has no brake, so it may roll down.
+**Question:** does the robot stay where it is when it stops, or when the power fails? The 3D model of 2026-12-25 had no brake. Since 2026-12-27 it has a spring-applied holding brake in each track motor (Q30). **The brake cannot hold the robot until the drive sprocket locks to the motor shaft,** so we fix that before this test.
 
 1. Tie the robot to a *self-retracting* safety line (a line that winds itself up and stays tight). A fixed line goes slack and lets the robot fall before it catches.
 2. At 22.5, 25 and 30 deg, stop the robot by command and wait 60 s. Then cut the battery power and wait 60 s.
@@ -470,10 +470,38 @@ This is test 5 with the real chassis. It uses the crossed tracks of 220 mm, or t
 |   |   |   |   |   |   |   |   |
 |   |   |   |   |   |   |   |   |
 
+## Test 11: edge sensors on real glass (added 2026-12-27)
+
+**Question:** which sensor sees the edge of a real panel reliably, *ultrasonic* (sound) or *time-of-flight* (light)? Clean glass can reflect light away from the sensor, and then glass can look like an edge. The other fault is worse: an edge that looks like glass.
+
+**What we vary** (our choice)
+
+- Sensor: ultrasonic and time-of-flight.
+- Surface: dry and clean, dusty, wet, and wet and dusty together.
+- Light: direct sun and shade.
+- Place: over the middle of the glass, over the frame, over a gap of 50.8 mm, and past the outer edge.
+
+That is 2 sensors x 4 surfaces x 2 lights x 4 places = 64 settings, with 100 readings each, so 6400 readings. The controller logs them.
+
+**What we need:** a real module with its frame, a second module or a frame bar for the gap, both sensors on one holder at the height and angle of the 3D model, the controller, a spray bottle, roof dust and a ruler. Past the edge there must be a free drop like on the roof. That height is NULL (site file rows 47 and 48), so we use 0.5 m until it is measured.
+
+1. **Write down the pass rule below and sign the date before the first run.**
+2. Record 100 readings at every setting, with the holder still.
+3. Move the holder over the outer edge at 0.1 and 0.2 m/s, 20 times each for every sensor and surface. Record how far past the edge the sensor is when it reports it.
+4. Run both sensors at the same time once, and all six at the end, to see whether they disturb each other.
+5. Put drops of water and dust on the sensor itself, and repeat step 2 at the edge.
+
+**Pass (proposed):** past the edge, no reading says "glass". On the glass, at most 1 reading in 100 says "edge". The delay in step 3 fits into the stopping distance of entry 07. **If both pass,** we take the one with fewer false alarms. **If none passes,** we test both types together.
+
+| Run | Sensor | Surface | Light | Place | Speed (m/s) | Readings "glass" | Readings "edge" | No reading | Delay past the edge (mm) |
+|---|---|---|---|---|---|---|---|---|---|
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
+|   |   |   |   |   |   |   |   |   |   |
 
 ## After the tests
 
 1. We save every single reading in `data/raw/`, not only the averages, with the date and the instrument. We do not write people's names.
 2. The summary goes into `data/raw/mist_site_panel.csv`: row 68 for the slide test and row 69 for the scratch test. All other results get new rows.
-3. We update entries 02 to 07, and add a dated decision that confirms or replaces Q9 to Q18 and Q20 to Q29 where the results touch them.
+3. We update entries 02 to 07, and add a dated decision that confirms or replaces Q9 to Q18 and Q20 to Q30 where the results touch them.
 4. We run `python notebook/checks/run_all.py`.
